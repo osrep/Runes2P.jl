@@ -77,7 +77,12 @@ files = ["test_energy_transfer.jl"]
 [[group]]
 name = "quick-1"
 tier = "quick"
-files = ["test_fluid_schur_preconditioner.jl", "test_initial_values.jl", "test_populations.jl"]
+files = [
+    "test_energy_budget_updates.jl",
+    "test_fluid_schur_preconditioner.jl",
+    "test_initial_values.jl",
+    "test_populations.jl",
+]
 
 [[group]]
 name = "quick-2"
@@ -92,7 +97,7 @@ files = [
 [[group]]
 name = "quick-3"
 tier = "quick"
-files = ["test_radial_transport.jl", "test_settings.jl", "test_radiation_losses.jl"]
+files = ["test_radial_transport.jl", "test_settings.jl", "test_radiation_losses.jl", "test_plasma_columns.jl"]
 
 [[group]]
 name = "quick-4"
@@ -117,7 +122,7 @@ files = ["test_energy_budget_systems.jl", "test_plasma_source.jl", "test_linear_
 [[group]]
 name = "quick-8"
 tier = "quick"
-files = ["test_energy_budget_row.jl", "test_plasma_columns.jl"]
+files = ["test_energy_budget_row.jl"]
 
 [[group]]
 name = "quick-9"
