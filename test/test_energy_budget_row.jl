@@ -1,12 +1,12 @@
 # The checks of the row of the total energy W_tot = W_cold + W_hot of the fully kinetic mode,
-# as in test_energy_budget.jl: the row lists every channel of W_hot and refuses the losses
-# that take no flux through p_max, and radial transport set after the build, by an update or
-# by hand, needs the energy term as well.
+# whose model test_energy_budget.jl describes.
+# - The row lists every channel of W_hot.
+# - It refuses a loss that takes no flux through p_max, the upper momentum boundary of the
+#   hot-tail grid.
+# - Radial transport set after the build, by an update or by hand, needs its energy term
+#   (KineticEnergyChangeTerm) in the row as well.
 
 @testset "the row of the total energy" begin
-    e = Constants.ELEMENTARY_CHARGE
-    c, r0, me = Constants.SPEED_OF_LIGHT, Constants.CLASSICAL_ELECTRON_RADIUS,
-    Constants.ELECTRON_MASS
     minus(name) = LinearTerm(name; coefficient = -1)
     density_row(n) = Equation(:cold_electron_density, Algebraic(),
         PrescribedValueTerm(n), minus(:cold_electron_density))

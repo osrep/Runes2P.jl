@@ -1,14 +1,15 @@
-# The total energy of the electrons in the fully kinetic mode, an unknown W_tot = W_cold +
-# W_hot, with W_hot the energy of the hot region of the hot-tail grid, whose time derivative
-# the row of the temperature holds, so that T follows from W_cold = W_tot − W_hot: the
-# transfer from a slowing-down tail to the cold electrons against the friction power of
-# superthermal electrons, the energy of radial transport in the total energy with its budget
-# at each radius, and a field term without collisions. The checks of the row are in
-# test_energy_budget_row.jl, the budgets of whole systems in test_energy_budget_systems.jl.
+# The total energy of the electrons in the fully kinetic mode. It is an unknown, W_tot = W_cold
+# + W_hot, with W_hot the energy of the hot region of the hot-tail grid. The row of the
+# temperature holds dW_tot/dt, and T follows from W_cold = W_tot − W_hot.
+#
+# This file holds the slowing down at p = 0 with plasma derivatives, the transfer from a
+# slowing-down tail to the cold electrons against the friction power of superthermal electrons,
+# the energy of radial transport in the total energy with its budget at each radius, and a
+# field term without collisions. The checks of the row are in test_energy_budget_row.jl, and
+# the budgets of whole systems in test_energy_budget_systems.jl.
 import ForwardDiff
 
 @testset "energy budget" begin
-    e = Constants.ELEMENTARY_CHARGE
     c, r0, me = Constants.SPEED_OF_LIGHT, Constants.CLASSICAL_ELECTRON_RADIUS,
     Constants.ELECTRON_MASS
     minus(name) = LinearTerm(name; coefficient = -1)

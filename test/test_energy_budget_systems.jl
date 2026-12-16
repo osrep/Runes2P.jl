@@ -1,13 +1,16 @@
-# The total energy of the electrons in whole systems of the fully kinetic mode, an unknown
-# W_tot = W_cold + W_hot as in test_energy_budget.jl: the temperature of a cold plasma under
-# a hot tail a hundred times its energy, the energy of the knock-ons of fluid runaways, a
-# driven fully kinetic plasma, and the budgets of two grids across their interface. Last,
-# DREAM's fluid heating by runaways.
+# The total energy of the electrons in whole systems of the fully kinetic mode, whose model
+# test_energy_budget.jl describes:
+# - the temperature of a cold plasma under a hot tail a hundred times its energy, the chain
+#   that determines the temperature;
+# - the energy of the knock-ons of fluid runaways;
+# - a driven fully kinetic plasma;
+# - the energy budgets of two grids across their interface under a field, and the total energy
+#   of two grids conserved across the interface without a field;
+# - DREAM's fluid heating by runaways.
 
 @testset "energy budget of whole systems" begin
     e = Constants.ELEMENTARY_CHARGE
-    c, r0, me = Constants.SPEED_OF_LIGHT, Constants.CLASSICAL_ELECTRON_RADIUS,
-    Constants.ELECTRON_MASS
+    c, me = Constants.SPEED_OF_LIGHT, Constants.ELECTRON_MASS
     minus(name) = LinearTerm(name; coefficient = -1)
     density_row(n) = Equation(:cold_electron_density, Algebraic(),
         PrescribedValueTerm(n), minus(:cold_electron_density))

@@ -43,8 +43,8 @@ Every test file is in exactly one group of `groups.toml`, and every group has a 
   - The component tests are the groups `component` and `component-2` of the tier `quick`: one building block in isolation.
     They cover the grids, the layout, the knock-on kernels, the moments, the operator on a grid, the terms of the fluid equations on a radial grid and the step controllers on small systems.
     The checks of the repository itself are in `component` too: the names, the order of the includes, the data files, the script that decides whether a change is code and the markdown lint script.
-    They are the smoke tests, run as one process.
-    `component-2` holds `test_energy_transfer.jl` alone, so that each of the two groups takes about as long as a packed group in the full suite of CI.
+    The component tests are the smoke tests, and the two groups run as one process.
+    `component-2` holds `test_energy_transfer.jl` alone, so that neither group takes much longer than the other groups (below).
   - A system test checks an assembled kinetic system or the machinery of a run: the equation system, the plasma source, the populations, checkpoints, the preconditioner, the records.
 - `full`: the physics validation against independent references (analytic limits, the literature, converged results) and the comparisons with DREAM.
   A full run is both tiers.
@@ -52,9 +52,11 @@ Every test file is in exactly one group of `groups.toml`, and every group has a 
 A tier is defined by what a file tests, not by its run time.
 The run times follow from it: assembling a kinetic system is what compiles.
 
-The groups other than `component` and `component-2` balance the run time by the measured run times of their files, and the comment above a group gives its measured run time.
-The full suite of CI runs one group per job, at most 20 jobs at a time, so `groups.toml` has at most 20 groups.
-A file belongs to `component` by what it tests, and `packed = false` keeps the two component groups out of the balance.
+The other groups are packed: their files are chosen so that the groups take about the same time, by the measured run times of the files.
+The comment above a group gives its measured run time.
+The full suite of CI runs one group per job, at most 20 jobs at a time.
+More than 20 groups would wait for a free job, so `groups.toml` has at most 20 groups.
+A file belongs to `component` or `component-2` by what it tests, and `packed = false` keeps the two component groups out of the packing.
 
 ## Running
 
@@ -149,7 +151,8 @@ What is still compiled per case:
 - A helper that a second file needs moves into `helpers.jl`, with a comment naming the file it came from, and its name into the export list.
   A helper of the disruption case goes into `example_disruption.jl` instead, which the files of that case include.
 - A new test file goes into a group of its tier in `groups.toml`, or into the group `component` when it tests one building block in isolation.
-  A file that runs longer than about ten minutes alone gets a group of its own, and a file that runs much longer is split by its test sets.
+  A file that runs longer than about ten minutes alone gets a group of its own.
+  A file that runs longer than about 15 minutes alone is split into files by its test sets.
 - A test that reads a docstring (`@doc name`) adds the file of that docstring to `DOCSTRINGS_READ_BY_TESTS` of `scripts/code_changes.jl`, so that a change of the docstring runs the tests.
 - A test that reads a page of the documentation or another markdown file adds the file to `DOCS_READ_BY_TESTS` of `scripts/code_changes.jl`, so that a change of the page runs the tests.
 - A test of a record (a settings record, a type name in an output file) does not depend on the module the test runs in.
