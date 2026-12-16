@@ -1,8 +1,8 @@
 # The checks of the row of the total energy W_tot = W_cold + W_hot of the fully kinetic mode,
 # whose model test_energy_budget.jl describes.
 # - The row lists every channel of W_hot.
-# - It refuses a loss that takes no flux through p_max, the upper momentum boundary of the
-#   hot-tail grid.
+# - Next to a loss that takes no flux through p_max, the upper momentum boundary of the
+#   hot-tail grid, it needs the energy flux through p_max, and it refuses the row without it.
 # - Radial transport set after the build, by an update or by hand, needs its energy term
 #   (KineticEnergyChangeTerm) in the row as well.
 

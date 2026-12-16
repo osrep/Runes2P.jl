@@ -43,7 +43,7 @@ Every test file is in exactly one group of `groups.toml`, and every group has a 
   - The component tests are the groups `component` and `component-2` of the tier `quick`: one building block in isolation.
     They cover the grids, the layout, the knock-on kernels, the moments, the operator on a grid, the terms of the fluid equations on a radial grid and the step controllers on small systems.
     The checks of the repository itself are in `component` too: the names, the order of the includes, the data files, the script that decides whether a change is code and the markdown lint script.
-    The component tests are the smoke tests, and the two groups run as one process.
+    The component tests are the smoke tests, and the job "Component tests" of CI runs the two groups as one process.
     `component-2` holds `test_energy_transfer.jl` alone, so that neither group takes much longer than the other groups (below).
   - A system test checks an assembled kinetic system or the machinery of a run: the equation system, the plasma source, the populations, checkpoints, the preconditioner, the records.
 - `full`: the physics validation against independent references (analytic limits, the literature, converged results) and the comparisons with DREAM.

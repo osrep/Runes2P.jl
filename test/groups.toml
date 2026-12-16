@@ -131,17 +131,17 @@ files = [
 ]
 
 [[group]]
-# the results at 1 and 4 Julia threads (test_threads_over_radii.jl, which starts two child
-# processes), and the ion columns of the kinetic system
 name = "quick-10"
 tier = "quick"
+# the results at 1 and 4 Julia threads (test_threads_over_radii.jl, which starts two child
+# processes), and the ion columns of the kinetic system
 files = ["test_threads_over_radii.jl", "test_ion_kinetic_columns.jl"]
 
 [[group]]
-# the ion model with every piece together in one run (test_ion_integration.jl), next to
-# smaller comparisons with DREAM
 name = "full-1"
 tier = "full"
+# the ion model with every piece together in one run (test_ion_integration.jl), next to
+# smaller comparisons with DREAM
 files = [
     "test_ion_integration.jl",
     "test_flux_limiters_dream.jl",
@@ -151,11 +151,11 @@ files = [
 ]
 
 [[group]]
+name = "full-2"
+tier = "full"
 # MKLPardiso against SparseLU on the window of the disruption case with a runaway grid, the
 # field-particle term and a checkpoint (test_mkl_pardiso.jl), which loads Pardiso.jl, whose
 # MKL comes as an artifact
-name = "full-2"
-tier = "full"
 files = ["test_mkl_pardiso.jl", "test_flux_limiters.jl"]
 
 [[group]]
@@ -215,18 +215,18 @@ files = [
 ]
 
 [[group]]
-# the disruption case with a runaway grid, at both compat values, against DREAM's window and
-# from f_re = 0: the second file uses what the first compiled
 name = "full-7"
 tier = "full"
+# the disruption case with a runaway grid, at both compat values, against DREAM's window and
+# from f_re = 0: the second file uses what the first compiled
 files = ["test_disruption_runaway_dream.jl", "test_disruption_runaway.jl"]
 
 [[group]]
+name = "full-8"
+tier = "full"
 # the disruption case in the superthermal mode end to end and its phases from DREAM's state,
 # the initialization of the fully kinetic case, the heating of the cold electrons by a runaway
 # grid, and the kinetic Rosenbluth-Putvinski avalanche at three p_max
-name = "full-8"
-tier = "full"
 files = [
     "test_disruption_superthermal_dream.jl",
     "test_disruption_initialization_dream.jl",
