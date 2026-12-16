@@ -57,7 +57,7 @@ The paragraphs after them name the data that some tests need.
 
 ```sh
 julia --project=. -e 'using Pkg; Pkg.test()'                                   # every group
-julia -O0 --project=test test/runtests.jl component                            # the component tests
+julia -O0 --project=test test/runtests.jl component component-2                # the component tests
 julia --project=test test/runtests.jl --files test_grids.jl,test_layout.jl     # named files
 ```
 

@@ -3,206 +3,217 @@
 # `tier = "quick"` marks the unit tests: `Pkg.test(test_args=["--tier", "quick"])` runs
 # them alone. The full tier adds the physics validation and the comparisons with DREAM.
 #
-# The group `component` holds the component tests: one building block in isolation
-# (grids, layout, knock-on kernels, moments, the operator on a grid, the terms of the fluid
-# equations on a radial grid, the step controllers on small systems). These are the smoke
-# tests, run as one process: `julia --project=test test/runtests.jl component`.
-# A file belongs to it by what it tests, so the group is not packed (`packed = false`).
+# The groups `component` and `component-2` hold the component tests: one building block in
+# isolation (grids, layout, knock-on kernels, moments, the operator on a grid, the terms of the
+# fluid equations on a radial grid, the step controllers on small systems). These are the smoke
+# tests, run as one process: `julia --project=test test/runtests.jl component component-2`.
+# A file belongs to them by what it tests, so these groups are not packed (`packed = false`).
+# `component-2` holds test_energy_transfer.jl alone, so that each of the two takes about as
+# long as a packed group in the full suite of CI.
 #
 # The other groups balance the run time by the measured run times of their files. The
-# comment above a group gives its measured run time in minutes. A new test file goes into
-# a group of its tier, or into the group `component`.
+# comment above a group gives its measured run time in minutes. The full suite of CI runs one
+# group per job, at most 20 jobs at a time, so it has at most 20 groups. A new test file goes
+# into a group of its tier, or into the group `component`.
 
 [[group]]
 name = "component"
 tier = "quick"
 packed = false
-# 8.9 minutes
-files = ["test_knockon_kinematics.jl", "test_grids.jl", "test_knockon_implicit.jl", "test_knockon_cutoff.jl", "test_knockon_energy_kernel.jl", "test_pitch_overlap.jl", "test_energy_moment.jl", "test_adas.jl", "test_step_doubling.jl", "test_layout.jl", "test_advection_diffusion.jl", "test_legs.jl", "test_moments.jl", "test_per_radius_grids.jl", "test_energy_transfer.jl", "test_friction_energy_transfer.jl", "test_radiation.jl", "test_momentum_region.jl", "test_knockon_pairings.jl", "test_ion_energy.jl", "test_knockon_pitch_kernel.jl", "test_heat_transport.jl", "test_radial_profiles.jl", "test_discretization.jl", "test_induction.jl", "test_per_radius_pitch_grids.jl", "test_time_stepping.jl", "test_step_controller.jl", "test_jacobian.jl", "test_ion_unknowns.jl", "test_ion_rates.jl", "test_ion_columns.jl", "test_ion_transport.jl", "test_include_order.jl", "test_names.jl", "test_avalanche_rp.jl", "test_data_files.jl", "test_initial_state.jl", "test_collision_tables.jl", "test_code_changes.jl", "test_lint_markdown.jl", "test_dream_options.jl"]
+files = [
+    "test_knockon_kinematics.jl",
+    "test_grids.jl",
+    "test_knockon_implicit.jl",
+    "test_knockon_cutoff.jl",
+    "test_knockon_energy_kernel.jl",
+    "test_pitch_overlap.jl",
+    "test_energy_moment.jl",
+    "test_adas.jl",
+    "test_step_doubling.jl",
+    "test_layout.jl",
+    "test_advection_diffusion.jl",
+    "test_legs.jl",
+    "test_moments.jl",
+    "test_per_radius_grids.jl",
+    "test_friction_energy_transfer.jl",
+    "test_radiation.jl",
+    "test_momentum_region.jl",
+    "test_knockon_pairings.jl",
+    "test_ion_energy.jl",
+    "test_knockon_pitch_kernel.jl",
+    "test_heat_transport.jl",
+    "test_radial_profiles.jl",
+    "test_discretization.jl",
+    "test_induction.jl",
+    "test_per_radius_pitch_grids.jl",
+    "test_time_stepping.jl",
+    "test_step_controller.jl",
+    "test_jacobian.jl",
+    "test_ion_unknowns.jl",
+    "test_ion_rates.jl",
+    "test_ion_columns.jl",
+    "test_ion_transport.jl",
+    "test_include_order.jl",
+    "test_names.jl",
+    "test_avalanche_rp.jl",
+    "test_data_files.jl",
+    "test_initial_state.jl",
+    "test_collision_tables.jl",
+    "test_code_changes.jl",
+    "test_lint_markdown.jl",
+    "test_dream_options.jl",
+]
+
+[[group]]
+name = "component-2"
+tier = "quick"
+packed = false
+files = ["test_energy_transfer.jl"]
 
 [[group]]
 name = "quick-1"
 tier = "quick"
-# 11.9 minutes
-files = ["test_cold_unknowns.jl", "test_knockon_target.jl", "test_ion_kinetic_columns.jl", "test_kinetic_ionization.jl", "test_dual_flux_types.jl", "test_chianti_ionization.jl", "test_threads_over_radii.jl"]
+files = ["test_fluid_schur_preconditioner.jl", "test_initial_values.jl", "test_populations.jl"]
 
 [[group]]
 name = "quick-2"
 tier = "quick"
-# 8.0 minutes
-files = ["test_fluid_schur_preconditioner.jl", "test_initial_values.jl"]
+files = [
+    "test_momentum_interface.jl",
+    "test_progress_log.jl",
+    "test_prescribed_fokker_planck.jl",
+    "test_newton_krylov.jl",
+]
 
 [[group]]
 name = "quick-3"
 tier = "quick"
-# 7.4 minutes
-files = ["test_checkpoint.jl", "test_sciml_extension.jl", "test_stop.jl"]
+files = ["test_radial_transport.jl", "test_settings.jl", "test_radiation_losses.jl"]
 
 [[group]]
 name = "quick-4"
 tier = "quick"
-# 7.9 minutes
-files = ["test_equation_system.jl", "test_plasma_pairings.jl"]
+files = ["test_equation_system.jl", "test_plasma_pairings.jl", "test_jacobian_strategies.jl"]
 
 [[group]]
 name = "quick-5"
 tier = "quick"
-# 6.6 minutes
-files = ["test_populations.jl"]
+files = ["test_checkpoint.jl", "test_sciml_extension.jl", "test_stop.jl", "test_field_unknown.jl"]
 
 [[group]]
 name = "quick-6"
 tier = "quick"
-# 8.0 minutes
-files = ["test_prescribed_fokker_planck.jl", "test_newton_krylov.jl"]
+files = ["test_energy_budget.jl", "test_pmax_boundary.jl"]
 
 [[group]]
 name = "quick-7"
 tier = "quick"
-# 21.7 minutes
-files = ["test_energy_budget.jl"]
+files = ["test_energy_budget_systems.jl", "test_plasma_source.jl", "test_linear_reuse.jl"]
 
 [[group]]
 name = "quick-8"
 tier = "quick"
-# 5.5 minutes
-files = ["test_jacobian_strategies.jl"]
+files = ["test_energy_budget_row.jl", "test_plasma_columns.jl"]
 
 [[group]]
 name = "quick-9"
 tier = "quick"
-# 5.3 minutes
-files = ["test_field_unknown.jl"]
+files = [
+    "test_cold_unknowns.jl",
+    "test_knockon_target.jl",
+    "test_kinetic_ionization.jl",
+    "test_dual_flux_types.jl",
+    "test_chianti_ionization.jl",
+]
 
 [[group]]
 name = "quick-10"
 tier = "quick"
-# 7.7 minutes
-files = ["test_radial_transport.jl", "test_settings.jl"]
-
-[[group]]
-name = "quick-11"
-tier = "quick"
-# 4.6 minutes
-files = ["test_pmax_boundary.jl"]
-
-[[group]]
-name = "quick-12"
-tier = "quick"
-# 7.8 minutes
-files = ["test_plasma_source.jl", "test_linear_reuse.jl"]
-
-[[group]]
-name = "quick-13"
-tier = "quick"
-# 4.2 minutes
-files = ["test_radiation_losses.jl"]
-
-[[group]]
-name = "quick-14"
-tier = "quick"
-# 4.1 minutes
-files = ["test_plasma_columns.jl"]
-
-[[group]]
-name = "quick-15"
-tier = "quick"
-# 4.2 minutes
-files = ["test_momentum_interface.jl", "test_progress_log.jl"]
+files = ["test_threads_over_radii.jl", "test_ion_kinetic_columns.jl"]
 
 [[group]]
 name = "full-1"
 tier = "full"
-# 11.2 minutes
-files = ["test_self_consistent_dream.jl"]
+files = [
+    "test_ion_integration.jl",
+    "test_flux_limiters_dream.jl",
+    "test_avalanche_dream.jl",
+    "test_example_avalanche.jl",
+    "test_runaway_rates.jl",
+]
 
 [[group]]
 name = "full-2"
 tier = "full"
-# 8.7 minutes
-files = ["test_conductivity.jl"]
+files = ["test_mkl_pardiso.jl", "test_flux_limiters.jl"]
 
 [[group]]
 name = "full-3"
 tier = "full"
-# 8.5 minutes
-files = ["test_flux_limiters.jl"]
+files = ["test_self_consistent_dream.jl", "test_conductivity.jl"]
 
 [[group]]
 name = "full-4"
 tier = "full"
-# 8.0 minutes
-files = ["test_two_grid_physics.jl", "test_radial_transport_dream.jl", "test_adas_cache.jl", "test_regression_values.jl"]
+files = [
+    "test_field_particle.jl",
+    "test_pitch_accuracy.jl",
+    "test_runaway_physics.jl",
+    "test_manufactured_solutions.jl",
+    "test_disruption_chain_dream.jl",
+    "test_first_step_field.jl",
+]
 
 [[group]]
 name = "full-5"
 tier = "full"
-# 8.0 minutes
-files = ["test_field_particle.jl", "test_pitch_accuracy.jl", "test_runaway_physics.jl", "test_manufactured_solutions.jl"]
+files = [
+    "test_two_grid_physics.jl",
+    "test_radial_transport_dream.jl",
+    "test_adas_cache.jl",
+    "test_regression_values.jl",
+    "test_time_stepping_dream.jl",
+    "test_two_grids_dream.jl",
+    "test_exponential_fitting.jl",
+    "test_pmax_boundary_dream.jl",
+    "test_knockon_physics.jl",
+]
 
 [[group]]
 name = "full-6"
 tier = "full"
-# 8.0 minutes
-files = ["test_time_stepping_dream.jl", "test_two_grids_dream.jl", "test_exponential_fitting.jl", "test_pmax_boundary_dream.jl", "test_knockon_physics.jl"]
+files = [
+    "test_kinetic_ionization_dream.jl",
+    "test_avalanche_rp_dream.jl",
+    "test_independent_references.jl",
+    "test_disruption_dream.jl",
+    "test_initial_state_dream.jl",
+    "test_collisional_heating_dream.jl",
+    "test_ion_rates_dream.jl",
+    "test_ion_energy_dream.jl",
+    "test_example_runaway.jl",
+    "test_step_control_cascade.jl",
+    "test_cooling_dream.jl",
+    "test_knockon_cutoff_physics.jl",
+    "test_kinetic_operator_dream.jl",
+    "test_cold_energy_dream.jl",
+    "test_knockon_operator.jl",
+    "test_collisions_dream.jl",
+    "test_physics.jl",
+    "test_knockon_reference.jl",
+]
 
 [[group]]
 name = "full-7"
 tier = "full"
-# 7.9 minutes
-files = ["test_flux_limiters_dream.jl", "test_avalanche_dream.jl", "test_example_avalanche.jl", "test_runaway_rates.jl"]
+files = ["test_disruption_runaway_dream.jl", "test_disruption_runaway.jl"]
 
 [[group]]
 name = "full-8"
 tier = "full"
-# 7.5 minutes
-files = ["test_kinetic_ionization_dream.jl", "test_avalanche_rp_dream.jl", "test_independent_references.jl", "test_disruption_dream.jl", "test_initial_state_dream.jl", "test_collisional_heating_dream.jl", "test_ion_rates_dream.jl", "test_ion_energy_dream.jl", "test_example_runaway.jl", "test_step_control_cascade.jl", "test_cooling_dream.jl", "test_knockon_cutoff_physics.jl", "test_kinetic_operator_dream.jl", "test_cold_energy_dream.jl", "test_knockon_operator.jl", "test_collisions_dream.jl", "test_physics.jl", "test_knockon_reference.jl"]
-
-[[group]]
-name = "full-9"
-tier = "full"
-# every piece of the ion model together in one run: a group of its own, with no measured run time
-files = ["test_ion_integration.jl"]
-
-[[group]]
-name = "full-10"
-tier = "full"
-# 11.5 minutes: the disruption chain end to end at both compat values (10.6 minutes), and the
-# field of the first short step
-files = ["test_disruption_chain_dream.jl", "test_first_step_field.jl"]
-
-[[group]]
-name = "full-11"
-tier = "full"
-# 11.2 minutes: the disruption case in the superthermal mode end to end and its phases from
-# DREAM's state, the initialization of the fully kinetic case, the heating of the cold
-# electrons by a runaway grid (5.2 minutes alone at -O2), and the kinetic
-# Rosenbluth-Putvinski avalanche at three p_max (0.8 minutes)
 files = [
     "test_disruption_superthermal_dream.jl",
     "test_disruption_initialization_dream.jl",
     "test_runaway_heating_dream.jl",
     "test_avalanche_rp_pmax_dream.jl",
 ]
-
-[[group]]
-name = "full-12"
-tier = "full"
-# 11.6 minutes, mostly the compilation of its two systems (1.6 minutes at -O0): the disruption case
-# with a runaway grid at both compat values
-files = ["test_disruption_runaway.jl"]
-
-[[group]]
-name = "full-13"
-tier = "full"
-# 11.7 minutes, mostly the compilation of its two systems (1.8 minutes at -O0): the disruption case
-# with a runaway grid against DREAM's window, at both compat values
-files = ["test_disruption_runaway_dream.jl"]
-
-[[group]]
-name = "full-14"
-tier = "full"
-# 12.0 minutes, mostly the compilation of the disruption case with a runaway grid (1.9 minutes
-# at -O0): MKLPardiso against SparseLU on its window, the field-particle term and a checkpoint;
-# loads Pardiso.jl, whose MKL comes as an artifact
-files = ["test_mkl_pardiso.jl"]

@@ -120,8 +120,8 @@ jobs:
             exit 1
           fi
 
-  # the group `component` of test/groups.toml at -O0, which compiles faster; skipped when the
-  # pull request changes no code
+  # the groups `component` and `component-2` of test/groups.toml in one process at -O0, which
+  # compiles faster; skipped when the pull request changes no code
   component:
     name: Component tests
     needs: changes
@@ -176,7 +176,7 @@ jobs:
       - name: Install the test environment
         run: julia -O0 --project=test -e 'using Pkg; Pkg.instantiate()'
       - name: Run the component tests
-        run: julia -O0 --project=test test/runtests.jl component
+        run: julia -O0 --project=test test/runtests.jl component component-2
 
   # the strict build of the documentation; it deploys nothing, and it does not run where
   # DocsDeploy.yml builds the same commit (pushes to dev)
