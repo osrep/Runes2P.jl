@@ -55,10 +55,10 @@ The run times follow from it: assembling a kinetic system is what compiles.
 The other groups are packed: their files are chosen so that the groups take about the same time, by the measured run times of the files.
 The first comment of a group gives its run time in the full suite of CI at `-O2`, from one or two runs.
 Runs of the same group differ by up to a factor of about 2.
+A file belongs to `component` or `component-2` by what it tests, and `packed = false` keeps the two component groups out of the packing.
 
 The full suite of CI runs one group per job.
 GitHub runs at most 20 jobs at a time for the organization, so `groups.toml` has at most 20 groups.
-A file belongs to `component` or `component-2` by what it tests, and `packed = false` keeps the two component groups out of the packing.
 
 ## Running
 
