@@ -12,8 +12,9 @@
 # than the other groups.
 #
 # The other groups are packed: their files are chosen so that the groups take about the same
-# time, by the measured run times of the files. The comment above a group gives its measured
-# run time in minutes.
+# time, by the measured run times of the files. The first comment of a group gives its run
+# time in the full suite of CI at -O2, from one or two runs. Runs of the same group differ by
+# up to a factor of about 2.
 #
 # The full suite of CI runs one group per job, at most 20 jobs at a time. More than 20 groups
 # would wait for a free job, so this file has at most 20 groups.
@@ -24,6 +25,7 @@
 name = "component"
 tier = "quick"
 packed = false
+# 11.6 and 15.2 minutes in two runs of CI at -O2
 files = [
     "test_knockon_kinematics.jl",
     "test_grids.jl",
@@ -72,11 +74,13 @@ files = [
 name = "component-2"
 tier = "quick"
 packed = false
+# 7.7 and 6.4 minutes in two runs of CI at -O2
 files = ["test_energy_transfer.jl"]
 
 [[group]]
 name = "quick-1"
 tier = "quick"
+# 8.6 minutes in one run of CI at -O2
 files = [
     "test_energy_budget_updates.jl",
     "test_fluid_schur_preconditioner.jl",
@@ -87,6 +91,7 @@ files = [
 [[group]]
 name = "quick-2"
 tier = "quick"
+# 11.9 and 9.2 minutes in two runs of CI at -O2
 files = [
     "test_momentum_interface.jl",
     "test_progress_log.jl",
@@ -97,36 +102,43 @@ files = [
 [[group]]
 name = "quick-3"
 tier = "quick"
+# 9.3 minutes in one run of CI at -O2
 files = ["test_radial_transport.jl", "test_settings.jl", "test_radiation_losses.jl", "test_plasma_columns.jl"]
 
 [[group]]
 name = "quick-4"
 tier = "quick"
+# 11.6 and 9.0 minutes in two runs of CI at -O2
 files = ["test_equation_system.jl", "test_plasma_pairings.jl", "test_jacobian_strategies.jl"]
 
 [[group]]
 name = "quick-5"
 tier = "quick"
+# 7.1 and 6.8 minutes in two runs of CI at -O2
 files = ["test_checkpoint.jl", "test_sciml_extension.jl", "test_stop.jl", "test_field_unknown.jl"]
 
 [[group]]
 name = "quick-6"
 tier = "quick"
+# 8.8 and 16.0 minutes in two runs of CI at -O2
 files = ["test_energy_budget.jl", "test_pmax_boundary.jl"]
 
 [[group]]
 name = "quick-7"
 tier = "quick"
+# 11.2 and 11.8 minutes in two runs of CI at -O2
 files = ["test_energy_budget_systems.jl", "test_plasma_source.jl", "test_linear_reuse.jl"]
 
 [[group]]
 name = "quick-8"
 tier = "quick"
+# 6.2 minutes in one run of CI at -O2
 files = ["test_energy_budget_row.jl"]
 
 [[group]]
 name = "quick-9"
 tier = "quick"
+# 12.0 and 8.6 minutes in two runs of CI at -O2
 files = [
     "test_cold_unknowns.jl",
     "test_knockon_target.jl",
@@ -138,6 +150,7 @@ files = [
 [[group]]
 name = "quick-10"
 tier = "quick"
+# 10.9 and 10.9 minutes in two runs of CI at -O2
 # the results at 1 and 4 Julia threads (test_threads_over_radii.jl, which starts two child
 # processes), and the ion columns of the kinetic system
 files = ["test_threads_over_radii.jl", "test_ion_kinetic_columns.jl"]
@@ -145,6 +158,7 @@ files = ["test_threads_over_radii.jl", "test_ion_kinetic_columns.jl"]
 [[group]]
 name = "full-1"
 tier = "full"
+# 6.5 and 9.8 minutes in two runs of CI at -O2
 # the ion model with every piece together in one run (test_ion_integration.jl), next to
 # smaller comparisons with DREAM
 files = [
@@ -158,6 +172,7 @@ files = [
 [[group]]
 name = "full-2"
 tier = "full"
+# 11.4 and 8.6 minutes in two runs of CI at -O2
 # MKLPardiso against SparseLU on the window of the disruption case with a runaway grid, the
 # field-particle term and a checkpoint (test_mkl_pardiso.jl), which loads Pardiso.jl, whose
 # MKL comes as an artifact
@@ -166,11 +181,13 @@ files = ["test_mkl_pardiso.jl", "test_flux_limiters.jl"]
 [[group]]
 name = "full-3"
 tier = "full"
+# 11.1 and 7.0 minutes in two runs of CI at -O2
 files = ["test_self_consistent_dream.jl", "test_conductivity.jl"]
 
 [[group]]
 name = "full-4"
 tier = "full"
+# 9.9 and 8.5 minutes in two runs of CI at -O2
 files = [
     "test_field_particle.jl",
     "test_pitch_accuracy.jl",
@@ -183,6 +200,7 @@ files = [
 [[group]]
 name = "full-5"
 tier = "full"
+# 10.8 and 10.8 minutes in two runs of CI at -O2
 files = [
     "test_two_grid_physics.jl",
     "test_radial_transport_dream.jl",
@@ -198,6 +216,7 @@ files = [
 [[group]]
 name = "full-6"
 tier = "full"
+# 6.7 and 10.5 minutes in two runs of CI at -O2
 files = [
     "test_kinetic_ionization_dream.jl",
     "test_avalanche_rp_dream.jl",
@@ -222,6 +241,7 @@ files = [
 [[group]]
 name = "full-7"
 tier = "full"
+# 6.5 and 10.2 minutes in two runs of CI at -O2
 # the disruption case with a runaway grid, at both compat values, against DREAM's window and
 # from f_re = 0: the second file uses what the first compiled
 files = ["test_disruption_runaway_dream.jl", "test_disruption_runaway.jl"]
@@ -229,6 +249,7 @@ files = ["test_disruption_runaway_dream.jl", "test_disruption_runaway.jl"]
 [[group]]
 name = "full-8"
 tier = "full"
+# 10.3 and 7.2 minutes in two runs of CI at -O2
 # the disruption case in the superthermal mode end to end and its phases from DREAM's state,
 # the initialization of the fully kinetic case, the heating of the cold electrons by a runaway
 # grid, and the kinetic Rosenbluth-Putvinski avalanche at three p_max
