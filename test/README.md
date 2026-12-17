@@ -54,7 +54,7 @@ The run times follow from it: assembling a kinetic system is what compiles.
 
 The other groups are packed: their files are chosen so that the groups take about the same time, by the measured run times of the files.
 The first comment of a group gives its run time in the full suite of CI at `-O2`, from one or two runs.
-Runs of the same group differ by up to a factor of about 2, so the packing aims at the longest run.
+Runs of the same group differ by up to a factor of about 2.
 The full suite of CI runs one group per job, at most 20 jobs at a time.
 More than 20 groups would wait for a free job, so `groups.toml` has at most 20 groups.
 A file belongs to `component` or `component-2` by what it tests, and `packed = false` keeps the two component groups out of the packing.
@@ -152,7 +152,7 @@ What is still compiled per case:
 - A helper that a second file needs moves into `helpers.jl`, with a comment naming the file it came from, and its name into the export list.
   A helper of the disruption case goes into `example_disruption.jl` instead, which the files of that case include.
 - A new test file goes into a group of its tier in `groups.toml`, or into the group `component` when it tests one building block in isolation.
-  A file that runs longer than about ten minutes alone gets a group of its own.
+  A file that runs about ten minutes or longer alone shares its group only with small files.
   A file that runs longer than about 15 minutes alone is split into files by its test sets.
 - A test that reads a docstring (`@doc name`) adds the file of that docstring to `DOCSTRINGS_READ_BY_TESTS` of `scripts/code_changes.jl`, so that a change of the docstring runs the tests.
 - A test that reads a page of the documentation or another markdown file adds the file to `DOCS_READ_BY_TESTS` of `scripts/code_changes.jl`, so that a change of the page runs the tests.
