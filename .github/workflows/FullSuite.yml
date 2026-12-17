@@ -28,7 +28,15 @@ on:
     branches: [dev]
   schedule:
     - cron: "0 3 * * 1"
+  # a run by hand may take another optimisation level, to measure the suite there; below -O2
+  # the allocation checks are skipped and the regression values hold to 1e-12
   workflow_dispatch:
+    inputs:
+      opt_level:
+        description: "optimisation level of julia: 0, 1 or 2"
+        type: choice
+        options: ["2", "1", "0"]
+        default: "2"
 
 permissions:
   contents: read
@@ -38,13 +46,16 @@ permissions:
 # re-run of a push waits and cancels nothing, since it may be older than the run at the tip. A
 # run of a draft skips the suite and has a group of its own: GitHub can create the run of a push
 # made while the pull request was a draft only after the run of ready_for_review, and in one
-# group that late run would cancel the suite of the ready pull request.
+# group that late run would cancel the suite of the ready pull request. A manual run has a group
+# per optimisation level, so that runs at two levels on one branch do not wait for each other.
 concurrency:
-  group: ${{ format('{0}-{1}{2}{3}', github.workflow, github.ref, github.event.pull_request.draft && '-draft' || '', github.event_name == 'push' && '-push' || '') }}
+  group: ${{ format('{0}-{1}{2}{3}{4}', github.workflow, github.ref, github.event.pull_request.draft && '-draft' || '', github.event_name == 'push' && '-push' || '', inputs.opt_level && format('-O{0}', inputs.opt_level) || '') }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.run_attempt == '1') }}
 
 env:
   RUNES2P_JACOBIAN_CHUNK_SIZE: "8"
+  # the optimisation level of the run: 2 except in a run by hand that sets another
+  OPT_LEVEL: ${{ inputs.opt_level || '2' }}
   # the target of the package images in the cached depot, as in CI.yml
   JULIA_CPU_TARGET: "x86-64-v3"
   # the pure-Julia regression values of test_regression_values.jl to 1e-13, not bit for
@@ -131,7 +142,7 @@ jobs:
           key: adas-${{ hashFiles('scripts/fetch_adas.py') }}
 
   # one group, run with --index at the default optimisation level, where the allocation
-  # checks and the stored regression values hold
+  # checks and the stored regression values hold, or at the level of a run by hand
   groups:
     name: Group ${{ matrix.index }}
     needs: setup
@@ -156,8 +167,9 @@ jobs:
       # one depot cache for all groups, which share the test environment
       - uses: julia-actions/cache@v3
         with:
-          # the target in the name: images of another target are never restored
-          cache-name: julia-cache-${{ env.JULIA_CPU_TARGET }};workflow=${{ github.workflow }};job=${{ github.job }}
+          # the target in the name: images of another target are never restored, and the
+          # optimisation level of a run below 2, whose package images differ
+          cache-name: julia-cache-${{ env.JULIA_CPU_TARGET }}${{ env.OPT_LEVEL != '2' && format('-O{0}', env.OPT_LEVEL) || '' }};workflow=${{ github.workflow }};job=${{ github.job }}
           include-matrix: false
       - name: Set the ADAS cache directory
         run: echo "RUNES2P_ADAS_CACHE=$HOME/.cache/Runes2P/adas" >> "$GITHUB_ENV"
@@ -171,9 +183,9 @@ jobs:
       # kept in the cached depot)
       - name: Install the test environment
         run: |
-          julia --project=test -e 'using Pkg; Pkg.instantiate(); Pkg.Artifacts.ensure_all_artifacts_installed("test/Artifacts.toml"; include_lazy=true)'
+          julia -O$OPT_LEVEL --project=test -e 'using Pkg; Pkg.instantiate(); Pkg.Artifacts.ensure_all_artifacts_installed("test/Artifacts.toml"; include_lazy=true)'
       - name: Run the group
-        run: julia --project=test test/runtests.jl --index ${{ matrix.index }} --results "results/group-${{ matrix.index }}.toml"
+        run: julia -O$OPT_LEVEL --project=test test/runtests.jl --index ${{ matrix.index }} --results "results/group-${{ matrix.index }}.toml"
       - name: Upload the summary of the group
         if: always()
         uses: actions/upload-artifact@v7
