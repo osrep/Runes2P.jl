@@ -46,7 +46,8 @@ permissions:
 # re-run of a push waits and cancels nothing, since it may be older than the run at the tip. A
 # run of a draft skips the suite and has a group of its own: GitHub can create the run of a push
 # made while the pull request was a draft only after the run of ready_for_review, and in one
-# group that late run would cancel the suite of the ready pull request.
+# group that late run would cancel the suite of the ready pull request. A manual run has a group
+# per optimisation level, so that runs at two levels on one branch do not wait for each other.
 concurrency:
   group: ${{ format('{0}-{1}{2}{3}{4}', github.workflow, github.ref, github.event.pull_request.draft && '-draft' || '', github.event_name == 'push' && '-push' || '', inputs.opt_level && format('-O{0}', inputs.opt_level) || '') }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.run_attempt == '1') }}

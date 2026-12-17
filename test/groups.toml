@@ -16,8 +16,8 @@
 # time in the full suite of CI at -O2, from one or two runs. Runs of the same group differ by
 # up to a factor of about 2.
 #
-# The full suite of CI runs one group per job, at most 20 jobs at a time. More than 20 groups
-# would wait for a free job, so this file has at most 20 groups.
+# The full suite of CI runs one group per job. GitHub runs at most 20 jobs at a time for the
+# organization, so this file has at most 20 groups.
 #
 # A new test file goes into a group of its tier, or into the group `component`.
 

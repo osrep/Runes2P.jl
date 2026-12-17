@@ -4,8 +4,9 @@
 #
 # This file holds the slowing down at p = 0 with plasma derivatives, the transfer from a
 # slowing-down tail to the cold electrons against the friction power of superthermal electrons,
-# the energy of radial transport in the total energy with its budget at each radius, and a
-# field term without collisions. The checks of the row are in test_energy_budget_row.jl and
+# the energy of radial transport in the total energy with its budget at each radius, radial
+# transport next to the sinks under an upwind side that a field turns, and a field term without
+# collisions. The checks of the row are in test_energy_budget_row.jl and
 # test_energy_budget_updates.jl, and the budgets of whole systems in
 # test_energy_budget_systems.jl.
 import ForwardDiff
