@@ -17,7 +17,8 @@ The rules below cover the branches, the checks of a pull request, its review, it
 - Open a pull request as a draft while it is in progress.
   The lint (below), the code style check, the format check, the component tests and the docs build run on every push to a pull request.
   The full suite runs once a pull request into `dev` or `main` is marked ready, and again on every push after that.
-- The full suite also runs on every push to `dev`, whatever the push changes, and once a week.
+  On a pull request it runs at `-O0`, which compiles faster ([`test/README.md`](test/README.md), "Optimisation level").
+- The full suite also runs at `-O2` on every push to `dev`, whatever the push changes, and once a week.
   A newer push to `dev` cancels the run of the older one, since the newer run tests that commit too.
 - A pull request that changes no code skips the job of the component tests, whose check counts as passed.
   It runs no full suite either, and the check Full suite passes without tests.
@@ -57,7 +58,7 @@ The paragraphs after them name the data that some tests need.
 
 ```sh
 julia --project=. -e 'using Pkg; Pkg.test()'                                   # every group
-julia -O0 --project=test test/runtests.jl component                            # the component tests
+julia -O0 --project=test test/runtests.jl component component-2                # the component tests
 julia --project=test test/runtests.jl --files test_grids.jl,test_layout.jl     # named files
 ```
 

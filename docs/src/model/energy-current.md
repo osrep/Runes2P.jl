@@ -38,7 +38,7 @@ With a runaway grid, [`free_electron_energy_transfer_term`](@ref) takes its plac
 The row may also hold [`InterfaceCollisionWorkTerm`](@ref), which is optional.
 It belongs there, with `coefficient = -1`, where a hot-tail grid and a runaway grid share a momentum interface and the row holds [`free_electron_energy_transfer_term`](@ref) of both grids.
 Neither moment holds the electron-electron work on the electrons that cross the interface, so without the term the cold electrons miss that work.
-The test set "the energy budgets of two grids across the interface" of `test/test_energy_budget.jl` builds no such row: it sums the channels of the two grids by hand.
+The test set "the energy budgets of two grids across the interface" of `test/test_energy_budget_systems.jl` builds no such row: it sums the channels of the two grids by hand.
 The work is 71 W/m³ and 146 W/m³ at the two radii there, and with it the sum closes to 6.0e-16 of the largest channel.
 
 DREAM's equation of ``T_\mathrm{cold}`` (`src/Settings/Equations/T_cold.cpp`, DREAM v26.5) has every channel of the table but [`SecondaryHeatingTerm`](@ref) and [`InterfaceCollisionWorkTerm`](@ref).
@@ -272,7 +272,7 @@ It also enters through [`InterfaceEnergyFluxTerm`](@ref) for the electrons that 
 The row charges ``E j_\mathrm{hot}`` for the work of the field on the hot region.
 The energy moment of the discrete field term over that region differs from it.
 The difference includes the energy ``E_k(p_0)\, \Gamma``, with ``E_k(p_0) = m_e c^2 (\gamma(p_0) - 1)`` and ``\Gamma`` the flux of electrons that the field moves across the threshold ``p_0``, which the total energy takes from the cold electrons.
-`test/test_energy_budget.jl` compares the two in a driven fully kinetic plasma, next to the transfer from a slowing-down tail and the checks of the row.
+`test/test_energy_budget_systems.jl` compares the two in a driven fully kinetic plasma.
 
 ## Energy transfer between the distributions
 
@@ -410,7 +410,7 @@ The term charges the work of the electron-electron collisions to the cold electr
 The cold electrons are the targets of these collisions, and inside each grid they gain the energy that the collisions take from the electrons.
 Where the friction pulls electrons down through the face, the cold electrons gain the step of each of them, and where the energy diffusion pushes electrons up, they pay it.
 
-`test/test_energy_budget.jl` closes the energy of the two grids across the face under a field, with the whole step of the field at the face written out as a channel of its own and without the row of the total energy.
+`test/test_energy_budget_systems.jl` closes the energy of the two grids across the face under a field, with the whole step of the field at the face written out as a channel of its own and without the row of the total energy.
 Without a field, it conserves the total energy of a two-grid system through the row of the total energy with the term.
 Both tests also show what they miss without the term.
 With a field, the row of the total energy counts the part of the step of the field up to the face twice, as described above.
