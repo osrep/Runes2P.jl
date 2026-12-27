@@ -8,9 +8,10 @@
 using HDF5
 
 # the largest difference relative to the largest value of DREAM's quantity, about ten times the
-# value measured (in the comment)
+# value measured (in the comment), and at least 1e-13, which leaves room for the round-off of
+# another CPU
 const CORONAL = 1e-13   # 1.2e-14 of the neon density, over the profile
-const SHAPES = 2e-15    # 1.6e-16 of the largest f_re, round-off
+const SHAPES = 1e-13    # 1.6e-16 of the largest f_re, round-off
 
 @testset "the starts of a run against DREAM" begin
     @testset "runaway shapes" begin

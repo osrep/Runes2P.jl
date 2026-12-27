@@ -16,7 +16,8 @@ using HDF5
 include(joinpath(@__DIR__, "example_disruption.jl"))
 
 # the largest relative difference of each quantity over the steps of runs 1 and 2: about ten
-# times the larger of the two runs, measured at the default optimisation level (in the comment).
+# times the larger of the two runs, measured at the default optimisation level (in the comment),
+# and at least 1e-13, which leaves room for the round-off of another CPU.
 # DREAM's Newton tolerance of these runs is 1e-7 (generate.py:276).
 #! format: off
 const TOLERANCES = Dict("E_field" => 1e-8,    # 7.7e-10, run 2 (the rescale by I_p of run 1)
@@ -30,10 +31,10 @@ const TOLERANCES = Dict("E_field" => 1e-8,    # 7.7e-10, run 2 (the rescale by I
                         "f_hot" => 3e-10,     # 2.7e-11
                         "n_hot" => 2e-10,     # 1.7e-11
                         "n_i" => 1e-13,       # round-off of the D background
-                        "n_cold" => 2e-14,    # 2.0e-15
-                        "W_cold" => 1e-14,    # 2.7e-16
-                        "T_cold" => 1e-14,    # round-off of the prescribed profile
-                        "n_tot" => 1e-14)     # 0, the D background
+                        "n_cold" => 1e-13,    # 2.0e-15
+                        "W_cold" => 1e-13,    # 2.7e-16
+                        "T_cold" => 1e-13,    # round-off of the prescribed profile
+                        "n_tot" => 1e-13)     # 0, the D background
 #! format: on
 # the state handed to the ionization phase against DREAM's first state of that phase, per unknown
 # relative to its largest value: the differences of the end of run 2 (7.7e-10 measured)

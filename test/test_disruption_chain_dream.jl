@@ -22,7 +22,7 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 
 # the largest relative difference of each quantity over the steps of both phases of the chain:
 # about ten times the larger of the two measured at the default optimisation level (in the
-# comment)
+# comment), and at least 1e-13, which leaves room for the round-off of another CPU
 #! format: off
 const CHAIN_TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
                               "j_tot" => 6e-9,      # 5.9e-10, from the initialization
@@ -39,7 +39,7 @@ const CHAIN_TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
                               "j_re" => 5e-10,      # 3.6e-11, over the radii
                               "W_i" => 5e-10,       # 4.8e-11
                               "I_p" => 2e-10,       # 1.3e-11, from the initialization
-                              "n_tot" => 1e-14)     # 3.8e-16, round-off of the quasi-neutral sum
+                              "n_tot" => 1e-13)     # 3.8e-16, round-off of the quasi-neutral sum
 # n_re and j_re at the first radius, per radius as in test_disruption_dream.jl (3.6e-11 measured),
 # and the growth of n_re over the quench at the second radius (1.9e-3)
 const FIRST_RADIUS = 5e-10

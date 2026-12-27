@@ -35,7 +35,10 @@
 using HDF5
 
 # the largest differences relative to DREAM's value, about ten times the measured value
-# (in the comment above each), or round-off
+# (in the comment above each), or round-off. A bound against DREAM's value is at least 1e-13,
+# which leaves room for the round-off of another CPU
+# 1.6e-16 of the largest f_re at the start, round-off
+const HEATING_RUN_START = 1e-13
 # 2.7e-5 of T_cold and 2.7e-5 of W_cold at the last step
 const HEATING_RUN_TEMPERATURE = 3e-4
 # 6.9e-9 of T_cold from the replay of DREAM's steps
@@ -43,9 +46,10 @@ const HEATING_RUN_REPLAY = 1e-7
 # 9.8e-7 of the largest f_re, the largest over the steps
 const HEATING_RUN_DISTRIBUTION = 1e-5
 # 2.4e-16 without the flux through p = 0, round-off
-const HEATING_RUN_FIRST_STEP = 1e-14
-# 4.0e-16 (compat = dream) and 6.0e-16 (compat = runes2p) of the density of f_re at the
-# start, round-off
+const HEATING_RUN_FIRST_STEP = 1e-13
+# a budget of the run itself: the change of the density of f_re in a step and over the run.
+# Measured over the run: 4.0e-16 (compat = dream) and 6.0e-16 (compat = runes2p) of the density
+# at the start, round-off
 const HEATING_RUN_DENSITY = 1e-14
 # with the operator's default flux through p = 0 the first step departs from DREAM's by
 # 1.06e-4 of the largest value and loses 1.55e-4 of the density: at least half of each
@@ -84,7 +88,7 @@ const HEATING_RUN_DEFAULT_FIRST_STEP = 5e-5
             largest_difference(u, k) = maximum(abs, distribution(u) .-
                                                     f_dream[:, :, 1, k]) /
                                        maximum(abs, f_dream[:, :, 1, k])
-            @test largest_difference(case.initial_state, 1) < 2e-15
+            @test largest_difference(case.initial_state, 1) < HEATING_RUN_START
 
             solution = integrate(case.system, case.initial_state, times)
             @test all(solution.statistics.accepted)

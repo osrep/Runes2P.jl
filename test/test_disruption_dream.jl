@@ -19,8 +19,8 @@ using HDF5
 include(joinpath(@__DIR__, "example_disruption.jl"))
 
 # the largest relative difference of each quantity over the steps of both phases: about ten
-# times the larger of the two measured at the default optimisation level (in the comment),
-# so that a change of the method shows while a change of the rounding does not
+# times the larger of the two measured at the default optimisation level (in the comment), and
+# at least 1e-13, so that a change of the method shows while a change of the rounding does not
 #! format: off
 const TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
                         "j_tot" => 2e-11,     # 1.9e-12
@@ -37,7 +37,7 @@ const TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
                         "j_re" => 2e-10,      # 1.4e-11 at the second radius, per radius (5.5e-12 at the first), at -O0
                         "I_p" => 2e-11,       # 1.3e-12
                         "psi_p" => 7e-12,     # 6.8e-13
-                        "n_tot" => 1e-14)     # 5.0e-16, round-off of the quasi-neutral sum
+                        "n_tot" => 1e-13)     # 5.0e-16, round-off of the quasi-neutral sum
 #! format: on
 
 @testset "the disruption case against DREAM" begin

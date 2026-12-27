@@ -14,8 +14,9 @@
 using HDF5
 
 # the largest difference relative to the largest value of DREAM's heating over the radii at each
-# step, about ten times the value measured (in the comment)
-const HEATING_RUNAWAY = 2e-14   # 1.7e-15, round-off
+# step, about ten times the value measured (in the comment), and at least 1e-13, which leaves
+# room for the round-off of another CPU
+const HEATING_RUNAWAY = 1e-13   # 1.7e-15, round-off
 const HEATING_HOT_TAIL = 3e-7   # 2.3e-8 in the ionization phase, 7.1e-9 in the quench
 
 # the heating of FrictionEnergyTransferTerm per radius from the distribution `f` on `grid`

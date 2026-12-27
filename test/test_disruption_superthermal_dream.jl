@@ -22,7 +22,8 @@ using HDF5
 include(joinpath(@__DIR__, "example_disruption.jl"))
 
 # the largest relative difference of each quantity over the steps of runs 1 and 2, about ten
-# times the larger of the two measured at the default optimisation level (in the comment)
+# times the larger of the two measured at the default optimisation level (in the comment), and at
+# least 1e-13, which leaves room for the round-off of another CPU
 #! format: off
 const SUPERTHERMAL_INITIALIZATION = Dict("E_field" => 2e-8,    # 1.3e-9, run 2 (the rescale)
                                          "j_tot" => 2e-8,      # 1.5e-9
@@ -35,10 +36,10 @@ const SUPERTHERMAL_INITIALIZATION = Dict("E_field" => 2e-8,    # 1.3e-9, run 2 (
                                          "n_hot" => 2e-9,      # 1.4e-10
                                          "f_hot" => 2e-10,     # 1.9e-11
                                          "n_cold" => 5e-13,    # 3.2e-14
-                                         "W_cold" => 5e-14,    # 3.1e-15
-                                         "T_cold" => 1e-14,    # round-off of the prescribed profile
+                                         "W_cold" => 1e-13,    # 3.1e-15
+                                         "T_cold" => 1e-13,    # round-off of the prescribed profile
                                          "n_i" => 1e-13,       # round-off of the D background
-                                         "n_tot" => 1e-14)     # 0
+                                         "n_tot" => 1e-13)     # 0
 # the same over the steps of both phases
 const SUPERTHERMAL_PHASES = Dict("n_i" => 5e-5,       # 3.5e-6
                                  "j_tot" => 1e-8,      # 9.8e-10, from the initialization
@@ -55,14 +56,14 @@ const SUPERTHERMAL_PHASES = Dict("n_i" => 5e-5,       # 3.5e-6
                                  "n_re" => 2e-9,      # 1.7e-10
                                  "j_re" => 2e-9,      # 1.7e-10
                                  "I_p" => 1e-11,      # 8.9e-13
-                                 "n_tot" => 1e-14)    # 3.8e-16, round-off of the quasi-neutral sum
+                                 "n_tot" => 1e-13)    # 3.8e-16, round-off of the quasi-neutral sum
 #! format: on
 # n_re and j_re per radius in the phases of the chain: 3.8e-4 at the second radius, from the
 # initialization
 const SUPERTHERMAL_PER_RADIUS = 5e-3
 # the phases started from DREAM's state: the largest relative difference over the steps of both,
-# about ten times the larger measured at the default optimisation level (in the comment); n_re
-# and j_re per radius
+# about ten times the larger measured at the default optimisation level (in the comment), and at
+# least 1e-13; n_re and j_re per radius
 #! format: off
 const SUPERTHERMAL_FROM_DREAM = Dict("n_i" => 5e-5,       # 3.2e-6
                                      "j_tot" => 2e-11,     # 2.0e-12
@@ -79,7 +80,7 @@ const SUPERTHERMAL_FROM_DREAM = Dict("n_i" => 5e-5,       # 3.2e-6
                                      "j_re" => 2e-10,     # 1.8e-11, per radius
                                      "I_p" => 2e-11,      # 1.2e-12
                                      "psi_p" => 7e-12,    # 6.9e-13
-                                     "n_tot" => 1e-14)    # 3.8e-16
+                                     "n_tot" => 1e-13)    # 3.8e-16
 #! format: on
 # the state handed to the ionization phase against DREAM's first state of that phase, per unknown
 # relative to its largest value: 1.3e-8 measured (the cold density, the free electrons less those of

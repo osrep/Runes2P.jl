@@ -1044,8 +1044,8 @@ end
 
 # the largest relative difference of each quantity over the window of
 # test_disruption_runaway_dream.jl, also used by test_mkl_pardiso.jl: about ten times the larger
-# of the two measured at -O0 and at the default optimisation level (in the comment), so that a
-# change of the method shows while a change of the rounding does not
+# of the two measured at -O0 and at the default optimisation level (in the comment), and at
+# least 1e-13, so that a change of the method shows while a change of the rounding does not
 #! format: off
 const WINDOW_TOLERANCES = Dict("f_hot" => 5e-8,      # 4.9e-9
                                "f_re" => 2e-8,       # 1.1e-9
@@ -1063,7 +1063,7 @@ const WINDOW_TOLERANCES = Dict("f_hot" => 5e-8,      # 4.9e-9
                                "I_p" => 3e-11,       # 2.8e-12
                                "j_tot" => 4e-11,     # 3.5e-12
                                "psi_p" => 2e-11,     # 1.4e-12
-                               "n_tot" => 1e-14)     # 2.5e-16, round-off of the quasi-neutral sum
+                               "n_tot" => 1e-13)     # 2.5e-16, round-off of the quasi-neutral sum
 #! format: on
 
 # the window of DREAM's states `start` (a window of `read_dream_state`) from its first state, at
