@@ -225,8 +225,8 @@ const DREAM_SELF_CONSISTENT_DATA = reference_file("dream_self_consistent_field.h
             end
             # observed largest differences, relative to the largest value of DREAM: 2e-13 in the
             # field, 1e-14 in the flux, 1e-13 in the currents and the hot density, 2e-15 in the
-            # runaway density, and 9e-8 in the magnitude of the source, which follows from the
-            # change of the density over a step. 1.5e-12 in f_hot and 2.0e-11 in f_re (above).
+            # runaway density, and 8e-8 in the magnitude of the source, which follows from the
+            # change of the density over a step. 3.4e-12 in f_hot and 2.0e-11 in f_re (above).
             # 99 Newton iterations in the 30 steps (DREAM: 3 per step and 5 in the first),
             # 21 colors for 3756 unknowns
             for (name, error) in errors
@@ -234,10 +234,10 @@ const DREAM_SELF_CONSISTENT_DATA = reference_file("dream_self_consistent_field.h
             end
             @test sum(solution.statistics.newton_iterations) <= 4 * (length(times) - 1)
             @test jacobian_colors(system) <= 21
-            # observed with the corrected conductivity: 1.1e-13 of the field, 1.6e-12 of f_hot and
-            # f_re, 1.9e-15 of the plasma current, 5.8e-8 of the source. The correction raises
-            # the plasma current at the end from 138 kA to 198 kA and lowers the field at the
-            # axis from 1.10 to 0.89 V/m
+            # observed with the corrected conductivity: 1.1e-13 of the field, 1.3e-12 of f_hot,
+            # 1.6e-12 of f_re, 1.9e-15 of the plasma current, 8.1e-8 of the source. The
+            # correction raises the plasma current at the end from 138 kA to 198 kA and lowers
+            # the field at the axis from 1.10 to 0.89 V/m
             # the field changes during the run, and nothing leaves the runaway grid
             field = data[:electric_field]
             @test maximum(abs.(field[:, end] .- field[:, 2]) ./ abs.(field[:, 2])) > 0.02

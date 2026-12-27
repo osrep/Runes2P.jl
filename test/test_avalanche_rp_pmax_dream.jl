@@ -1,6 +1,6 @@
 # The avalanche of the kinetic Rosenbluth-Putvinski source against the upper momentum
 # boundary p_max of the hot-tail grid, against DREAM's AVALANCHE_MODE_KINETIC
-# (reference/dream/cases/avalanche_kinetic.py source=rp, DREAM v26.5). The case chooses
+# (reference/dream/cases/avalanche_kinetic.py source=rp, DREAM v26.12). The case chooses
 # fully ionized deuterium at 100 eV and 1e20 m⁻³, E = 20 E_c, complete screening, the
 # constant Coulomb logarithm, centred interpolation, f = 0 beyond p_max, a hot-tail grid only
 # with cells of 0.01 below p = 0.6 and of 0.1 above, 14 pitch cells, the cutoff of the

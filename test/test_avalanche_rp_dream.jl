@@ -34,8 +34,7 @@ using HDF5
         # DREAM's S_ava, (p, ξ, radius) as HDF5 gives it to Julia: every cell 1 + 3.0e-9
         # times DREAM's. The prefactor is r₀² c here, with the classical electron radius of
         # the package (CODATA 2014), against e⁴/((4πε₀ mₑc)² c) of its other constants in
-        # DREAM. The sign is the one of the set: DREAM v26.5 stores the source with the sign
-        # of the operator.
+        # DREAM. The sign is the one of the set (`S_ava_sign` of `DREAM_REFERENCE_SETS`).
         S = DREAM_REFERENCE_SETS[reference_set("dream_rp_avalanche.h5")].S_ava_sign .*
             data["S_ava"]
         for ir in 1:nr
