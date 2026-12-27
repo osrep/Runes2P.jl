@@ -16,6 +16,6 @@ build_set() {  # build_set <set name> <DREAM ref> <DREAM commit>
     ln -sfn ../petsc "$set_dir/petsc"   # the case scripts read ROOT/petsc/include/petscversion.h
     SET_DIR="$set_dir" DREAM_REF="$2" DREAM_COMMIT="$3" timed "build-$1" nice -n 10 pixi run --frozen build-dream
 }
-SET_DIR="$PWD/dream-v26.5" timed build-petsc nice -n 10 pixi run --frozen build-petsc
-build_set dream-v26.5 v26.5 ecdd5e146537c77602c9d7cc76b36100200e4b9a
+SET_DIR="$PWD/dream-v26.12" timed build-petsc nice -n 10 pixi run --frozen build-petsc
+build_set dream-v26.12 v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3
 build_set dream-boltzmann-eqterm-93d27e17 boltzmann-eqterm 93d27e1763827e19dafb1fe790e99c2688ad6d62

@@ -28,27 +28,27 @@ export write_adf11, SquareRootDecayTerm, ArctangentTerm, ConstantSourceTerm, Exc
 # RUNES2P_REFERENCE_DIR, the layout of the folder `out/` that reference/dream/run_all.sh
 # writes (`reference_file`). Each DREAM set holds the branch
 # and the commit that its files store as `dream_branch` and `dream_commit`, and `S_ava_sign`,
-# the factor that turns the stored `hottail/S_ava` into the source: DREAM v26.5 stores the
-# source with the sign of the operator, the branch boltzmann-eqterm flips it to the sign of
-# the source (src/OtherQuantityHandler.cpp), and `build`, the folder of reference/dream/ with the
-# DREAM checkout that made it (dream-v26.5-disruption, dream-v26.5-initial-state,
-# dream-v26.5-runaway-grid and dream-v26.5-avalanche-rp share that of dream-v26.5).
+# the factor that turns the stored `hottail/S_ava` into the source: v26.12 and the branch
+# boltzmann-eqterm store it flipped to the sign of the source (src/OtherQuantityHandler.cpp),
+# and `build`, the folder of reference/dream/ with the DREAM checkout that made it
+# (dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid and
+# dream-v26.12-avalanche-rp share that of dream-v26.12).
 const DREAM_REFERENCE_SETS = Dict(
-    "dream-v26.5" =>
-        (branch = "v26.5", commit = "ecdd5e146537c77602c9d7cc76b36100200e4b9a",
-            S_ava_sign = -1, build = "dream-v26.5"),
-    "dream-v26.5-disruption" =>
-        (branch = "v26.5", commit = "ecdd5e146537c77602c9d7cc76b36100200e4b9a",
-            S_ava_sign = -1, build = "dream-v26.5"),
-    "dream-v26.5-initial-state" =>
-        (branch = "v26.5", commit = "ecdd5e146537c77602c9d7cc76b36100200e4b9a",
-            S_ava_sign = -1, build = "dream-v26.5"),
-    "dream-v26.5-runaway-grid" =>
-        (branch = "v26.5", commit = "ecdd5e146537c77602c9d7cc76b36100200e4b9a",
-            S_ava_sign = -1, build = "dream-v26.5"),
-    "dream-v26.5-avalanche-rp" =>
-        (branch = "v26.5", commit = "ecdd5e146537c77602c9d7cc76b36100200e4b9a",
-            S_ava_sign = -1, build = "dream-v26.5"),
+    "dream-v26.12" =>
+        (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
+            S_ava_sign = 1, build = "dream-v26.12"),
+    "dream-v26.12-disruption" =>
+        (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
+            S_ava_sign = 1, build = "dream-v26.12"),
+    "dream-v26.12-initial-state" =>
+        (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
+            S_ava_sign = 1, build = "dream-v26.12"),
+    "dream-v26.12-runaway-grid" =>
+        (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
+            S_ava_sign = 1, build = "dream-v26.12"),
+    "dream-v26.12-avalanche-rp" =>
+        (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
+            S_ava_sign = 1, build = "dream-v26.12"),
     "dream-boltzmann-eqterm-93d27e17" => (branch = "boltzmann-eqterm",
         commit = "93d27e1763827e19dafb1fe790e99c2688ad6d62",
         S_ava_sign = 1, build = "dream-boltzmann-eqterm-93d27e17"))
@@ -56,45 +56,45 @@ const DREAM_REFERENCE_SETS = Dict(
 # every data file with its set and, for the output of a DREAM example, the `example_commit`
 # that it stores: the last commit that changed the example in the DREAM of the set
 const REFERENCE_FILES = Dict(
-    "dream_cold_energy.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_collisions.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_cooling_positivity.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_disruption_small.h5" => (set = "dream-v26.5", example_commit = nothing),
+    "dream_cold_energy.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_collisions.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_cooling_positivity.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_disruption_small.h5" => (set = "dream-v26.12", example_commit = nothing),
     "dream_disruption_chain_small.h5" =>
-        (set = "dream-v26.5-disruption", example_commit = nothing),
+        (set = "dream-v26.12-disruption", example_commit = nothing),
     "dream_disruption_superthermal_small.h5" =>
-        (set = "dream-v26.5-disruption", example_commit = nothing),
+        (set = "dream-v26.12-disruption", example_commit = nothing),
     "dream_coronal_start.h5" =>
-        (set = "dream-v26.5-initial-state", example_commit = nothing),
+        (set = "dream-v26.12-initial-state", example_commit = nothing),
     "dream_runaway_shapes.h5" =>
-        (set = "dream-v26.5-initial-state", example_commit = nothing),
+        (set = "dream-v26.12-initial-state", example_commit = nothing),
     "dream_runaway_heating.h5" =>
-        (set = "dream-v26.5-initial-state", example_commit = nothing),
+        (set = "dream-v26.12-initial-state", example_commit = nothing),
     "dream_disruption_superthermal_channels_small.h5" =>
-        (set = "dream-v26.5-initial-state", example_commit = nothing),
+        (set = "dream-v26.12-initial-state", example_commit = nothing),
     "dream_disruption_runaway_small.h5" =>
-        (set = "dream-v26.5-runaway-grid", example_commit = nothing),
-    "dream_dreicer_kinetic.h5" => (set = "dream-v26.5", example_commit = nothing),
+        (set = "dream-v26.12-runaway-grid", example_commit = nothing),
+    "dream_dreicer_kinetic.h5" => (set = "dream-v26.12", example_commit = nothing),
     "dream_example_runaway.h5" =>
-        (set = "dream-v26.5", example_commit = "6b5708b85ea7f7bf506f2c381ebb285d1dac527f"),
+        (set = "dream-v26.12", example_commit = "6b5708b85ea7f7bf506f2c381ebb285d1dac527f"),
     "dream_flux_limiters.h5" =>
-        (set = "dream-v26.5", example_commit = "85429e60195257a01195de95f9d559457b8d4f75"),
-    "dream_ion_energy.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_ion_rates.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_kinetic_ionization.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_kinetic_operator.h5" => (set = "dream-v26.5", example_commit = nothing),
+        (set = "dream-v26.12", example_commit = "85429e60195257a01195de95f9d559457b8d4f75"),
+    "dream_ion_energy.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_ion_rates.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_kinetic_ionization.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_kinetic_operator.h5" => (set = "dream-v26.12", example_commit = nothing),
     "dream_pmax_boundary.h5" =>
-        (set = "dream-v26.5", example_commit = "85429e60195257a01195de95f9d559457b8d4f75"),
-    "dream_radial_transport.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_rp_avalanche.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_runaway_rates.h5" => (set = "dream-v26.5", example_commit = nothing),
-    "dream_self_consistent_field.h5" => (set = "dream-v26.5", example_commit = nothing),
+        (set = "dream-v26.12", example_commit = "85429e60195257a01195de95f9d559457b8d4f75"),
+    "dream_radial_transport.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_rp_avalanche.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_runaway_rates.h5" => (set = "dream-v26.12", example_commit = nothing),
+    "dream_self_consistent_field.h5" => (set = "dream-v26.12", example_commit = nothing),
     "dream_avalanche_rp_pmax5.h5" =>
-        (set = "dream-v26.5-avalanche-rp", example_commit = nothing),
+        (set = "dream-v26.12-avalanche-rp", example_commit = nothing),
     "dream_avalanche_rp_pmax10.h5" =>
-        (set = "dream-v26.5-avalanche-rp", example_commit = nothing),
+        (set = "dream-v26.12-avalanche-rp", example_commit = nothing),
     "dream_avalanche_rp_pmax20.h5" =>
-        (set = "dream-v26.5-avalanche-rp", example_commit = nothing),
+        (set = "dream-v26.12-avalanche-rp", example_commit = nothing),
     "dream_avalanche_kinetic.h5" =>
         (set = "dream-boltzmann-eqterm-93d27e17", example_commit = nothing),
     "dream_example_avalanche.h5" => (set = "dream-boltzmann-eqterm-93d27e17",

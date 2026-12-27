@@ -1045,25 +1045,28 @@ end
 # the largest relative difference of each quantity over the window of
 # test_disruption_runaway_dream.jl, also used by test_mkl_pardiso.jl: about ten times the larger
 # of the two measured at -O0 and at the default optimisation level (in the comment), and at
-# least 1e-13, so that a change of the method shows while a change of the rounding does not
+# least 1e-13, so that a change of the method shows while a change of the rounding does not.
+# DREAM's states lie within its Newton tolerance of the exact solution (relative 2e-6 in phase 2
+# of reference/dream/cases/disruption_kinetic.py), so a change of DREAM's Jacobian moves them by
+# up to 2e-7 and changes these differences
 #! format: off
-const WINDOW_TOLERANCES = Dict("f_hot" => 5e-8,      # 4.9e-9
-                               "f_re" => 2e-8,       # 1.1e-9
-                               "j_re" => 2e-8,       # 1.2e-9
-                               "n_re" => 2e-8,       # 1.1e-9
-                               "n_hot" => 6e-8,      # 5.9e-9
-                               "E_field" => 5e-8,    # 4.8e-9
-                               "j_hot" => 1e-9,      # 8.1e-11
+const WINDOW_TOLERANCES = Dict("f_hot" => 6e-8,      # 5.6e-9
+                               "f_re" => 5e-8,       # 4.7e-9
+                               "j_re" => 6e-8,       # 5.3e-9
+                               "n_re" => 6e-8,       # 5.1e-9
+                               "n_hot" => 4e-7,      # 3.3e-8
+                               "E_field" => 6e-7,    # 5.5e-8
+                               "j_hot" => 6e-10,     # 5.7e-11
                                "n_i" => 3e-7,        # 2.2e-8
-                               "j_ohm" => 4e-8,      # 3.8e-9
+                               "j_ohm" => 2e-7,      # 1.8e-8
                                "n_cold" => 5e-8,     # 4.5e-9
-                               "T_cold" => 1e-8,     # 9.8e-10
+                               "T_cold" => 2e-8,     # 1.2e-9
                                "W_cold" => 5e-8,     # 4.6e-9
-                               "W_i" => 1e-8,        # 9.1e-10
-                               "I_p" => 3e-11,       # 2.8e-12
-                               "j_tot" => 4e-11,     # 3.5e-12
-                               "psi_p" => 2e-11,     # 1.4e-12
-                               "n_tot" => 1e-13)     # 2.5e-16, round-off of the quasi-neutral sum
+                               "W_i" => 2e-8,        # 1.1e-9
+                               "I_p" => 2e-10,       # 1.3e-11
+                               "j_tot" => 2e-10,     # 1.7e-11
+                               "psi_p" => 7e-11,     # 6.7e-12
+                               "n_tot" => 1e-13)     # 6.3e-16, round-off of the quasi-neutral sum
 #! format: on
 
 # the window of DREAM's states `start` (a window of `read_dream_state`) from its first state, at

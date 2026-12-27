@@ -1,6 +1,6 @@
 # The heating of the cold electrons by the friction of a distribution, FrictionEnergyTransferTerm,
 # against DREAM's CollisionalEnergyTransferKineticTerm as DREAM saves it (set
-# dream-v26.5-initial-state), term by term on DREAM's own states at every saved step:
+# dream-v26.12-initial-state), term by term on DREAM's own states at every saved step:
 # - by the runaway grid of DREAM's examples/init_f_re with T_cold self-consistent
 #   (dream_runaway_heating.h5, Tcold_fre_coll). The example takes semi-implicit steps
 #   (LINEAR_IMPLICIT), in which DREAM evaluates the collision frequency at the plasma of the start

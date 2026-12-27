@@ -3,23 +3,23 @@
 # the GSL program in ../gsl/.
 #
 # Usage: bash run_all.sh [<data directory>] [set ...]
-#   sets: dream-v26.5, dream-v26.5-disruption, dream-v26.5-initial-state, dream-v26.5-runaway-grid,
-#   dream-v26.5-avalanche-rp, dream-boltzmann-eqterm-93d27e17, gsl-2.8 (default: all)
+#   sets: dream-v26.12, dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid,
+#   dream-v26.12-avalanche-rp, dream-boltzmann-eqterm-93d27e17, gsl-2.8 (default: all)
 #   The data directory defaults to the folder of this script. A first argument that is not
 #   the name of a set is taken as the data directory.
 #   ONLY="<script> ..." in the environment runs only those case scripts of the DREAM sets.
 #
 # The data directory holds pixi.toml, pixi.lock and scripts/ of this folder, and what
 # build_all.sh builds there: petsc/ and one directory per DREAM build with DREAM/ and build/
-# (dream-v26.5-disruption, dream-v26.5-initial-state, dream-v26.5-runaway-grid and
-# dream-v26.5-avalanche-rp run on the build of dream-v26.5).
+# (dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid and
+# dream-v26.12-avalanche-rp run on the build of dream-v26.12).
 # The case scripts are copied into <build>/cases/, because they find dreami, the DREAM checkout
 # and PETSc relative to their own folder. The outputs go to out/<set>/, the working files to
 # work/<set>/ and the logs to logs/.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-SET_NAMES=(dream-v26.5 dream-v26.5-disruption dream-v26.5-initial-state dream-v26.5-runaway-grid
-    dream-v26.5-avalanche-rp dream-boltzmann-eqterm-93d27e17 gsl-2.8)
+SET_NAMES=(dream-v26.12 dream-v26.12-disruption dream-v26.12-initial-state dream-v26.12-runaway-grid
+    dream-v26.12-avalanche-rp dream-boltzmann-eqterm-93d27e17 gsl-2.8)
 DATA_DIR="$HERE"
 if [[ $# -gt 0 && " ${SET_NAMES[*]} " != *" $1 "* ]]; then
     DATA_DIR="$(cd "$1" && pwd)"
@@ -30,7 +30,7 @@ SETS=("$@")
 
 # cases of each DREAM set: <script> <output file> [arguments]; runaway_rates before
 # dreicer_kinetic, which reads the fields of dream_runaway_rates.h5 from the same set.
-V265_CASES=(
+V2612_CASES=(
     "collision_frequencies dream_collisions.h5"
     "cold_energy_fluid dream_cold_energy.h5"
     "cooling_positivity dream_cooling_positivity.h5 np=200 nxi=5 nt=1000 t_final=10 t_end=1e-3 reltol=1e-10 save=10 variants=centred,tcdf"
@@ -125,18 +125,18 @@ run_dream_set() {  # run_dream_set <set> <build> <commit> <branch label> <case l
 
 for set in "${SETS[@]}"; do
     case $set in
-        dream-v26.5)
-            run_dream_set "$set" "$set" ecdd5e146537c77602c9d7cc76b36100200e4b9a v26.5 "${V265_CASES[@]}" ;;
-        dream-v26.5-disruption)
-            run_dream_set "$set" dream-v26.5 ecdd5e146537c77602c9d7cc76b36100200e4b9a v26.5 "${DISRUPTION_CASES[@]}" ;;
-        dream-v26.5-initial-state)
-            run_dream_set "$set" dream-v26.5 ecdd5e146537c77602c9d7cc76b36100200e4b9a v26.5 "${INITIAL_STATE_CASES[@]}" ;;
-        dream-v26.5-runaway-grid)
+        dream-v26.12)
+            run_dream_set "$set" "$set" d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${V2612_CASES[@]}" ;;
+        dream-v26.12-disruption)
+            run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${DISRUPTION_CASES[@]}" ;;
+        dream-v26.12-initial-state)
+            run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${INITIAL_STATE_CASES[@]}" ;;
+        dream-v26.12-runaway-grid)
             # the assignment holds for this call only
             DISRUPTION_ARGS="$RUNAWAY_GRID_ARGS" \
-                run_dream_set "$set" dream-v26.5 ecdd5e146537c77602c9d7cc76b36100200e4b9a v26.5 "${RUNAWAY_GRID_CASES[@]}" ;;
-        dream-v26.5-avalanche-rp)
-            run_dream_set "$set" dream-v26.5 ecdd5e146537c77602c9d7cc76b36100200e4b9a v26.5 "${AVALANCHE_RP_CASES[@]}" ;;
+                run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${RUNAWAY_GRID_CASES[@]}" ;;
+        dream-v26.12-avalanche-rp)
+            run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${AVALANCHE_RP_CASES[@]}" ;;
         dream-boltzmann-eqterm-93d27e17)
             run_dream_set "$set" "$set" 93d27e1763827e19dafb1fe790e99c2688ad6d62 boltzmann-eqterm "${BOLTZMANN_CASES[@]}" ;;
         gsl-2.8)

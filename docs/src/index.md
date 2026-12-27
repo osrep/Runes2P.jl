@@ -38,7 +38,7 @@ These are requests, not conditions of the licence.
 - The ionization energies of [`IONIZATION_ENERGIES`](@ref) are those of the NIST Atomic Spectra Database (Kramida, Ralchenko, Reader and the NIST ASD Team, [doi:10.18434/T4W30F](https://doi.org/10.18434/T4W30F)), through DREAM's table.
 - NIST ESTAR is the reference of the radiative stopping power that the docstring of [`CollisionSettings`](@ref) names.
   ESTAR: M. J. Berger, J. S. Coursey, M. A. Zucker and J. Chang, NIST Standard Reference Database 124 (2017), [doi:10.18434/T4NC7P](https://doi.org/10.18434/T4NC7P).
-- The DREAM reference data of the tests come from DREAM's public examples and from synthetic cases, generated with DREAM release v26.5 and DREAM's public branch `boltzmann-eqterm`.
+- The DREAM reference data of the tests come from DREAM's public examples and from synthetic cases, generated with DREAM release v26.12 and DREAM's public branch `boltzmann-eqterm`.
   A further set holds GSL 2.8's bicubic interpolation as DREAM uses it, on a synthetic table (see [Reference data](reference-data.md)).
 
 The licences of the code and data that Runes2P builds on are in the file `THIRD_PARTY_NOTICES.md` of the repository.

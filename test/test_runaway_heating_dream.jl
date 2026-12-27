@@ -1,6 +1,6 @@
 # The heating of the cold electrons by a runaway grid in a whole system against DREAM: the
 # case `heating` of reference/dream/cases/initial_state.py (dream_runaway_heating.h5, set
-# dream-v26.5-initial-state), the runaway grid of DREAM's examples/init_f_re with T_cold
+# dream-v26.12-initial-state), the runaway grid of DREAM's examples/init_f_re with T_cold
 # self-consistent, built by `runaway_heating_example` (example_cases.jl) and run over the 20
 # steps of the case. At compat = dream T_cold, W_cold and f_re are compared with DREAM's. At
 # compat = runes2p the run differs from DREAM's in the collision mode of the operator of
