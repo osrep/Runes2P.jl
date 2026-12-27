@@ -1,3 +1,43 @@
+["dream-v26.12"]
+git-tree-sha1 = "8db0a8bfb9eeb5b9fd93c57f544b351e82e814f1"
+lazy = true
+
+    [["dream-v26.12".download]]
+    url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12/dream-v26.12.tar.gz"
+    sha256 = "7aa9a37421db1ba45161fa0890e4eef05434fbb5756f50c3cbfec9fd935f566a"
+
+["dream-v26.12-disruption"]
+git-tree-sha1 = "d9164199ade5ba98484fcd8ac45edefc17e0224d"
+lazy = true
+
+    [["dream-v26.12-disruption".download]]
+    url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-disruption/dream-v26.12-disruption.tar.gz"
+    sha256 = "247bc7ea13a7fb97b46de9b0a2c346324c88990b289b6f6f635de27a49fef8bb"
+
+["dream-v26.12-initial-state"]
+git-tree-sha1 = "dcd8a706d9988624c12929e35c7ca8d308aef344"
+lazy = true
+
+    [["dream-v26.12-initial-state".download]]
+    url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-initial-state/dream-v26.12-initial-state.tar.gz"
+    sha256 = "ca9e753e74b0d8eeb6f3b8457c242e1b184830686f10271176fa748a17b552a3"
+
+["dream-v26.12-runaway-grid"]
+git-tree-sha1 = "a50f14ac4352fd66e9fa66a675c0c6567a0c628c"
+lazy = true
+
+    [["dream-v26.12-runaway-grid".download]]
+    url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-runaway-grid/dream-v26.12-runaway-grid.tar.gz"
+    sha256 = "2eaa01cb0f4a12ee9ff04d0d0b4960f9e682b838c07a8e109ecda5f06e00910e"
+
+["dream-v26.12-avalanche-rp"]
+git-tree-sha1 = "8502cf8a5842c8637ae5e680f849778f392dfe75"
+lazy = true
+
+    [["dream-v26.12-avalanche-rp".download]]
+    url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-avalanche-rp/dream-v26.12-avalanche-rp.tar.gz"
+    sha256 = "5e421457c3abf7a9ac883c1ce0365c40aad1359a9055f257e5d1869dd681a658"
+
 ["dream-boltzmann-eqterm-93d27e17"]
 git-tree-sha1 = "77d8da5460738ec8a58e7c82ea9903be2842fab4"
 lazy = true
