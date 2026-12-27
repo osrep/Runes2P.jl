@@ -91,8 +91,7 @@ A file for which it is false is skipped and reported as broken (Julia's `@test_s
 Every DREAM file records `dream_commit`, `dream_branch` and `petsc_version` as attributes.
 `test/test_kinetic_operator_dream.jl` checks the commit and the branch of every DREAM file against its set.
 With the DREAM checkout of a set's build at `reference/dream/<build>/DREAM` it also checks that the checkout is at that commit, and that each example is unchanged since its recorded commit.
-The build is named after its set.
-`dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid` and `dream-v26.12-avalanche-rp` use that of `dream-v26.12`.
+The build of every DREAM set is `dream-v26.12`.
 Without the checkout these checks are skipped.
 
 Test nodes without network need the sets installed beforehand, on a node that has network:
@@ -105,6 +104,7 @@ julia --project=test -e 'using Pkg; Pkg.Artifacts.ensure_all_artifacts_installed
 
 `reference/dream/README.md` describes the build and the regeneration.
 The toolchain is the pixi environment of `reference/dream/pixi.toml`, with PETSc built from source for both DREAM builds.
+The second build is DREAM commit `93d27e1`, to which the citations refer, and no set is made with it.
 `build_all.sh` checks out the commit of each DREAM build and builds it, and `run_all.sh` runs the cases of the named sets into `out/<set>/`.
 `run_all.sh` checks that the DREAM checkout of each set is at its commit before it runs a case.
 The HDF5 files hold a `created` time stamp, so a rerun with the same build gives the same data but not the same bytes.

@@ -21,7 +21,7 @@ const DREAM_TIME_STEPPING_DATA = reference_file("dream_time_stepping.h5")
         ions = [IonSpecies(names[k], Zs[k], Z0s[k], n[:, k]) for k in eachindex(Zs)]
         p_cut = read(h5["p_cut"])
         variants = (
-            # observed largest differences over the 20 steps: 2.0e-14 and 3.8e-13, at
+            # observed largest differences over the 20 steps: 2.4e-14 and 3.9e-13, at
             # round-off level from the first step on
             "superthermal" => (
                 CollisionSettings(mode = :superthermal, screening = :partial,
@@ -195,9 +195,8 @@ end
                     unknown_view(u0, layout, :runaway_density, ir) .= n_re_dream[ir, 1]
                 end
                 # the stretch where f_hot binds in both codes: DREAM's checks 1 to 23,
-                # its accepted steps 1 to 22. The errors of the two codes agree to 1e-8
-                # at the first check and to 4e-6 at the 22nd, since every step feeds
-                # the next, and the accepted times drift to 1e-6 by then. The run ends
+                # its accepted steps 1 to 22. The errors of the two codes agree to 3e-7,
+                # the digits of DREAM's log, and the accepted times to 5e-14. The run ends
                 # beyond the stretch, so that no ceiling cuts a step inside it.
                 common = 23
                 stepper = StepDoubling(
@@ -235,7 +234,7 @@ end
                 n_re = [only(unknown_view(at_points.states[:, m], layout, :runaway_density, ir))
                         for ir in 1:nr, m in 2:common]
                 @test n_hot ≈ n_hot_dream[:, 2:common] rtol = 1e-8
-                @test j_hot ≈ j_hot_dream[:, 2:common] rtol = 1e-6              # the drift of the times, 1e-6, on its slope
+                @test j_hot ≈ j_hot_dream[:, 2:common] rtol = 1e-6
                 @test n_re ≈ n_re_dream[:, 2:common] rtol = 1e-6
                 # beyond the common stretch DREAM's own log binds on j_re with an error
                 # Runes2P's n_re at its intended tolerance does not reach

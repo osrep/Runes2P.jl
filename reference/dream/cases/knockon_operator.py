@@ -9,9 +9,8 @@ previous time level, so other/hottail/C_boltz[n] (saved after step n + 1) belong
 eqsys/f_hot[n].
 
 Variants:
-- pmax5:   biuniform p grid on [0, 5]; no pair is clamped by DREAM's xi* range.
-- pmax2p2: uniform p grid on [0, 2.2]; sqrt(3) < p_max < 3, so DREAM clamps a share of
-           the contributing pairs to the table edge.
+- pmax5:   biuniform p grid on [0, 5].
+- pmax2p2: uniform p grid on [0, 2.2], with primaries of lower energy only.
 
 Usage (from reference/dream, with the environment that run_all.sh sets for <set>):
     pixi run python <set>/cases/knockon_operator.py out/<set>/dream_knockon_operator.h5

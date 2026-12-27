@@ -70,8 +70,8 @@ The sets `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-
 - `cases/`: the 23 case scripts of the DREAM sets.
 - `scripts/`: the fetch and build steps that `pixi.toml` runs as tasks.
 - `petsc/`: the shared PETSc, made by `build_all.sh`.
-- `<build>/DREAM/`, `<build>/build/`: the DREAM checkout and build of a set, named after the set.
-  `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid`, `dream-v26.12-avalanche-rp` and `dream-v26.12-boltzmann` use that of `dream-v26.12`.
+- `<build>/DREAM/`, `<build>/build/`: the DREAM checkout and build of `dream-v26.12` and of `dream-boltzmann-eqterm-93d27e17`.
+  Every DREAM set is made with that of `dream-v26.12`.
   `<build>/petsc` links to the shared PETSc.
 - `<build>/cases/`: the copies of the case scripts that `run_all.sh` runs.
   They find `dreami`, the DREAM checkout and PETSc relative to their own folder.

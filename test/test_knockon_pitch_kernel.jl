@@ -168,7 +168,7 @@ using QuadGK: quadgk
                 nodes, weights = Runes2P.gauss(points_per_piece)
                 points, clustered = Runes2P.endpoint_clustered_rule(nodes, weights)
                 primary_cell = (faces[l], faces[l + 1])
-                norm = Runes2P.pitch_kernel_column_split_per_cell!(
+                norm = Runes2P.pitch_kernel_column_split_per_knockon_cell!(
                     column, faces, ξs; primary_cell, points, weights = clustered)
                 fine_nodes, fine_weights = Runes2P.gauss(24)
                 pitch_kernel_column_split!(reference, faces, ξs; primary_cell,
@@ -185,7 +185,7 @@ using QuadGK: quadgk
         points, weights = Runes2P.endpoint_clustered_rule(Runes2P.gauss(5)...)
         @test sum(weights) ≈ 1 rtol = 1e-15
         @test points[3] == 0.5
-        @test_throws ArgumentError Runes2P.pitch_kernel_column_split_per_cell!(
+        @test_throws ArgumentError Runes2P.pitch_kernel_column_split_per_knockon_cell!(
             zeros(10), uniform_xi_faces(10), 0.5; primary_cell = (0.1, 0.1), points, weights)
     end
 

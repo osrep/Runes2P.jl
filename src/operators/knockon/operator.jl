@@ -301,7 +301,7 @@ used ([`describe`](@ref)).
 """
 function resolved_pitch_options(options::NamedTuple)
     dream_compatible = get(options, :dream_compatible, false)
-    default_primary_pitch = dream_compatible ? :split_per_cell : :split
+    default_primary_pitch = dream_compatible ? :split_per_knockon_cell : :split
     return (
         table_size = get(options, :table_size, 80), dream_compatible = dream_compatible,
         xi_star_mode = get(options, :xi_star_mode, dream_compatible ? :centre : :interval),

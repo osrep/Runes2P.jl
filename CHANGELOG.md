@@ -64,9 +64,11 @@ Until the first release, every change is listed under "Unreleased", with the sub
 ### Changed
 
 - `KnockOnOperator(...; dream_compatible = true)` follows the `MollerBoltzmannOperator` of DREAM release v26.12, and no longer that of DREAM commit `93d27e1` ([#342](https://github.com/osrep/Runes2P.jl/pull/342)).
-  It averages the primary over its pitch cell with `primary_pitch_points` points per piece (`primary_pitch = :split_per_cell`), where it took the cell centre.
+  It averages the primary electrons over their pitch cell instead of placing them at its centre.
+  The average is the new option `primary_pitch = :split_per_knockon_cell` of `MollerPitchKernel`, which the settings record of such an operator now holds in place of `centre`.
   The number of knock-ons stays the same, and their distribution in pitch changes.
-- `xi_star_mode = :centre` moves a cell centre outside the receiving momentum interval to the nearer end of the interval, which changes the results of such pairs ([#342](https://github.com/osrep/Runes2P.jl/pull/342)).
+- The option `xi_star_mode = :centre` of `KnockOnOperator`, which `dream_compatible = true` sets, evaluates the scattering cosine at the centre of a knock-on momentum cell.
+  Where only a part of the cell can receive knock-ons and the centre lies outside that part, it now takes the nearer end of the part, which changes the results there ([#342](https://github.com/osrep/Runes2P.jl/pull/342)).
   A centre above the momentum of the primary therefore no longer throws an `ArgumentError`.
 - With more than one Julia thread, a `FokkerPlanckTerm` allocates the tasks of its loops over the radii in `residual!`, `rhs!` and `jacobian!` ([#331](https://github.com/osrep/Runes2P.jl/pull/331)).
   A system whose terms allocate nothing with one thread then allocates these tasks.

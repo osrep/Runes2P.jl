@@ -62,7 +62,7 @@ const DREAM_AVALANCHE_KINETIC_DATA = reference_file("dream_avalanche_kinetic.h5"
         solution = integrate(system, u0, times)
 
         # the distribution at the end, where it is above 1e-12 of its largest value: largest
-        # difference 2.2e-10 of the value of DREAM
+        # difference 7.7e-10 of the value of DREAM
         a = read(h5["f_hot_final"])[:, :, 1]
         b = kinetic_view(solution.states[:, end], layout, 1, 1)
         cut = 1e-12 * maximum(abs, a)
@@ -88,7 +88,7 @@ const DREAM_AVALANCHE_KINETIC_DATA = reference_file("dream_avalanche_kinetic.h5"
                        [outflux[k + 1] * (times[k + 1] - times[k])
                         for k in 1:(length(times) - 1)]])
         on_grid = read(h5["runaways_on_grid"])
-        # observed 2e-13 of the count of DREAM
+        # observed 1.1e-12 of the count of DREAM
         #! format: off
         difference_on_grid = maximum(abs(runaways(states[k]) / on_grid[k] - 1) for k in eachindex(times))
         #! format: on
@@ -102,10 +102,10 @@ const DREAM_AVALANCHE_KINETIC_DATA = reference_file("dream_avalanche_kinetic.h5"
         rates = [log(counts[1 + 48w] / counts[1 + 48 * (w - 1)]) /
                  (times[1 + 48w] - times[1 + 48 * (w - 1)])
                  for w in 1:4]
-        # observed 3e-13 of the rate of DREAM
+        # observed 7e-13 of the rate of DREAM
         @test rates ≈ dream_rates rtol = 1e-10
-        # central interpolation on this grid: 25.24 s⁻¹ in the last window, 3.3% below
-        # exponential fitting on the same grid (26.10 s⁻¹)
+        # central interpolation on this grid: 25.29 s⁻¹ in the last window, 3.1% below
+        # exponential fitting on the same grid (26.11 s⁻¹)
         @test 25.0 < rates[end] < 25.4
     end
 end
