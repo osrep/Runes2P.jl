@@ -194,7 +194,7 @@ The source in a knock-on cell is ``n_\mathrm{tot}`` times a sum over the primary
 
 The pitch kernel is tabulated in the scattering cosine and interpolated per momentum pair ([`KnockOnKernels`](@ref)).
 By default the primary pitch is averaged over its cell, and the scattering cosine is integrated over the momentum interval that receives the knock-ons.
-With `dream_compatible = true` both are taken at the cell centres, as DREAM does.
+With `dream_compatible = true` the scattering cosine is taken once per momentum pair, as DREAM release v26.12 does ([Defaults that differ](../dream-departures.md#Defaults-that-differ)).
 The primary and the knock-on grids may differ, with the same radial grid, and the momentum grid may differ between radii ([`apply_at_radius!`](@ref)).
 
 A [`KnockOnTerm`](@ref) places the source in the equation of a kinetic unknown.

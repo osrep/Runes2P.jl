@@ -57,7 +57,7 @@ function regression_cases()
     end
     f = [exp(-p / 0.9) * (1.3 + xi) for p in mom.p_centers, xi in mom.xi_centers, _ in 1:2]
     configurations = (("default", (;)),
-        ("dream_compatible", (dream_compatible = true, primary_pitch_points = 1)),
+        ("dream_compatible", (dream_compatible = true,)),
         ("gauss", (primary_pitch = :gauss, table_size = 40)))
     for (name, options) in configurations, method in (:loop, :blas)
 
@@ -98,9 +98,9 @@ const REGRESSION_VALUES = Dict(
     "knockon_default_loop" => (5.850711083655938e6, 5.850711083655938e6, 320172.895175692),
     "knockon_default_blas" => (5.850711083655938e6, 5.850711083655938e6, 320172.8951756923),
     "knockon_dream_compatible_loop" =>
-        (5.850711083655939e6, 5.850711083655939e6, 347515.63968719315),
+        (5.850711083655938e6, 5.850711083655938e6, 320661.753533033),
     "knockon_dream_compatible_blas" =>
-        (5.8507110836559385e6, 5.8507110836559385e6, 347515.6396871932),
+        (5.850711083655938e6, 5.850711083655938e6, 320661.753533033),
     "knockon_gauss_loop" => (5.850711083655938e6, 5.850711083655938e6, 320373.1543437839),
     "knockon_gauss_blas" => (5.850711083655938e6, 5.850711083655938e6, 320373.1543437841),
     "xi_star" => (6.823636828072939, 6.823636828072939, 0.7425278006798457),

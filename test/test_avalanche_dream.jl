@@ -48,7 +48,7 @@ const DREAM_AVALANCHE_KINETIC_DATA = reference_file("dream_avalanche_kinetic.h5"
         operator = fokker_planck_operator(g, plasma, settings;
             DREAM_OPTIONS.fokker_planck_operator..., p_upper_boundary = :f_zero)
         knockon = KnockOnOperator(g, g, p_cutoff; DREAM_OPTIONS.knock_on_operator...,
-            primary_pitch_points = 1, table_size = 80)
+            table_size = 80)
         layout = UnknownLayout(rad, [KineticUnknown(:hot_tail_distribution, g; scale = 1e12)])
         system = EquationSystem(layout,
             [Equation(:hot_tail_distribution, TimeDerivative(),

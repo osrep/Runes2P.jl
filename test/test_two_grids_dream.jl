@@ -71,7 +71,7 @@ const DREAM_TWO_GRIDS_DATA = reference_file("dream_two_grids.h5")
             # of zero, so that both variants are one type of system and compile once
             let
                 kernel = (
-                    dream_compatible = true, primary_pitch_points = 1, table_size = 80)
+                    dream_compatible = true, table_size = 80)
                 target = variant == "boltzmann" ? n_tot[:, 1] : zeros(nr)
                 push!(hot_terms,
                     KnockOnTerm(

@@ -1,6 +1,7 @@
 # Pitch part of the knock-on operator in cylindrical geometry (B constant, ξ = ξ₀),
 # following DREAM `KnockOnUtilities.cpp` (namespace `AnalyticDelta`,
-# `SetDeltaMatrixColumnOnGrid`) and `MollerDeltaAngleKernel.cpp`.
+# `SetDeltaMatrixColumnOnGrid`), `KnockOnQuadrature.cpp` and `MollerDeltaAngleKernel.cpp`
+# of release v26.12.
 #
 # A primary with pitch ξ₁ produces a knock-on at angle arccos ξ* from its direction.
 # Averaged over the gyrophase φ, the knock-on pitch ξ = a + b cos φ with a = ξ₁ξ*,
@@ -39,7 +40,7 @@ Fill `column[j] = δ_j` for knock-on pitch cells with faces `xi_faces`, normaliz
 `Σ_j Δξ_j δ_j = 1`, and return the norm before normalization. The primary pitch is
 averaged over `primary_cell = (xi1_lower, xi1_upper)` with Gauss nodes and weights on
 `[-1, 1]`; with `primary_cell = (xi1, xi1)` and the default single node the primary sits
-at `xi1` (DREAM). A primary at `xi1 = -1` whose knock-on pitch is exactly `-1` is assigned
+at `xi1`. A primary at `xi1 = -1` whose knock-on pitch is exactly `-1` is assigned
 to the first cell.
 """
 function pitch_kernel_column!(column::AbstractVector, xi_faces::AbstractVector, xi_s;
@@ -125,6 +126,107 @@ function pitch_kernel_column_split!(column::AbstractVector, xi_faces::AbstractVe
 end
 
 """
+    endpoint_clustered_rule(nodes, weights)
+
+Gauss rule on `[0, 1]` in the variable `t` of `x = sin²(πt/2)`, from the Gauss `nodes` and
+`weights` on `[-1, 1]`. The points `x` cluster at both ends of the interval, which resolves
+a square-root behaviour there. The weights are scaled to the sum 1. Returns the points and
+the weights.
+
+Ported from DREAM `KnockOnQuadrature.cpp` (`GaussLegendreRule`) of release v26.12.
+"""
+function endpoint_clustered_rule(nodes, weights)
+    points = [(1 + sin(pi * x / 2)) / 2 for x in nodes]
+    clustered_weights = [w * cos(pi * x / 2) for (x, w) in zip(nodes, weights)]
+    return points, clustered_weights ./ sum(clustered_weights)
+end
+
+"""
+    pitch_kernel_column_split_per_cell!(column, xi_faces, xi_s; primary_cell, points, weights)
+
+Like [`pitch_kernel_column_split!`](@ref), with the primary cell split separately for each
+knock-on cell, as DREAM does. `points` and `weights` are a rule on `[0, 1]`, such as that of
+[`endpoint_clustered_rule`](@ref).
+
+- A knock-on cell that contains `ξ = 0` is divided there into two parts.
+- For each part, `primary_cell` is split at `ξ₁ = 0` and where an edge of the gyro-averaged
+  distribution meets a face `t` of the part, at `ξ₁ = ±|ξ* t ± √(1 - ξ*²) √(1 - t²)|`.
+  DREAM takes both signs, and a point without a kink only divides a smooth piece.
+- The rule is applied to each piece.
+
+The cells have different quadrature errors, so the norm before normalization differs from 1
+by the error of the rule.
+
+Ported from DREAM `KnockOnUtilities.cpp` (`IntegratePrimaryCell`, `NormalizeDeltaColumn`)
+and `KnockOnQuadrature.cpp` (`PrimaryPitchSplitPoints`) of release v26.12, in the limit of a
+constant magnetic field.
+"""
+function pitch_kernel_column_split_per_cell!(
+        column::AbstractVector, xi_faces::AbstractVector, xi_s;
+        primary_cell, points, weights)
+    lower, upper = primary_cell
+    if !(upper > lower)
+        throw(ArgumentError("the primary cell must have positive width"))
+    end
+    fill!(column, 0)
+    cuts = [lower, upper]
+    for j in eachindex(column)
+        cell_lower, cell_upper = xi_faces[j], xi_faces[j + 1]
+        middle = clamp(zero(cell_lower), cell_lower, cell_upper)
+        for (part_lower, part_upper) in ((cell_lower, middle), (middle, cell_upper))
+            part_upper > part_lower || continue
+            _primary_pitch_cuts!(cuts, lower, upper, part_lower, part_upper, xi_s)
+            for q in 1:(length(cuts) - 1)
+                width = cuts[q + 1] - cuts[q]
+                width > 0 || continue
+                for (x, w) in zip(points, weights)
+                    # measured from the nearer end, to keep the digits close to it
+                    xi1 = if x <= 0.5
+                        cuts[q] + width * x
+                    else
+                        cuts[q + 1] - width * (1 - x)
+                    end
+                    column[j] += w * width *
+                                 pitch_cell_fraction(part_lower, part_upper, xi1, xi_s)
+                end
+            end
+        end
+    end
+    column ./= (upper - lower)
+    norm = sum(column)
+    for j in eachindex(column)
+        column[j] /= (xi_faces[j + 1] - xi_faces[j])
+    end
+    if norm > 0
+        column ./= norm
+    end
+    return norm
+end
+
+# The ends of the primary cell [lower, upper] and the points inside it at which
+# `pitch_kernel_column_split_per_cell!` splits it for the knock-on faces of one part, sorted.
+function _primary_pitch_cuts!(cuts, lower, upper, part_lower, part_upper, xi_s)
+    empty!(cuts)
+    push!(cuts, lower, upper)
+    if lower < 0 < upper
+        push!(cuts, zero(lower))
+    end
+    # a table value can lie above 1 by round-off
+    sine_s = sqrt(max((1 - xi_s) * (1 + xi_s), zero(xi_s)))
+    for face in (part_lower, part_upper)
+        half_width = sine_s * sqrt((1 - abs(face)) * (1 + abs(face)))
+        for edge in (xi_s * face - half_width, xi_s * face + half_width)
+            for xi1 in (-abs(edge), abs(edge))
+                if lower < xi1 < upper
+                    push!(cuts, xi1)
+                end
+            end
+        end
+    end
+    return sort!(cuts)
+end
+
+"""
     MollerPitchKernel{T}
 
 Knock-on pitch kernel `δ[j, l](ξ*)` between primary pitch cells `l` and knock-on pitch
@@ -157,7 +259,7 @@ end
 """
     MollerPitchKernel(knockon, primary, p_cutoff; table_size=80, dream_compatible=false,
                       xi_star_mode=(dream_compatible ? :centre : :interval),
-                      primary_pitch=(dream_compatible ? :centre : :split),
+                      primary_pitch=(dream_compatible ? :split_per_cell : :split),
                       primary_pitch_points=4)
 
 - The part of knock-on cell `i` that receives knock-ons from primary cell `k` is
@@ -168,35 +270,36 @@ end
   over the table slices its `ξ*` range covers, with the weights of
   [`KnockOnKernels`](@ref); the table then covers the `ξ*` of the interval ends of all
   contributing pairs, so that no pair is clamped and the production stays exact.
-  `:midpoint` evaluates `ξ*` once, at the midpoint of the interval, and `:centre` once at
-  the knock-on cell centre (DREAM). `:midpoint` keeps `ξ* < 1`.
-  `:centre` does not on a knock-on grid coarser than the primary grid, where a cell
-  centre can lie above `p1`: a pair with `ξ* > 1` in the table range is refused with an
-  `ArgumentError`, since no pitch distribution exists for it. The table of the two
-  single-`ξ*` modes covers the `ξ*` of all contributing pairs.
-- `dream_compatible = true` reproduces DREAM (`MollerDeltaAngleKernel.cpp`): `ξ*` at the
-  knock-on cell centre, and a table range from the pairs with `γ(p_{i-1/2}) < γ(p1_k) - 1`
-  (a total energy compared with a kinetic energy). For primaries below γ₁ ≈ 3 this misses
-  contributing pairs, whose `ξ*` is then clamped to the table edge; with a knock-on grid
-  coarser than the primary grid, a cell centre above `p1` gives `ξ* > 1`, which the
-  range criterion excludes for most grids and clamps.
+  `:midpoint` evaluates `ξ*` once, at the midpoint of the interval. `:centre` evaluates it
+  once at the knock-on cell centre, or at the nearer end of the interval where the centre
+  lies outside it (DREAM). Both keep `ξ* < 1`, also on a knock-on grid coarser than the
+  primary grid, where a cell centre can lie above `p1`. The table of these two modes covers
+  the `ξ*` of all contributing pairs.
+- `dream_compatible = true` follows DREAM of release v26.12 (`MollerDeltaAngleKernel.cpp`,
+  `KnockOnUtilities.cpp`, `KnockOnQuadrature.cpp`) in cylindrical geometry. It sets
+  `xi_star_mode = :centre` and `primary_pitch = :split_per_cell`. As in DREAM, an interval
+  no wider than five times the machine epsilon does not count for the range of the table.
 - The knock-on pitch grid must span `[-1, 1]`; the primary pitch grid may cover part of it.
-- `primary_pitch`: how the primary pitch enters. `:centre` evaluates it at the cell
-  centre (DREAM), which breaks reciprocity and isotropy at O(1) in the max norm.
-  `:split` averages it
-  over the cell, split at the kink points ([`pitch_kernel_column_split!`](@ref)), with
-  `primary_pitch_points` Gauss points per piece: isotropic primaries then give isotropic
-  knock-ons to quadrature accuracy. `:gauss` averages with `primary_pitch_points` plain
-  Gauss points over the whole cell (slow convergence; kept for comparison).
+- `primary_pitch`: how the primary pitch enters.
+  - `:split` averages it over the cell, split at the kink points
+    ([`pitch_kernel_column_split!`](@ref)), with `primary_pitch_points` Gauss points per
+    piece. Isotropic primaries then give isotropic knock-ons to quadrature accuracy.
+  - `:split_per_cell` averages it with a split of its own for each knock-on cell
+    ([`pitch_kernel_column_split_per_cell!`](@ref)), with `primary_pitch_points` points per
+    piece (DREAM, whose default is also 4). It agrees with `:split` to quadrature accuracy.
+  - `:gauss` averages with `primary_pitch_points` plain Gauss points over the whole cell
+    (slow convergence, kept for comparison).
+  - `:centre` evaluates it at the cell centre (kept for comparison), which breaks
+    reciprocity and isotropy at O(1) in the max norm.
 """
 function MollerPitchKernel(
         knockon::MomentumGrid{T}, primary::MomentumGrid{T}, p_cutoff::Real;
         table_size::Integer = 80, dream_compatible::Bool = false,
         xi_star_mode::Symbol = (dream_compatible ? :centre : :interval),
-        primary_pitch::Symbol = (dream_compatible ? :centre : :split),
+        primary_pitch::Symbol = (dream_compatible ? :split_per_cell : :split),
         primary_pitch_points::Integer = 4) where {T}
     table_size >= 2 || throw(ArgumentError("table_size must be at least 2"))
-    primary_pitch in (:centre, :split, :gauss) ||
+    primary_pitch in (:centre, :split, :split_per_cell, :gauss) ||
         throw(ArgumentError("unknown primary_pitch $primary_pitch"))
     xi_star_mode in (:interval, :midpoint, :centre) ||
         throw(ArgumentError("unknown xi_star_mode $xi_star_mode"))
@@ -210,7 +313,8 @@ function MollerPitchKernel(
     (first(knockon.xi_faces) == -1 && last(knockon.xi_faces) == 1) ||
         throw(ArgumentError("the knock-on pitch grid must span [-1, 1]"))
     np_knockon, np_primary = momentum_cell_count(knockon), momentum_cell_count(primary)
-    gamma(p) = sqrt(1 + p^2)
+    # the narrowest interval that counts for the range of the table
+    narrowest = dream_compatible ? 5 * eps(T) : zero(T)
     # ξ* of each momentum pair, and whether it sets the table range
     pair_xi_star = zeros(T, np_knockon, np_primary)
     lowest, highest = T(Inf), T(-Inf)
@@ -219,30 +323,17 @@ function MollerPitchKernel(
         p1 = primary.p_centers[k]
         p_lower = max(knockon.p_faces[i], T(p_cutoff))
         p_upper = min(knockon.p_faces[i + 1], max_knockon_momentum(p1))
-        if xi_star_mode === :centre
-            xi_s = xi_star(knockon.p_centers[i], p1)
-            in_range = if dream_compatible
-                knockon.p_faces[i + 1] > p_cutoff &&
-                    gamma(knockon.p_faces[i]) < gamma(p1) - 1
-            else
-                p_upper > p_lower
-            end
+        in_range = p_upper > p_lower + narrowest
+        p = if !in_range
+            knockon.p_centers[i]
+        elseif xi_star_mode === :centre
+            clamp(knockon.p_centers[i], p_lower, p_upper)
         else
-            in_range = p_upper > p_lower
-            xi_s = if in_range
-                xi_star((p_lower + p_upper) / 2, p1)
-            else
-                xi_star(knockon.p_centers[i], p1)
-            end
+            (p_lower + p_upper) / 2
         end
+        xi_s = xi_star(p, p1)
         pair_xi_star[i, k] = xi_s
         (in_range && isfinite(xi_s)) || continue
-        # ξ* at the cell centre of a knock-on cell wider than the primary's reach
-        if !(xi_s <= 1 + 8 * eps(T))
-            throw(ArgumentError("ξ* = $xi_s > 1 for knock-on cell $i (centre $(knockon.p_centers[i])) and " *
-                                "primary cell $k (p1 = $p1): the knock-on grid is coarser than the " *
-                                "primary grid; use xi_star_mode = :interval or :midpoint"))
-        end
         if xi_star_mode === :interval
             # the whole ξ* range of the pair must be inside the table: the hat functions
             # are a partition of unity there, which keeps the production exact
@@ -264,6 +355,7 @@ function MollerPitchKernel(
     else
         gauss(T, primary_pitch_points)
     end
+    points, clustered_weights = endpoint_clustered_rule(nodes, weights)
     nxi_knockon, nxi_primary = pitch_cell_count(knockon), pitch_cell_count(primary)
     table = zeros(T, nxi_knockon, nxi_primary, table_size)
     for m in 1:table_size, l in 1:nxi_primary
@@ -275,6 +367,11 @@ function MollerPitchKernel(
         elseif primary_pitch === :gauss
             pitch_kernel_column!(column, knockon.xi_faces, xi_star_values[m];
                 primary_cell = (primary.xi_faces[l], primary.xi_faces[l + 1]), nodes, weights)
+        elseif primary_pitch === :split_per_cell
+            pitch_kernel_column_split_per_cell!(
+                column, knockon.xi_faces, xi_star_values[m];
+                primary_cell = (primary.xi_faces[l], primary.xi_faces[l + 1]),
+                points, weights = clustered_weights)
         else
             pitch_kernel_column_split!(column, knockon.xi_faces, xi_star_values[m];
                 primary_cell = (primary.xi_faces[l], primary.xi_faces[l + 1]),

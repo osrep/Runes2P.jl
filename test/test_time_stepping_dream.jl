@@ -55,7 +55,7 @@ const DREAM_TIME_STEPPING_DATA = reference_file("dream_time_stepping.h5")
                     g, plasma, settings; synchrotron = true,
                     scheme = :central)  # DREAM's default
                 knockon = KnockOnOperator(
-                    g, g, p_cut; dream_compatible = true, primary_pitch_points = 1,
+                    g, g, p_cut; dream_compatible = true,
                     table_size = 80)
                 layout = UnknownLayout(g.radial_grid, [KineticUnknown(:hot_tail_distribution, g; scale = 1e16)])
                 equation = Equation(:hot_tail_distribution, TimeDerivative(),
@@ -157,7 +157,6 @@ end
                 fokker_planck = fokker_planck_operator(
                     g, plasma, settings; synchrotron = true, scheme = :central)
                 knockon = KnockOnOperator(g, g, read(h5["p_cut"]); dream_compatible = true,
-                    primary_pitch_points = 1,
                     table_size = 80)
                 # DREAM checks the error of every non-trivial unknown. The moments n_hot
                 # and j_hot follow f_hot; the runaway density n_re, fed by the flux

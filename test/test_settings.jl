@@ -292,7 +292,7 @@ _is_plain(x) = false
         options = describe(dream)["pitch_options"]
         @test options["xi_star_mode"] == String(pitch_kernel(dream, 1).xi_star_mode) ==
               "centre"
-        @test options["primary_pitch"] == "centre"
+        @test options["primary_pitch"] == "split_per_cell"
         @test options["table_size"] == length(pitch_kernel(dream, 1).xi_star_values) == 40
     end
 

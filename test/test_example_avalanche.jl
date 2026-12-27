@@ -40,7 +40,7 @@ const DREAM_EXAMPLE_AVALANCHE_DATA = reference_file("dream_example_avalanche.h5"
         n_tot = read(h5["n_tot"])      # (nr, stored times)
 
         dream = KnockOnOperator(
-            g, g, p_cut; dream_compatible = true, primary_pitch_points = 1, table_size = 80)
+            g, g, p_cut; dream_compatible = true, table_size = 80)
         default = KnockOnOperator(g, g, p_cut)
         for n in axes(C_dream, 4)
             C = zeros(size(g))

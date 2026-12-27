@@ -47,7 +47,7 @@ using QuadGK: quadgk
         # Rotational invariance: an isotropic primary population produces knock-ons whose
         # pitch distribution is isotropic at every momentum. With the primary averaged over
         # its cell (default) this holds to the quadrature accuracy for every tabulated and
-        # interpolated slice; DREAM's cell-centre primary misplaces ~10% in some cells.
+        # interpolated slice. A primary at the cell centre misplaces ~10% in some cells.
         g = cylindrical_grid(
             MomentumGrid(biuniform_p_faces(30, 10, 0.0, 0.5, 5.0),
                 -cos.(range(0, π; length = 17))),

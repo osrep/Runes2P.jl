@@ -63,6 +63,10 @@ Until the first release, every change is listed under "Unreleased", with the sub
 
 ### Changed
 
+- `KnockOnOperator(...; dream_compatible = true)` follows the `MollerBoltzmannOperator` of DREAM release v26.12, and no longer that of DREAM commit `93d27e1`.
+  It averages the primary over its pitch cell with `primary_pitch_points` points per piece (`primary_pitch = :split_per_cell`), where it took the cell centre.
+  The number of knock-ons stays the same, and their distribution in pitch changes.
+- `xi_star_mode = :centre` moves a cell centre outside the receiving momentum interval to the nearer end of the interval, where it threw an `ArgumentError`.
 - With more than one Julia thread, a `FokkerPlanckTerm` allocates the tasks of its loops over the radii in `residual!`, `rhs!` and `jacobian!` ([#331](https://github.com/osrep/Runes2P.jl/pull/331)).
   A system whose terms allocate nothing with one thread then allocates these tasks.
 - Under the total energy of the electrons (`total_energy_equation`), an `EquationSystem` accepts radial transport of a distribution whose energy is in the total, which it refused until now ([#295](https://github.com/osrep/Runes2P.jl/pull/295), [#306](https://github.com/osrep/Runes2P.jl/pull/306)).
