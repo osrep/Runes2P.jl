@@ -20,7 +20,7 @@ DREAM is at <https://github.com/chalmersplasmatheory/DREAM>.
 Release v26.12 holds a rewritten form of the Boltzmann knock-on operator of the branch `boltzmann-eqterm`.
 The rewritten form places the knock-ons differently in pitch.
 The set `dream-boltzmann-eqterm-93d27e17` is made at commit `93d27e1` of the branch.
-The knock-on operator of Runes2P with `dream_compatible = true` follows that commit.
+The knock-on operator of Runes2P with `dream_compatible = true` ([`KnockOnOperator`](@ref)) follows that commit.
 The set `gsl-2.8` holds the values of GSL's two-dimensional interpolation as DREAM uses it for the ADAS coefficients, on a synthetic table (`reference/gsl/bicubic_reference.c`).
 
 The DREAM file and line citations in the code and on these pages refer to DREAM commit `93d27e1` (branch `boltzmann-eqterm`) unless they name another version.

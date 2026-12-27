@@ -1046,9 +1046,9 @@ end
 # test_disruption_runaway_dream.jl, also used by test_mkl_pardiso.jl: about ten times the larger
 # of the two measured at -O0 and at the default optimisation level (in the comment), and at
 # least 1e-13, so that a change of the method shows while a change of the rounding does not.
-# DREAM's states lie within its Newton tolerance of the exact solution (relative 2e-6 in phase 2
-# of reference/dream/cases/disruption_kinetic.py), so a change of DREAM's Jacobian moves them by
-# up to 2e-7 and changes these differences
+# DREAM ends its Newton iterations once the relative update is below 2e-6 (phase 2 of
+# reference/dream/cases/disruption_kinetic.py), so its states, and with them these differences,
+# depend on the path of its iterations at that level
 #! format: off
 const WINDOW_TOLERANCES = Dict("f_hot" => 6e-8,      # 5.6e-9
                                "f_re" => 5e-8,       # 4.7e-9

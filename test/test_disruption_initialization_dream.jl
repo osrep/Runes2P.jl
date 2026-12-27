@@ -19,6 +19,7 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 # times the larger of the two runs, measured at the default optimisation level (in the comment),
 # and at least 1e-13, which leaves room for the round-off of another CPU.
 # DREAM's Newton tolerance of these runs is 1e-7 (generate.py:276).
+# a bound stays while it lies between 5 and 50 times the value in its comment
 #! format: off
 const TOLERANCES = Dict("E_field" => 1e-8,    # 7.7e-10, run 2 (the rescale by I_p of run 1)
                         "I_p" => 1e-8,        # 7.7e-10, run 1

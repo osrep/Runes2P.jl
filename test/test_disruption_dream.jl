@@ -21,6 +21,7 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 # the largest relative difference of each quantity over the steps of both phases: about ten
 # times the larger of the two measured at the default optimisation level (in the comment), and
 # at least 1e-13, so that a change of the method shows while a change of the rounding does not
+# a bound stays while it lies between 5 and 50 times the value in its comment
 #! format: off
 const TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
                         "j_tot" => 2e-11,     # 7.2e-13
