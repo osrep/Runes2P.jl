@@ -58,6 +58,7 @@ Runs of the same group differ by up to a factor of about 2.
 A file belongs to `component` or `component-2` by what it tests, and `packed = false` keeps the two component groups out of the packing.
 
 The full suite of CI runs one group per job.
+It runs at `-O0` on a pull request, and at `-O2` on every push to `dev` and once a week.
 GitHub runs at most 20 jobs at a time for the organization, so `groups.toml` has at most 20 groups.
 
 ## Running
@@ -105,6 +106,9 @@ Such an entry that differs is logged with its relative deviation, also when it p
 The `:blas` entries are compared to 1e-13 at every level.
 The summary of `--results` records the level as `opt_level`, so that a run at `-O0` cannot pass for one at `-O2`.
 
+So the full suite of a pull request checks neither the allocations nor the regression values to 1e-13.
+The run at `-O2` on `dev` after the merge checks both.
+
 ## Environment variables
 
 | Variable | Default | Use |
@@ -112,7 +116,7 @@ The summary of `--results` records the level as `opt_level`, so that a run at `-
 | `RUNES2P_ADAS_CACHE` | `~/.cache/Runes2P/adas` | the directory of the OpenADAS ADF11 files |
 | `RUNES2P_CHIANTI_DIR` | `~/chianti` | the CHIANTI database, for the regeneration test of the table of CHIANTI's cross sections |
 | `RUNES2P_JACOBIAN_CHUNK_SIZE` | none | the upper limit of the chunk size of the dual numbers of the sparse Jacobians |
-| `RUNES2P_REGRESSION_RTOL` | none, bit for bit | the relative tolerance of the pure-Julia regression values at `-O2`; the Full suite of CI sets `1e-13` |
+| `RUNES2P_REGRESSION_RTOL` | none, bit for bit | the relative tolerance of the pure-Julia regression values at `-O2`; the full suite of CI sets `1e-13` |
 | `RUNES2P_REFERENCE_DIR` | none | the reference sets without an entry in `Artifacts.toml`, as `<folder>/<set>/<file>` |
 
 - `scripts/fetch_adas.py` fills the ADAS cache.
