@@ -213,7 +213,9 @@ end
                 @test accepted[1:(common - 1)] ≈ t_dream[2:common] rtol = 1e-11
                 checked = findall(k -> stats.kind[k] === :step && !isnan(stats.error[k]), eachindex(stats.kind))
                 @test length(checked) >= common
-                @test stats.error[checked[1:common]] ≈ logged[1:common] rtol = 3e-6  # DREAM logs 7 digits
+                # each error within the 7 digits of DREAM's log
+                error_ratios = stats.error[checked[1:common]] ./ logged[1:common]
+                @test maximum(abs, error_ratios .- 1) < 1e-6
                 @test stats.accepted[checked[1:common]] == (logged[1:common] .<= 1)
                 @test all(==(2), stats.newton_iterations)
                 @test count(==(:half_step), stats.kind) == 2 * length(checked)
@@ -232,7 +234,7 @@ end
                          for ir in 1:nr, m in 2:common]
                 n_re = [only(unknown_view(at_points.states[:, m], layout, :runaway_density, ir))
                         for ir in 1:nr, m in 2:common]
-                # observed 2.0e-15, 2.1e-15 and 9.7e-8
+                # observed relative differences of the norms: 9.2e-16, 8.1e-16 and 6.0e-8
                 @test n_hot ≈ n_hot_dream[:, 2:common] rtol = 1e-13
                 @test j_hot ≈ j_hot_dream[:, 2:common] rtol = 1e-13
                 @test n_re ≈ n_re_dream[:, 2:common] rtol = 1e-6
