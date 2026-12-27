@@ -5,7 +5,7 @@ CurrentModule = Runes2P
 ```
 
 This page compares Runes2P with DREAM in DREAM's disruption case.
-The tests compare with DREAM release v26.5, whose outputs of the case are reference sets of the page [Reference data](reference-data.md).
+The tests compare with DREAM release v26.12, whose outputs of the case are reference sets of the page [Reference data](reference-data.md).
 
 The reference case is DREAM's disruption of `examples/Disruptions/generate.py`, scenario 1, in a cylinder.
 Its case script is `reference/dream/cases/disruption_kinetic.py` ([Reference data](reference-data.md)).
@@ -134,13 +134,13 @@ The functions `phase_differences`, `read_dream_state` and `run_window` belong to
 | Quantity | Largest relative difference | Reference |
 |---|---|---|
 | `j_hot` | 7.9e-10 | over the radii |
-| `I_p` | 7.8e-10 | `I_p` |
+| `I_p` | 7.7e-10 | `I_p` |
 | `E_field` | 7.7e-10 | over the radii |
-| `j_ohm` | 7.5e-10 | over the radii |
-| `j_tot` | 7.5e-10 | over the radii |
+| `j_ohm` | 7.4e-10 | over the radii |
+| `j_tot` | 7.4e-10 | over the radii |
 | `psi_p` | 4.9e-10 | over the radii |
-| `f_hot` | 2.7e-11 | per radius and step |
-| `n_hot` | 1.7e-11 | over the radii |
+| `f_hot` | 3.3e-11 | per radius and step |
+| `n_hot` | 2.2e-11 | over the radii |
 | every unknown, at the hand-over to phase 1 | 7.7e-10 | per unknown |
 
 DREAM's Newton tolerance of these runs is 1e-7, so the differences lie far below it.
@@ -153,15 +153,15 @@ DREAM's Newton tolerance of these runs is 1e-7, so the differences lie far below
 | Quantity | From DREAM's state | The chain end to end | Reference |
 |---|---|---|---|
 | `f_hot` | 4.4e-5 | 4.4e-5 | per radius and step |
-| `E_field` | 4.1e-7 | 4.1e-7 | over the radii |
-| `psi_p` | 6.8e-13 | 2.8e-10 | over the radii |
-| `I_p` | 1.3e-12 | 1.3e-11 | `I_p` |
-| `n_re` at the first radius | 5.5e-12, at `-O0` | 3.6e-11 | per radius over the run |
+| `E_field` | 6.2e-8 | 7.6e-8 | over the radii |
+| `psi_p` | 2.0e-13 | 2.7e-10 | over the radii |
+| `I_p` | 3.9e-13 | 1.6e-11 | `I_p` |
+| `n_re` at the first radius | 5.5e-12 | 3.5e-11 | per radius over the run |
 
 - In the chain, `psi_p`, `I_p` and `n_re` carry the differences of the initialization.
 - The table gives `n_re` at the first radius only.
   At the second radius `n_re` is 2e-15 of the first.
-- From DREAM's state the test bounds `n_re` per radius at the second radius too, where it differs by 1.5e-11 at `-O0`.
+- From DREAM's state the test bounds `n_re` per radius at the second radius too, where it differs by 6.6e-12.
 - At the start of phase 1, DREAM's `n_re` at the second radius is 6.8e-3 m⁻³.
   DREAM's output holds it with too few significant bits for a comparison.
   So the chain compares the growth of `n_re` over phase 2 there, which differs by 1.9e-3 of DREAM's largest growth.
@@ -175,13 +175,13 @@ These rows take `n_re` and `j_re` of the chain over the radii, and the last row 
 | Comparison | Largest in | Largest relative difference | Reference |
 |---|---|---|---|
 | initialization, runs 1 and 2 | `j_tot`, `j_ohm`, `j_hot` | 1.5e-9 | over the radii |
-| hand-over to phase 1 | `n_cold` | 1.3e-8 | per unknown |
+| hand-over to phase 1 | `n_cold`, `W_cold` | 1.1e-7 | per unknown |
 | phases of the chain | `n_i` | 3.5e-6 | per radius and step |
 | phases from DREAM's state | `n_i` | 3.2e-6 | per radius and step |
-| phases of the chain, `n_re` and `j_re` at the second radius | | 3.8e-4 | per radius over the run |
+| phases of the chain, `n_re` and `j_re` at the second radius | | 4.5e-5 | per radius over the run |
 
 - `n_cold` and `W_cold` come next to `n_i`, at 2.9e-6 and 2.8e-6 in both kinds of run.
-- The 3.8e-4 comes from the initialization.
+- The 4.5e-5 comes from the initialization.
   At the second radius `n_re` is 4e-7 of the first radius, fed by the far tail of f.
 
 ### The window with the runaway grid
@@ -190,14 +190,14 @@ These rows take `n_re` and `j_re` of the chain over the radii, and the last row 
 
 | Quantity | Largest relative difference | Reference |
 |---|---|---|
-| `f_re` | 1.1e-9 | per radius and step |
-| `n_re` | 1.1e-9 | per radius over the run |
-| `j_re` | 1.2e-9 | per radius over the run |
-| `n_i`, the largest of the other quantities | 2.2e-8 | per radius and step |
+| `f_re` | 4.7e-9 | per radius and step |
+| `n_re` | 5.1e-9 | per radius over the run |
+| `j_re` | 5.3e-9 | per radius over the run |
+| `E_field`, the largest of the other quantities | 5.5e-8 | over the radii |
 
 - Each value is the larger of those at `-O0` and at the default optimisation level.
-- Every other quantity differs by less than 2.2e-8 in its own reference.
-- At the start, DREAM's `j_re` equals the moment of its `f_re` on Runes2P's grid to 1.1e-15.
+- Every other quantity differs by less than 5.5e-8 in its own reference.
+- At the start, DREAM's `j_re` equals the moment of its `f_re` on Runes2P's grid to 3.8e-16.
   This is a check of DREAM's state, not a difference between the codes.
 
 ## The whole quench of scenario 1

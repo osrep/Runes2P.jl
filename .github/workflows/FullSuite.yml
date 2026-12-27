@@ -12,7 +12,13 @@
 # commit, since the run of the newer push then tests that commit too.
 #
 # The weekly run catches changes from outside the repository (new versions of packages, a new
-# runner image). The runs on dev renew its depot cache, which the runs of pull requests restore.
+# runner image). The runs on dev renew its depot caches.
+#
+# A pull request runs the suite at -O0, which compiles several times faster. The runs on dev, the
+# weekly run and a run by hand run it at -O2, where the allocation checks and the pure-Julia
+# regression values to 1e-13 hold as well. Below -O2 the allocation checks are skipped and the
+# pure-Julia regression values hold to 1e-12. A push to dev and the weekly run also fill the
+# depot cache of -O0 for the pull requests, in a job of its own.
 #
 # A pull request that changes no code (scripts/code_changes.jl, as in CI.yml) skips the suite, and
 # its check "Full suite" passes without tests. A draft skips the suite too, and its check is named
@@ -28,7 +34,14 @@ on:
     branches: [dev]
   schedule:
     - cron: "0 3 * * 1"
+  # a run by hand takes an optimisation level, 2 by default
   workflow_dispatch:
+    inputs:
+      opt_level:
+        description: "optimisation level of julia: 0, 1 or 2"
+        type: choice
+        options: ["2", "1", "0"]
+        default: "2"
 
 permissions:
   contents: read
@@ -38,13 +51,17 @@ permissions:
 # re-run of a push waits and cancels nothing, since it may be older than the run at the tip. A
 # run of a draft skips the suite and has a group of its own: GitHub can create the run of a push
 # made while the pull request was a draft only after the run of ready_for_review, and in one
-# group that late run would cancel the suite of the ready pull request.
+# group that late run would cancel the suite of the ready pull request. A manual run has a group
+# per optimisation level, so that runs at two levels on one branch do not wait for each other.
 concurrency:
-  group: ${{ format('{0}-{1}{2}{3}', github.workflow, github.ref, github.event.pull_request.draft && '-draft' || '', github.event_name == 'push' && '-push' || '') }}
+  group: ${{ format('{0}-{1}{2}{3}{4}', github.workflow, github.ref, github.event.pull_request.draft && '-draft' || '', github.event_name == 'push' && '-push' || '', inputs.opt_level && format('-O{0}', inputs.opt_level) || '') }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.run_attempt == '1') }}
 
 env:
   RUNES2P_JACOBIAN_CHUNK_SIZE: "8"
+  # the optimisation level of the run: 0 on a pull request, 2 on dev and weekly, and the level
+  # of a run by hand
+  OPT_LEVEL: ${{ inputs.opt_level || (github.event_name == 'pull_request' && '0' || '2') }}
   # the target of the package images in the cached depot, as in CI.yml
   JULIA_CPU_TARGET: "x86-64-v3"
   # the pure-Julia regression values of test_regression_values.jl to 1e-13, not bit for
@@ -130,8 +147,7 @@ jobs:
           path: ~/.cache/Runes2P/adas
           key: adas-${{ hashFiles('scripts/fetch_adas.py') }}
 
-  # one group, run with --index at the default optimisation level, where the allocation
-  # checks and the stored regression values hold
+  # one group, run with --index at the optimisation level of the run
   groups:
     name: Group ${{ matrix.index }}
     needs: setup
@@ -156,8 +172,10 @@ jobs:
       # one depot cache for all groups, which share the test environment
       - uses: julia-actions/cache@v3
         with:
-          # the target in the name: images of another target are never restored
-          cache-name: julia-cache-${{ env.JULIA_CPU_TARGET }};workflow=${{ github.workflow }};job=${{ github.job }}
+          # the target in the name: images of another target are never restored, and the
+          # optimisation level of a run below 2, whose package images differ; the job
+          # precompile saves the cache of -O0 under the same name
+          cache-name: julia-cache-${{ env.JULIA_CPU_TARGET }}${{ env.OPT_LEVEL != '2' && format('-O{0}', env.OPT_LEVEL) || '' }};workflow=${{ github.workflow }};job=${{ github.job }}
           include-matrix: false
       - name: Set the ADAS cache directory
         run: echo "RUNES2P_ADAS_CACHE=$HOME/.cache/Runes2P/adas" >> "$GITHUB_ENV"
@@ -171,9 +189,9 @@ jobs:
       # kept in the cached depot)
       - name: Install the test environment
         run: |
-          julia --project=test -e 'using Pkg; Pkg.instantiate(); Pkg.Artifacts.ensure_all_artifacts_installed("test/Artifacts.toml"; include_lazy=true)'
+          julia -O$OPT_LEVEL --project=test -e 'using Pkg; Pkg.instantiate(); Pkg.Artifacts.ensure_all_artifacts_installed("test/Artifacts.toml"; include_lazy=true)'
       - name: Run the group
-        run: julia --project=test test/runtests.jl --index ${{ matrix.index }} --results "results/group-${{ matrix.index }}.toml"
+        run: julia -O$OPT_LEVEL --project=test test/runtests.jl --index ${{ matrix.index }} --results "results/group-${{ matrix.index }}.toml"
       - name: Upload the summary of the group
         if: always()
         uses: actions/upload-artifact@v7
@@ -181,6 +199,35 @@ jobs:
           name: results-${{ matrix.index }}
           path: results/
           if-no-files-found: ignore
+
+  # the depot cache of -O0 on dev, which the groups of a pull request restore: a pull request can
+  # restore only the caches of its merge ref, of its base and of the default branch. The job
+  # starts after the groups, so that it takes no job slot from them, and it is outside the check
+  # "Full suite", so its failure does not fail the suite.
+  precompile:
+    name: Package images at -O0
+    needs: groups
+    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'schedule') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # actions: write lets julia-actions/cache delete the depot caches of earlier runs where it
+    # does so
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: "1.13.1"
+      - uses: julia-actions/cache@v3
+        with:
+          # the name of the cache of the groups at -O0, job included
+          cache-name: julia-cache-${{ env.JULIA_CPU_TARGET }}-O0;workflow=${{ github.workflow }};job=groups
+          include-matrix: false
+      - name: Install the test environment at -O0
+        run: |
+          julia -O0 --project=test -e 'using Pkg; Pkg.instantiate(); Pkg.Artifacts.ensure_all_artifacts_installed("test/Artifacts.toml"; include_lazy=true)'
 
   # the result of the suite as one check, with a table of the counts of every group. The job
   # runs in every run: GitHub evaluates the expression of a job's name only when the job runs,
@@ -214,6 +261,7 @@ jobs:
       - name: Write the table of the groups
         if: needs.setup.result == 'success'
         run: |
+          echo "Optimisation level: -O$OPT_LEVEL" >> "$GITHUB_STEP_SUMMARY"
           python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
           import glob, tomllib
           print("| Group | Passed | Failed | Errored | Broken | Minutes |")

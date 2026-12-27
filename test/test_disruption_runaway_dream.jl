@@ -31,8 +31,8 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 # larger of the values measured at -O0 and -O2 (compat = dream / runes2p): the particles through
 # the interface to round-off, and the balance of n_re − ∫f_re against the avalanche beyond the
 # grid and the outflow there
-const WINDOW_RUNAWAY_BUDGETS = (interface = 2e-14,   # 2.8e-16 / 4.5e-16
-                                avalanche = 1e-11)   # 1.3e-13 / 9.0e-14
+const WINDOW_RUNAWAY_BUDGETS = (interface = 2e-14,   # 4.3e-16 / 3.4e-16
+                                avalanche = 1e-11)   # 5.4e-14 / 7.5e-14
 #! format: on
 
 # the bytes a call of jacobian! of the window allocates after a first call, and those of the
@@ -122,7 +122,7 @@ end
         # DREAM's first state: the runaway current is the moment of f_re, and n_re holds ∫f_re
         # and the runaways beyond the grid's p_max, 3e-6 and 8e-6 of n_re at the two radii
         @test algebraic_mismatch(case, system, u0, times[1], times[2] - times[1],
-            (:runaway_current_density,)) < 1e-13   # 1.1e-15
+            (:runaway_current_density,)) < 1e-13   # 3.8e-16
         n_re = collect(unknown_values(u0, case.layout, unknown_id(case.layout, :runaway_density)))
         on_grid = density(case.runaway_grid,
             kinetic_array(u0, case.layout, unknown_id(case.layout, :f_re)))

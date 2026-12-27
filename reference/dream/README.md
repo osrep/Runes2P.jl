@@ -11,27 +11,29 @@ Each script in `cases/` states its case, its overrides and the test that reads i
 
 | Set | Source | Files |
 |---|---|---|
-| `dream-v26.5` | DREAM release v26.5, commit `ecdd5e146537c77602c9d7cc76b36100200e4b9a` | 16 |
-| `dream-v26.5-disruption` | DREAM release v26.5, commit `ecdd5e146537c77602c9d7cc76b36100200e4b9a`: the disruption chain from its initialization | 2 |
-| `dream-v26.5-initial-state` | DREAM release v26.5, commit `ecdd5e146537c77602c9d7cc76b36100200e4b9a`: the starts of a run (the coronal start, the runaway shapes) and the heating of the cold electrons by a runaway grid and by the superthermal hot tail | 4 |
-| `dream-v26.5-runaway-grid` | DREAM release v26.5, commit `ecdd5e146537c77602c9d7cc76b36100200e4b9a`: the disruption with the runaway grid, in a window of 10 steps of phase 2 | 1 |
-| `dream-v26.5-avalanche-rp` | DREAM release v26.5, commit `ecdd5e146537c77602c9d7cc76b36100200e4b9a`: the kinetic Rosenbluth-Putvinski avalanche at `p_max` = 5, 10 and 20 | 3 |
+| `dream-v26.12` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3` | 16 |
+| `dream-v26.12-disruption` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the disruption chain from its initialization | 2 |
+| `dream-v26.12-initial-state` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the starts of a run (the coronal start, the runaway shapes) and the heating of the cold electrons by a runaway grid and by the superthermal hot tail | 4 |
+| `dream-v26.12-runaway-grid` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the disruption with the runaway grid, in a window of 10 steps of phase 2 | 1 |
+| `dream-v26.12-avalanche-rp` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the kinetic Rosenbluth-Putvinski avalanche at `p_max` = 5, 10 and 20 | 3 |
 | `dream-boltzmann-eqterm-93d27e17` | DREAM branch `boltzmann-eqterm`, commit `93d27e1763827e19dafb1fe790e99c2688ad6d62` | 6 |
 | `gsl-2.8` | GSL 2.8 of conda-forge | 1 |
 
 DREAM is at <https://github.com/chalmersplasmatheory/DREAM>.
-The branch `boltzmann-eqterm` is in no release, and v26.5 is not its ancestor.
-The cases of the Boltzmann knock-on operator need the branch.
+Release v26.12 holds a rewritten form of the Boltzmann knock-on operator of the branch `boltzmann-eqterm`.
+The rewritten form places the knock-ons differently in pitch.
+The set `dream-boltzmann-eqterm-93d27e17` is made at commit `93d27e1` of the branch.
+The knock-on operator of Runes2P with `dream_compatible = true` follows that commit.
 
 The DREAM file and line citations in the code refer to DREAM commit `93d27e1` (branch `boltzmann-eqterm`) unless they name another version.
 
 Each set is published as a tarball at `https://deep.reak.bme.hu/~data/runes2p/reference/<set>/<set>.tar.gz`:
 
-- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.5/dream-v26.5.tar.gz
-- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.5-disruption/dream-v26.5-disruption.tar.gz
-- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.5-initial-state/dream-v26.5-initial-state.tar.gz
-- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.5-runaway-grid/dream-v26.5-runaway-grid.tar.gz
-- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.5-avalanche-rp/dream-v26.5-avalanche-rp.tar.gz
+- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12/dream-v26.12.tar.gz
+- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-disruption/dream-v26.12-disruption.tar.gz
+- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-initial-state/dream-v26.12-initial-state.tar.gz
+- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-runaway-grid/dream-v26.12-runaway-grid.tar.gz
+- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-avalanche-rp/dream-v26.12-avalanche-rp.tar.gz
 - https://deep.reak.bme.hu/~data/runes2p/reference/dream-boltzmann-eqterm-93d27e17/dream-boltzmann-eqterm-93d27e17.tar.gz
 - https://deep.reak.bme.hu/~data/runes2p/reference/gsl-2.8/gsl-2.8.tar.gz
 
@@ -58,12 +60,12 @@ The logs go to `logs/`.
 ```bash
 bash run_all.sh                       # all seven sets
 bash run_all.sh gsl-2.8               # named sets only
-ONLY="kinetic_operator" bash run_all.sh dream-v26.5
+ONLY="kinetic_operator" bash run_all.sh dream-v26.12
 ```
 
 A first argument that is not the name of a set is the data directory, which defaults to this folder.
 `run_all.sh` checks that the DREAM checkout of each set is at its commit before it runs a case.
-The sets `dream-v26.5-disruption`, `dream-v26.5-initial-state`, `dream-v26.5-runaway-grid` and `dream-v26.5-avalanche-rp` run on the build of `dream-v26.5`, so they need no checkout of their own.
+The sets `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid` and `dream-v26.12-avalanche-rp` run on the build of `dream-v26.12`, so they need no checkout of their own.
 
 ## Layout
 
@@ -71,7 +73,7 @@ The sets `dream-v26.5-disruption`, `dream-v26.5-initial-state`, `dream-v26.5-run
 - `scripts/`: the fetch and build steps that `pixi.toml` runs as tasks.
 - `petsc/`: the shared PETSc, made by `build_all.sh`.
 - `<build>/DREAM/`, `<build>/build/`: the DREAM checkout and build of a set, named after the set.
-  `dream-v26.5-disruption`, `dream-v26.5-initial-state`, `dream-v26.5-runaway-grid` and `dream-v26.5-avalanche-rp` use that of `dream-v26.5`.
+  `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid` and `dream-v26.12-avalanche-rp` use that of `dream-v26.12`.
   `<build>/petsc` links to the shared PETSc.
 - `<build>/cases/`: the copies of the case scripts that `run_all.sh` runs.
   They find `dreami`, the DREAM checkout and PETSc relative to their own folder.

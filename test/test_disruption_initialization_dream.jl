@@ -9,7 +9,7 @@
 # handed to the ionization phase with DREAM's first state of that phase. The runaway density and
 # current are compared over the radii: at the second radius n_re is 0.002 to 0.026 m⁻³, 2e-15
 # to 8e-15 of the first radius, fed by the far tail of f (down to 4e-116 m⁻³ per cell), and
-# differs by up to 8e-4 there. The D background stays fully ionized but for a recombination of up
+# differs by up to 9e-5 there. The D background stays fully ionized but for a recombination of up
 # to 3e-8 of it, so the particle source is near zero in these runs and its Maxwellian shape is
 # barely exercised. Needs the ADF11 cache.
 using HDF5
@@ -19,19 +19,21 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 # times the larger of the two runs, measured at the default optimisation level (in the comment),
 # and at least 1e-13, which leaves room for the round-off of another CPU.
 # DREAM's Newton tolerance of these runs is 1e-7 (generate.py:276).
+# a bound above the floor of 1e-13 stays while it lies between 5 and 50 times the value in its
+# comment
 #! format: off
 const TOLERANCES = Dict("E_field" => 1e-8,    # 7.7e-10, run 2 (the rescale by I_p of run 1)
-                        "I_p" => 1e-8,        # 7.8e-10, run 1
-                        "j_ohm" => 1e-8,      # 7.5e-10
-                        "j_tot" => 1e-8,      # 7.5e-10
+                        "I_p" => 1e-8,        # 7.7e-10, run 1
+                        "j_ohm" => 1e-8,      # 7.4e-10
+                        "j_tot" => 1e-8,      # 7.4e-10
                         "j_hot" => 1e-8,      # 7.9e-10
                         "psi_p" => 5e-9,      # 4.9e-10
                         "n_re" => 1e-9,       # 8.4e-11
                         "j_re" => 1e-9,       # 8.4e-11
-                        "f_hot" => 3e-10,     # 2.7e-11
-                        "n_hot" => 2e-10,     # 1.7e-11
+                        "f_hot" => 3e-10,     # 3.3e-11
+                        "n_hot" => 2e-10,     # 2.2e-11
                         "n_i" => 1e-13,       # round-off of the D background
-                        "n_cold" => 1e-13,    # 2.0e-15
+                        "n_cold" => 1e-13,    # 2.7e-15
                         "W_cold" => 1e-13,    # 2.7e-16
                         "T_cold" => 1e-13,    # round-off of the prescribed profile
                         "n_tot" => 1e-13)     # 0, the D background
@@ -40,7 +42,7 @@ const TOLERANCES = Dict("E_field" => 1e-8,    # 7.7e-10, run 2 (the rescale by I
 # relative to its largest value: the differences of the end of run 2 (7.7e-10 measured)
 const HANDOVER = 1e-8
 # run 0 (the conductivity and the field of the prescribed current) and the state at the start of
-# run 1: round-off (1.2e-15 measured)
+# run 1: round-off (2.1e-15 measured)
 const ROUND_OFF = 1e-13
 
 @testset "the initialization of the disruption case against DREAM" begin

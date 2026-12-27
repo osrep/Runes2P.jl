@@ -30,7 +30,7 @@ distribution as well, which test/test_avalanche_dream.jl uses:
     pixi run python <set>/cases/avalanche_kinetic.py out/<set>/dream_avalanche_kinetic.h5 \
         source=boltzmann pmax=200 tmax=0.08 nt=192 windows=4 pcut=0.13 store=test
 
-and test/test_avalanche_rp_pmax_dream.jl, at p_max = 5, 10 and 20 on the build of v26.5:
+and test/test_avalanche_rp_pmax_dream.jl, at p_max = 5, 10 and 20 on the build of v26.12:
 
     pixi run python <set>/cases/avalanche_kinetic.py out/<set>/dream_avalanche_rp_pmax10.h5 \
         source=rp pmax=10 tmax=0.16 nt=384 windows=8 pcut=0.13 store=test

@@ -1,5 +1,5 @@
 # The starts of a run against DREAM's (reference/dream/cases/initial_state.py, set
-# dream-v26.5-initial-state): the coronal start of DREAM's examples/ionequil, neon in equilibrium
+# dream-v26.12-initial-state): the coronal start of DREAM's examples/ionequil, neon in equilibrium
 # next to singly ionized deuterium at 800 eV and at a temperature falling from 758 to 2 eV
 # (dream_coronal_start.h5), against fill_coronal_equilibrium!; and the four shapes of f_re of
 # DREAM's examples/init_f_re on its runaway grid, at fields of both signs

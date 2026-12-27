@@ -89,8 +89,8 @@ COLLISIONS = dict(
 
 VARIANTS = {
     "neglect": dict(avalanche=Runaways.AVALANCHE_MODE_NEGLECT),
-    # getattr: DREAM v26.5 has no Boltzmann knock-on mode, and radial_transport.py and
-    # self_consistent_field.py import this module there
+    # getattr: radial_transport.py and self_consistent_field.py import this module, also on a
+    # build without the Boltzmann knock-on mode, such as DREAM v26.5
     "boltzmann": dict(avalanche=getattr(Runaways, "AVALANCHE_MODE_BOLTZMANN_KNOCK_ON", None)),
 }
 
