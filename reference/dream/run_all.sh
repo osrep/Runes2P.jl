@@ -4,22 +4,22 @@
 #
 # Usage: bash run_all.sh [<data directory>] [set ...]
 #   sets: dream-v26.12, dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid,
-#   dream-v26.12-avalanche-rp, dream-boltzmann-eqterm-93d27e17, gsl-2.8 (default: all)
+#   dream-v26.12-avalanche-rp, dream-v26.12-boltzmann, gsl-2.8 (default: all)
 #   The data directory defaults to the folder of this script. A first argument that is not
 #   the name of a set is taken as the data directory.
 #   ONLY="<script> ..." in the environment runs only those case scripts of the DREAM sets.
 #
 # The data directory holds pixi.toml, pixi.lock and scripts/ of this folder, and what
 # build_all.sh builds there: petsc/ and one directory per DREAM build with DREAM/ and build/
-# (dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid and
-# dream-v26.12-avalanche-rp run on the build of dream-v26.12).
+# (dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid,
+# dream-v26.12-avalanche-rp and dream-v26.12-boltzmann run on the build of dream-v26.12).
 # The case scripts are copied into <build>/cases/, because they find dreami, the DREAM checkout
 # and PETSc relative to their own folder. The outputs go to out/<set>/, the working files to
 # work/<set>/ and the logs to logs/.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 SET_NAMES=(dream-v26.12 dream-v26.12-disruption dream-v26.12-initial-state dream-v26.12-runaway-grid
-    dream-v26.12-avalanche-rp dream-boltzmann-eqterm-93d27e17 gsl-2.8)
+    dream-v26.12-avalanche-rp dream-v26.12-boltzmann gsl-2.8)
 DATA_DIR="$HERE"
 if [[ $# -gt 0 && " ${SET_NAMES[*]} " != *" $1 "* ]]; then
     DATA_DIR="$(cd "$1" && pwd)"
@@ -137,8 +137,8 @@ for set in "${SETS[@]}"; do
                 run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${RUNAWAY_GRID_CASES[@]}" ;;
         dream-v26.12-avalanche-rp)
             run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${AVALANCHE_RP_CASES[@]}" ;;
-        dream-boltzmann-eqterm-93d27e17)
-            run_dream_set "$set" "$set" 93d27e1763827e19dafb1fe790e99c2688ad6d62 boltzmann-eqterm "${BOLTZMANN_CASES[@]}" ;;
+        dream-v26.12-boltzmann)
+            run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${BOLTZMANN_CASES[@]}" ;;
         gsl-2.8)
             mkdir -p "$DATA_DIR/out/$set" "$DATA_DIR/work/$set"
             pixi run --frozen --manifest-path "$DATA_DIR/pixi.toml" bash -c 'set -euo pipefail

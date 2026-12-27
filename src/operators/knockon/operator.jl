@@ -2,9 +2,9 @@
 # pitch kernel `δ[j, l](ξ*(p_i, p1_k))` applied to a primary distribution.
 #
 # Two equivalent evaluations:
-# - `:loop`: DREAM `MollerBoltzmannOperator::SetSourceVector` and
-#   `MollerDeltaAngleKernel::AccumulatePitch`, interpolating the pitch kernel per momentum
-#   pair; cost O(nnz(S) · nξP · nξK) per radius.
+# - `:loop`: interpolate the pitch kernel per momentum pair, as
+#   `MollerDeltaAngleKernel::AccumulatePitch` of DREAM release v26.12; cost
+#   O(nnz(S) · nξP · nξK) per radius.
 # - `:blas`: contract each tabulated slice with the primary weights first,
 #   `Y_m = D_m W[:, k ∈ K_m]` (one matrix product per slice m, restricted to the primary
 #   momenta K_m whose pairs use slice m), then gather

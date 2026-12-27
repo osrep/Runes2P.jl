@@ -16,16 +16,14 @@ Each script in `cases/` states its case, its overrides and the test that reads i
 | `dream-v26.12-initial-state` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the starts of a run (the coronal start, the runaway shapes) and the heating of the cold electrons by a runaway grid and by the superthermal hot tail | 4 |
 | `dream-v26.12-runaway-grid` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the disruption with the runaway grid, in a window of 10 steps of phase 2 | 1 |
 | `dream-v26.12-avalanche-rp` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the kinetic Rosenbluth-Putvinski avalanche at `p_max` = 5, 10 and 20 | 3 |
-| `dream-boltzmann-eqterm-93d27e17` | DREAM branch `boltzmann-eqterm`, commit `93d27e1763827e19dafb1fe790e99c2688ad6d62` | 6 |
+| `dream-v26.12-boltzmann` | DREAM release v26.12, commit `d93fc3ba9ed8a55ddae1823a3787954bf15d4af3`: the cases with the Boltzmann knock-on operator | 6 |
 | `gsl-2.8` | GSL 2.8 of conda-forge | 1 |
 
 DREAM is at <https://github.com/chalmersplasmatheory/DREAM>.
-Release v26.12 holds a rewritten form of the Boltzmann knock-on operator of the branch `boltzmann-eqterm`.
-The rewritten form places the knock-ons differently in pitch.
-The set `dream-boltzmann-eqterm-93d27e17` is made at commit `93d27e1` of the branch.
-The knock-on operator of Runes2P with `dream_compatible = true` follows that commit.
+The knock-on operator of Runes2P with `dream_compatible = true` follows release v26.12.
 
 The DREAM file and line citations in the code refer to DREAM commit `93d27e1` (branch `boltzmann-eqterm`) unless they name another version.
+`build_all.sh` also builds that commit, in the folder `dream-boltzmann-eqterm-93d27e17`, and no set is made with it.
 
 Each set is published as a tarball at `https://deep.reak.bme.hu/~data/runes2p/reference/<set>/<set>.tar.gz`:
 
@@ -34,7 +32,7 @@ Each set is published as a tarball at `https://deep.reak.bme.hu/~data/runes2p/re
 - https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-initial-state/dream-v26.12-initial-state.tar.gz
 - https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-runaway-grid/dream-v26.12-runaway-grid.tar.gz
 - https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-avalanche-rp/dream-v26.12-avalanche-rp.tar.gz
-- https://deep.reak.bme.hu/~data/runes2p/reference/dream-boltzmann-eqterm-93d27e17/dream-boltzmann-eqterm-93d27e17.tar.gz
+- https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-boltzmann/dream-v26.12-boltzmann.tar.gz
 - https://deep.reak.bme.hu/~data/runes2p/reference/gsl-2.8/gsl-2.8.tar.gz
 
 The files sit at the top level of each tarball.
@@ -52,7 +50,7 @@ pixi install --frozen
 bash build_all.sh          # NJOBS sets the number of compile jobs, default 8
 ```
 
-`build_all.sh` clones PETSc and DREAM, checks out the commit of each set and builds them.
+`build_all.sh` clones PETSc and DREAM, checks out the commit of each DREAM build and builds them.
 The logs go to `logs/`.
 
 ## Regenerate
@@ -65,7 +63,7 @@ ONLY="kinetic_operator" bash run_all.sh dream-v26.12
 
 A first argument that is not the name of a set is the data directory, which defaults to this folder.
 `run_all.sh` checks that the DREAM checkout of each set is at its commit before it runs a case.
-The sets `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid` and `dream-v26.12-avalanche-rp` run on the build of `dream-v26.12`, so they need no checkout of their own.
+The sets `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid`, `dream-v26.12-avalanche-rp` and `dream-v26.12-boltzmann` run on the build of `dream-v26.12`, so they need no checkout of their own.
 
 ## Layout
 
@@ -73,7 +71,7 @@ The sets `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-
 - `scripts/`: the fetch and build steps that `pixi.toml` runs as tasks.
 - `petsc/`: the shared PETSc, made by `build_all.sh`.
 - `<build>/DREAM/`, `<build>/build/`: the DREAM checkout and build of a set, named after the set.
-  `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid` and `dream-v26.12-avalanche-rp` use that of `dream-v26.12`.
+  `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-runaway-grid`, `dream-v26.12-avalanche-rp` and `dream-v26.12-boltzmann` use that of `dream-v26.12`.
   `<build>/petsc` links to the shared PETSc.
 - `<build>/cases/`: the copies of the case scripts that `run_all.sh` runs.
   They find `dreami`, the DREAM checkout and PETSc relative to their own folder.

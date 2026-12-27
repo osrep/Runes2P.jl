@@ -27,31 +27,28 @@ export write_adf11, SquareRootDecayTerm, ArctangentTerm, ConstantSourceTerm, Exc
 # `Artifacts.toml` is read from its folder in the directory of the environment variable
 # RUNES2P_REFERENCE_DIR, the layout of the folder `out/` that reference/dream/run_all.sh
 # writes (`reference_file`). Each DREAM set holds the branch
-# and the commit that its files store as `dream_branch` and `dream_commit`, and `S_ava_sign`,
-# the factor that turns the stored `hottail/S_ava` into the source: v26.12 and the branch
-# boltzmann-eqterm store it with the sign of the source (src/OtherQuantityHandler.cpp),
-# and `build`, the folder of reference/dream/ with the DREAM checkout that made it
-# (dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid and
-# dream-v26.12-avalanche-rp share that of dream-v26.12).
+# and the commit that its files store as `dream_branch` and `dream_commit`, and `build`, the
+# folder of reference/dream/ with the DREAM checkout that made it (all sets share that of
+# dream-v26.12).
 const DREAM_REFERENCE_SETS = Dict(
     "dream-v26.12" =>
         (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
-            S_ava_sign = 1, build = "dream-v26.12"),
+            build = "dream-v26.12"),
     "dream-v26.12-disruption" =>
         (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
-            S_ava_sign = 1, build = "dream-v26.12"),
+            build = "dream-v26.12"),
     "dream-v26.12-initial-state" =>
         (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
-            S_ava_sign = 1, build = "dream-v26.12"),
+            build = "dream-v26.12"),
     "dream-v26.12-runaway-grid" =>
         (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
-            S_ava_sign = 1, build = "dream-v26.12"),
+            build = "dream-v26.12"),
     "dream-v26.12-avalanche-rp" =>
         (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
-            S_ava_sign = 1, build = "dream-v26.12"),
-    "dream-boltzmann-eqterm-93d27e17" => (branch = "boltzmann-eqterm",
-        commit = "93d27e1763827e19dafb1fe790e99c2688ad6d62",
-        S_ava_sign = 1, build = "dream-boltzmann-eqterm-93d27e17"))
+            build = "dream-v26.12"),
+    "dream-v26.12-boltzmann" =>
+        (branch = "v26.12", commit = "d93fc3ba9ed8a55ddae1823a3787954bf15d4af3",
+            build = "dream-v26.12"))
 
 # every data file with its set and, for the output of a DREAM example, the `example_commit`
 # that it stores: the last commit that changed the example in the DREAM of the set
@@ -96,17 +93,17 @@ const REFERENCE_FILES = Dict(
     "dream_avalanche_rp_pmax20.h5" =>
         (set = "dream-v26.12-avalanche-rp", example_commit = nothing),
     "dream_avalanche_kinetic.h5" =>
-        (set = "dream-boltzmann-eqterm-93d27e17", example_commit = nothing),
-    "dream_example_avalanche.h5" => (set = "dream-boltzmann-eqterm-93d27e17",
-        example_commit = "93d27e1763827e19dafb1fe790e99c2688ad6d62"),
+        (set = "dream-v26.12-boltzmann", example_commit = nothing),
+    "dream_example_avalanche.h5" => (set = "dream-v26.12-boltzmann",
+        example_commit = "b648d9f43c4599f1c5540bfcd90eef356ae117e7"),
     "dream_knockon_operator.h5" =>
-        (set = "dream-boltzmann-eqterm-93d27e17", example_commit = nothing),
+        (set = "dream-v26.12-boltzmann", example_commit = nothing),
     "dream_time_stepping.h5" =>
-        (set = "dream-boltzmann-eqterm-93d27e17", example_commit = nothing),
+        (set = "dream-v26.12-boltzmann", example_commit = nothing),
     "dream_time_stepping_adaptive.h5" =>
-        (set = "dream-boltzmann-eqterm-93d27e17", example_commit = nothing),
+        (set = "dream-v26.12-boltzmann", example_commit = nothing),
     "dream_two_grids.h5" =>
-        (set = "dream-boltzmann-eqterm-93d27e17", example_commit = nothing),
+        (set = "dream-v26.12-boltzmann", example_commit = nothing),
     "gsl_bicubic_reference.txt" => (set = "gsl-2.8", example_commit = nothing))
 
 "the set of the data file `name`"

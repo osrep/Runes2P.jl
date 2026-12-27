@@ -1,5 +1,5 @@
 # DREAM's Boltzmann knock-on example, examples/avalanche/generateCylindrical.py (Ola
-# Embréus, 2026-03-05), run without overrides by reference/dream/cases/example_avalanche.py.
+# Embréus, 2026-11-22), run without overrides by reference/dream/cases/example_avalanche.py.
 # The knock-on operator is compared with DREAM's C_boltz on the example's hot-tail grid and
 # distribution at the first, middle and last output times. The test checks the example's
 # values in the recorded settings and rebuilds its grid from them.

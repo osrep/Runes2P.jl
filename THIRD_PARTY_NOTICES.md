@@ -2,7 +2,7 @@
 
 ## DREAM
 
-Parts of this package are ported from or closely follow DREAM (https://github.com/chalmersplasmatheory/DREAM): among them the knock-on (Møller) collision operator of the `boltzmann-eqterm` branch, the collision frequencies and their tables of mean excitation energies and ion sizes, the Braams–Karney conductivity table, the runaway rates and the effective critical field, the kinetic ionization fits, the way DREAM interpolates the ADAS rate coefficients, and the flux limiters.
+Parts of this package are ported from or closely follow DREAM (https://github.com/chalmersplasmatheory/DREAM): among them the knock-on (Møller) collision operator of release v26.12, the collision frequencies and their tables of mean excitation energies and ion sizes, the Braams–Karney conductivity table, the runaway rates and the effective critical field, the kinetic ionization fits, the way DREAM interpolates the ADAS rate coefficients, and the flux limiters.
 Ported functions name their DREAM source file in the docstring or in the file header.
 The bicubic interpolation of the ADAS coefficients follows the scheme that DREAM uses through GSL; it is written here from the textbook algorithm and contains no GSL code.
 DREAM is distributed under the following license:

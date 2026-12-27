@@ -9,8 +9,8 @@ cache from a login node. The cache is ENV RUNES2P_ADAS_CACHE or ~/.cache/Runes2P
 the cache is never part of the repository.
 
 A file present in DREAM's cache, given with --dream-cache, is copied from there. The default
-is reference/dream/dream-boltzmann-eqterm-93d27e17/DREAM/tools/cache, the checkout of the set
-whose DREAM commit the code cites (reference/dream/build_all.sh makes it). A copied file is
+is reference/dream/dream-v26.12/DREAM/tools/cache, the checkout of DREAM that made the
+reference data (reference/dream/build_all.sh makes it). A copied file is
 the file DREAM's comparisons read, and the high-density files of hydrogen are only there
 (OpenADAS does not serve them). Any other file is downloaded from
 https://open.adas.ac.uk/download/adf11/<class><yy>/<class><yy>_<element>.dat.
@@ -51,8 +51,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cache", default=os.environ.get("RUNES2P_ADAS_CACHE",
                                                           os.path.expanduser("~/.cache/Runes2P/adas")))
-    # the ADAS cache of the boltzmann-eqterm set, the DREAM commit that the code cites
-    parser.add_argument("--dream-cache", default=os.path.join(root, "reference", "dream", "dream-boltzmann-eqterm-93d27e17",
+    # the ADAS cache of the DREAM checkout that made the reference data
+    parser.add_argument("--dream-cache", default=os.path.join(root, "reference", "dream", "dream-v26.12",
                                                               "DREAM", "tools", "cache"))
     parser.add_argument("elements", nargs="*", default=sorted(FILES))
     args = parser.parse_args()

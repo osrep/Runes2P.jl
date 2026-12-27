@@ -38,13 +38,13 @@ lazy = true
     url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-avalanche-rp/dream-v26.12-avalanche-rp.tar.gz"
     sha256 = "5e421457c3abf7a9ac883c1ce0365c40aad1359a9055f257e5d1869dd681a658"
 
-["dream-boltzmann-eqterm-93d27e17"]
-git-tree-sha1 = "77d8da5460738ec8a58e7c82ea9903be2842fab4"
+["dream-v26.12-boltzmann"]
+git-tree-sha1 = "bf2b44622ab42c9f5805ce021ac223d2a60a2173"
 lazy = true
 
-    [["dream-boltzmann-eqterm-93d27e17".download]]
-    url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-boltzmann-eqterm-93d27e17/dream-boltzmann-eqterm-93d27e17.tar.gz"
-    sha256 = "417311d165366e8a4cfe3d0586e49bf9aab6a029b09730cfb48ac1c536643a2b"
+    [["dream-v26.12-boltzmann".download]]
+    url = "https://deep.reak.bme.hu/~data/runes2p/reference/dream-v26.12-boltzmann/dream-v26.12-boltzmann.tar.gz"
+    sha256 = "53b5c064deb8345245dd370402d9b40972a539318762cce30b93f503def0bcd7"
 
 ["gsl-2.8"]
 git-tree-sha1 = "5df07b9a119dde28969f1f4915593523187b26fd"

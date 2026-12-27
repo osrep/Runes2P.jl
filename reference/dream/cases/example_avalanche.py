@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 DREAM's Boltzmann knock-on example, examples/avalanche/generateCylindrical.py (Ola Embreus,
-branch boltzmann-eqterm, last changed 2026-03-05), for the operator comparison in
+release v26.12, last changed 2026-11-22), for the operator comparison in
 test/test_example_avalanche.jl.
 
 The example is run unchanged in a temporary directory and DREAM is run on the settings it

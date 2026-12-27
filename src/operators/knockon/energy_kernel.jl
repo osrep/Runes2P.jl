@@ -18,7 +18,7 @@ the DREAM notes), with `[p_L, p_U]` the part of the cell inside
 - `rates_above_grid[k]`: production above the top face of the knock-on grid (knock-ons
   that leave the grid, e.g. into a fluid runaway population).
 
-Ported from DREAM `MollerEnergyKernel.cpp` and `KnockOnUtilities.cpp`
+Ported from DREAM release v26.12, `MollerEnergyKernel.cpp` and `KnockOnUtilities.cpp`
 (`EvaluateMollerFluxMatrixElementOnGrid`, `EvaluateMollerFluxIntegratedOverKnockonGrid`).
 """
 struct MollerEnergyKernel{T <: AbstractFloat}
