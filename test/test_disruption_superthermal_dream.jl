@@ -24,7 +24,8 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 # the largest relative difference of each quantity over the steps of runs 1 and 2, about ten
 # times the larger of the two measured at the default optimisation level (in the comment), and at
 # least 1e-13, which leaves room for the round-off of another CPU
-# a bound stays while it lies between 5 and 50 times the value in its comment
+# a bound above the floor of 1e-13 stays while it lies between 5 and 50 times the value in its
+# comment
 #! format: off
 const SUPERTHERMAL_INITIALIZATION = Dict("E_field" => 2e-8,    # 1.3e-9, run 2 (the rescale)
                                          "j_tot" => 2e-8,      # 1.5e-9
@@ -65,7 +66,8 @@ const SUPERTHERMAL_PER_RADIUS = 5e-4
 # the phases started from DREAM's state: the largest relative difference over the steps of both,
 # about ten times the larger measured at the default optimisation level (in the comment), and at
 # least 1e-13; n_re and j_re per radius
-# a bound stays while it lies between 5 and 50 times the value in its comment
+# a bound above the floor of 1e-13 stays while it lies between 5 and 50 times the value in its
+# comment
 #! format: off
 const SUPERTHERMAL_FROM_DREAM = Dict("n_i" => 5e-5,       # 3.2e-6
                                      "j_tot" => 2e-11,     # 2.0e-12

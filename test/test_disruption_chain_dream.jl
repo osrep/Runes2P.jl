@@ -23,7 +23,8 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 # the largest relative difference of each quantity over the steps of both phases of the chain:
 # about ten times the larger of the two measured at the default optimisation level (in the
 # comment), and at least 1e-13, which leaves room for the round-off of another CPU
-# a bound stays while it lies between 5 and 50 times the value in its comment
+# a bound above the floor of 1e-13 stays while it lies between 5 and 50 times the value in its
+# comment
 #! format: off
 const CHAIN_TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
                               "j_tot" => 6e-9,      # 5.9e-10, from the initialization
