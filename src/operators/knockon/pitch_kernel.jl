@@ -17,8 +17,8 @@ using QuadGK: gauss
 
 Fraction of knock-ons with pitch in `[lower_face, upper_face]` produced by a primary with
 pitch `xi1` (ξ₁) at scattering-angle cosine `xi_s` (ξ*), averaged over the gyrophase
-(`AnalyticDelta::EvaluateXiIntegral` of DREAM release v26.12). The argument of `asin` is clamped to
-`[-1, 1]`, so no separate reachability test is needed. When the distribution degenerates
+(`AnalyticDelta::EvaluateXiIntegral` of DREAM release v26.12). The argument of `asin` is
+clamped to `[-1, 1]`, so no separate reachability test is needed. When the distribution degenerates
 to a point (`b² ≤ 5ε`), the point is assigned to the half-open cell
 `(lower_face, upper_face]`, as in DREAM.
 """
@@ -142,14 +142,15 @@ function endpoint_clustered_rule(nodes, weights)
 end
 
 """
-    pitch_kernel_column_split_per_knockon_cell!(column, xi_faces, xi_s; primary_cell, points, weights)
+    pitch_kernel_column_split_per_knockon_cell!(column, xi_faces, xi_s;
+                                                primary_cell, points, weights)
 
 Like [`pitch_kernel_column_split!`](@ref), with the primary cell split separately for each
 knock-on cell, as DREAM does. `points` and `weights` are a rule on `[0, 1]`, such as that of
 [`endpoint_clustered_rule`](@ref).
 
-- A knock-on cell that contains `ξ = 0` is divided there into two parts. In DREAM the cuts at
-  zero pitch are those at the trapped-passing boundary, which a constant field puts at zero.
+- A knock-on cell that contains `ξ = 0` is divided there into two parts. DREAM cuts at
+  zero pitch and at the trapped-passing boundary, which lies at zero in a constant field.
 - For each part, `primary_cell` is split at `ξ₁ = 0` and where an edge of the gyro-averaged
   distribution meets a face `t` of the part, at `ξ₁ = ±|ξ* t ± √(1 - ξ*²) √(1 - t²)|`.
   Both signs are taken, as in DREAM. A point of them without a kink divides a smooth piece,
@@ -206,7 +207,8 @@ function pitch_kernel_column_split_per_knockon_cell!(
 end
 
 # The ends of the primary cell [lower, upper] and the points inside it at which
-# `pitch_kernel_column_split_per_knockon_cell!` splits it for the knock-on faces of one part, sorted.
+# `pitch_kernel_column_split_per_knockon_cell!` splits it for the knock-on faces of one part,
+# sorted.
 function _primary_pitch_cuts!(cuts, lower, upper, part_lower, part_upper, xi_s)
     empty!(cuts)
     push!(cuts, lower, upper)
@@ -269,7 +271,8 @@ end
   `mₑc`, the interval the energy kernel integrates over. `ξ*` varies over it, fastest at low
   `p`.
 - `xi_star_mode` selects how that is treated. In every mode the table covers the `ξ*` of all
-  contributing pairs, so that no pair is clamped.
+  contributing pairs, so that no pair is clamped, apart from the exception under
+  `dream_compatible`.
   - `:interval` (the default) spreads each pair over the table slices its `ξ*` range covers,
     with the weights of [`KnockOnKernels`](@ref). The table covers the `ξ*` of the interval
     ends, which keeps the production exact.
@@ -280,8 +283,9 @@ end
     `ξ* < 1`.
 - `dream_compatible = true` follows DREAM release v26.12 (`MollerDeltaAngleKernel.cpp`,
   `KnockOnUtilities.cpp`, `KnockOnQuadrature.cpp`) in cylindrical geometry. It sets
-  `xi_star_mode = :centre` and `primary_pitch = :split_per_knockon_cell`. As in DREAM, an interval
-  no wider than five times the machine epsilon (in units of `mₑc`) does not count for the range of the table.
+  `xi_star_mode = :centre` and `primary_pitch = :split_per_knockon_cell`. As in DREAM, an
+  interval no wider than five times the machine epsilon (in units of `mₑc`) does not count
+  for the range of the table.
 - The knock-on pitch grid must span `[-1, 1]`; the primary pitch grid may cover part of it.
 - `primary_pitch`: how the primary pitch enters.
   - `:split` averages it over the cell, split at the kink points
@@ -292,8 +296,8 @@ end
     piece (DREAM, whose default is also 4). It agrees with `:split` to quadrature accuracy.
   - `:gauss` averages with `primary_pitch_points` plain Gauss points over the whole cell
     (slow convergence, kept for comparison).
-  - `:centre` evaluates it at the centre of the primary pitch cell (kept for comparison), which breaks
-    reciprocity and isotropy at O(1) in the max norm.
+  - `:centre` evaluates it at the centre of the primary pitch cell (kept for comparison),
+    which breaks reciprocity and isotropy at O(1) in the max norm.
 """
 function MollerPitchKernel(
         knockon::MomentumGrid{T}, primary::MomentumGrid{T}, p_cutoff::Real;

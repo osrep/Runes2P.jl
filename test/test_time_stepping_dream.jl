@@ -21,7 +21,7 @@ const DREAM_TIME_STEPPING_DATA = reference_file("dream_time_stepping.h5")
         ions = [IonSpecies(names[k], Zs[k], Z0s[k], n[:, k]) for k in eachindex(Zs)]
         p_cut = read(h5["p_cut"])
         variants = (
-            # observed largest differences over the 20 steps: 2.4e-14 and 3.9e-13, at
+            # observed largest differences over the 20 steps: 2.3e-14 and 3.8e-13, at
             # round-off level from the first step on
             "superthermal" => (
                 CollisionSettings(mode = :superthermal, screening = :partial,

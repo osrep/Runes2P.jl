@@ -104,7 +104,7 @@ julia --project=test -e 'using Pkg; Pkg.Artifacts.ensure_all_artifacts_installed
 
 `reference/dream/README.md` describes the build and the regeneration.
 The toolchain is the pixi environment of `reference/dream/pixi.toml`, with PETSc built from source for both DREAM builds.
-The second build is DREAM commit `93d27e1`, to which the citations refer, and no set is made with it.
+The second build is DREAM commit `93d27e1`, to which the citations without a version refer, and no set is made with it.
 `build_all.sh` checks out the commit of each DREAM build and builds it, and `run_all.sh` runs the cases of the named sets into `out/<set>/`.
 `run_all.sh` checks that the DREAM checkout of each set is at its commit before it runs a case.
 The HDF5 files hold a `created` time stamp, so a rerun with the same build gives the same data but not the same bytes.
