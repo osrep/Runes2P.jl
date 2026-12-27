@@ -29,7 +29,7 @@ export write_adf11, SquareRootDecayTerm, ArctangentTerm, ConstantSourceTerm, Exc
 # writes (`reference_file`). Each DREAM set holds the branch
 # and the commit that its files store as `dream_branch` and `dream_commit`, and `S_ava_sign`,
 # the factor that turns the stored `hottail/S_ava` into the source: v26.12 and the branch
-# boltzmann-eqterm store it flipped to the sign of the source (src/OtherQuantityHandler.cpp),
+# boltzmann-eqterm store it with the sign of the source (src/OtherQuantityHandler.cpp),
 # and `build`, the folder of reference/dream/ with the DREAM checkout that made it
 # (dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid and
 # dream-v26.12-avalanche-rp share that of dream-v26.12).

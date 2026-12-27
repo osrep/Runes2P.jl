@@ -26,21 +26,21 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 #! format: off
 const CHAIN_TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
                               "j_tot" => 6e-9,      # 5.9e-10, from the initialization
-                              "E_field" => 5e-6,    # 4.1e-7
-                              "n_hot" => 2e-6,      # 1.9e-7
-                              "j_hot" => 5e-7,      # 4.9e-8
-                              "j_ohm" => 2e-7,      # 1.3e-8
+                              "E_field" => 8e-7,    # 7.6e-8
+                              "n_hot" => 2e-6,      # 6.9e-8
+                              "j_hot" => 5e-7,      # 4.5e-8
+                              "j_ohm" => 2e-7,      # 4.1e-9
                               "n_i" => 2e-7,        # 1.9e-8
                               "n_cold" => 5e-8,     # 4.9e-9
                               "T_cold" => 2e-8,     # 1.8e-9
-                              "psi_p" => 3e-9,      # 2.8e-10, from the initialization
+                              "psi_p" => 3e-9,      # 2.7e-10, from the initialization
                               "W_cold" => 2e-9,     # 1.6e-10
-                              "n_re" => 5e-10,      # 3.6e-11, over the radii
-                              "j_re" => 5e-10,      # 3.6e-11, over the radii
-                              "W_i" => 5e-10,       # 4.8e-11
-                              "I_p" => 2e-10,       # 1.3e-11, from the initialization
+                              "n_re" => 5e-10,      # 3.5e-11, over the radii
+                              "j_re" => 5e-10,      # 3.5e-11, over the radii
+                              "W_i" => 5e-10,       # 5.1e-11
+                              "I_p" => 2e-10,       # 1.6e-11, from the initialization
                               "n_tot" => 1e-13)     # 3.8e-16, round-off of the quasi-neutral sum
-# n_re and j_re at the first radius, per radius as in test_disruption_dream.jl (3.6e-11 measured),
+# n_re and j_re at the first radius, per radius as in test_disruption_dream.jl (3.5e-11 measured),
 # and the growth of n_re over the quench at the second radius (1.9e-3)
 const FIRST_RADIUS = 5e-10
 const GROWTH = 2e-2

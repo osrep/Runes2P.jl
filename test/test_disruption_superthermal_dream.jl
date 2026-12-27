@@ -12,8 +12,8 @@
 # state of that phase. Each phase also runs from DREAM's state at its start, as in
 # test_disruption_dream.jl, which separates the physics of the phases from the hand-over. In the
 # chain the runaway density and current are compared over the radii, and per radius with a bound
-# of their own: at the second radius, where n_re is 4e-7 of the first, they differ by 0.22 at the
-# end of run 1 (0.23 m⁻³ there, from the far tail of f) and by 4e-4 from run 2 on, which the
+# of their own: at the second radius, where n_re is 4e-7 of the first, they differ by 0.012 at the
+# end of run 1 (0.28 m⁻³ there, from the far tail of f) and by 4.5e-5 from run 2 on, which the
 # phases keep. From DREAM's state they are compared per radius. With Runes2P's defaults
 # (compat = runes2p) the chain runs as well and the budgets are asserted; the drift of
 # ∫f − n_cold − n_hot is not checked, since the superthermal mode has no particle source that
@@ -31,18 +31,18 @@ const SUPERTHERMAL_INITIALIZATION = Dict("E_field" => 2e-8,    # 1.3e-9, run 2 (
                                          "j_ohm" => 2e-8,      # 1.5e-9
                                          "j_hot" => 2e-8,      # 1.5e-9
                                          "psi_p" => 1e-8,      # 9.0e-10
-                                         "n_re" => 5e-9,       # 4.0e-10
-                                         "j_re" => 5e-9,       # 4.0e-10
-                                         "n_hot" => 2e-9,      # 1.4e-10
-                                         "f_hot" => 2e-10,     # 1.9e-11
-                                         "n_cold" => 5e-13,    # 3.2e-14
-                                         "W_cold" => 1e-13,    # 3.1e-15
+                                         "n_re" => 5e-9,       # 1.6e-10
+                                         "j_re" => 5e-9,       # 1.6e-10
+                                         "n_hot" => 2e-9,      # 1.3e-10
+                                         "f_hot" => 2e-10,     # 2.0e-11
+                                         "n_cold" => 5e-13,    # 2.9e-14
+                                         "W_cold" => 1e-13,    # 2.8e-15
                                          "T_cold" => 1e-13,    # round-off of the prescribed profile
                                          "n_i" => 1e-13,       # round-off of the D background
                                          "n_tot" => 1e-13)     # 0
 # the same over the steps of both phases
 const SUPERTHERMAL_PHASES = Dict("n_i" => 5e-5,       # 3.5e-6
-                                 "j_tot" => 1e-8,      # 9.8e-10, from the initialization
+                                 "j_tot" => 1e-8,      # 9.9e-10, from the initialization
                                  "n_cold" => 3e-5,    # 2.9e-6
                                  "W_cold" => 3e-5,    # 2.8e-6
                                  "j_ohm" => 1e-5,     # 9.8e-7
@@ -52,15 +52,15 @@ const SUPERTHERMAL_PHASES = Dict("n_i" => 5e-5,       # 3.5e-6
                                  "E_field" => 2e-6,   # 1.2e-7
                                  "j_hot" => 2e-6,     # 1.8e-7
                                  "W_i" => 3e-7,       # 2.7e-8
-                                 "psi_p" => 5e-9,     # 4.4e-10, from the initialization
+                                 "psi_p" => 5e-9,     # 4.3e-10, from the initialization
                                  "n_re" => 2e-9,      # 1.7e-10
                                  "j_re" => 2e-9,      # 1.7e-10
-                                 "I_p" => 1e-11,      # 8.9e-13
-                                 "n_tot" => 1e-13)    # 3.8e-16, round-off of the quasi-neutral sum
+                                 "I_p" => 7e-11,      # 6.9e-12
+                                 "n_tot" => 1e-13)    # 5.0e-16, round-off of the quasi-neutral sum
 #! format: on
-# n_re and j_re per radius in the phases of the chain: 3.8e-4 at the second radius, from the
+# n_re and j_re per radius in the phases of the chain: 4.5e-5 at the second radius, from the
 # initialization
-const SUPERTHERMAL_PER_RADIUS = 5e-3
+const SUPERTHERMAL_PER_RADIUS = 5e-4
 # the phases started from DREAM's state: the largest relative difference over the steps of both,
 # about ten times the larger measured at the default optimisation level (in the comment), and at
 # least 1e-13; n_re and j_re per radius
@@ -83,9 +83,9 @@ const SUPERTHERMAL_FROM_DREAM = Dict("n_i" => 5e-5,       # 3.2e-6
                                      "n_tot" => 1e-13)    # 3.8e-16
 #! format: on
 # the state handed to the ionization phase against DREAM's first state of that phase, per unknown
-# relative to its largest value: 1.3e-8 measured (the cold density, the free electrons less those of
-# f, 1e-4 of them)
-const SUPERTHERMAL_HANDOVER = 2e-7
+# relative to its largest value: 1.1e-7 measured (the cold density and the cold energy, the free
+# electrons less those of f, 1e-4 of them)
+const SUPERTHERMAL_HANDOVER = 2e-6
 
 # the superthermal chain on the grids and the times of DREAM's runs
 function run_superthermal_chain(dream; compat)

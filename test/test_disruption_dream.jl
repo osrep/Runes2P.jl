@@ -23,21 +23,21 @@ include(joinpath(@__DIR__, "example_disruption.jl"))
 # at least 1e-13, so that a change of the method shows while a change of the rounding does not
 #! format: off
 const TOLERANCES = Dict("f_hot" => 5e-4,      # 4.4e-5
-                        "j_tot" => 2e-11,     # 1.9e-12
-                        "n_hot" => 2e-6,      # 1.9e-7
-                        "E_field" => 5e-6,    # 4.1e-7
+                        "j_tot" => 2e-11,     # 7.2e-13
+                        "n_hot" => 2e-6,      # 6.9e-8
+                        "E_field" => 7e-7,    # 6.2e-8
                         "j_hot" => 5e-7,      # 4.6e-8
                         "n_i" => 2e-7,        # 1.5e-8
-                        "j_ohm" => 1e-7,      # 1.0e-8
-                        "n_cold" => 5e-8,     # 4.1e-9
+                        "j_ohm" => 1e-7,      # 2.6e-9
+                        "n_cold" => 5e-8,     # 4.2e-9
                         "T_cold" => 2e-8,     # 1.7e-9
-                        "W_cold" => 1e-9,     # 7.4e-11
-                        "W_i" => 3e-10,       # 2.4e-11
-                        "n_re" => 2e-10,      # 1.5e-11 at the second radius, per radius (5.5e-12 at the first), at -O0
-                        "j_re" => 2e-10,      # 1.4e-11 at the second radius, per radius (5.5e-12 at the first), at -O0
-                        "I_p" => 2e-11,       # 1.3e-12
-                        "psi_p" => 7e-12,     # 6.8e-13
-                        "n_tot" => 1e-13)     # 5.0e-16, round-off of the quasi-neutral sum
+                        "W_cold" => 1e-9,     # 7.3e-11
+                        "W_i" => 3e-10,       # 2.7e-11
+                        "n_re" => 2e-10,      # 6.6e-12 at the second radius, per radius (5.5e-12 at the first)
+                        "j_re" => 2e-10,      # 6.6e-12 at the second radius, per radius (5.5e-12 at the first)
+                        "I_p" => 4e-12,       # 3.9e-13
+                        "psi_p" => 7e-12,     # 2.0e-13
+                        "n_tot" => 1e-13)     # 3.8e-16, round-off of the quasi-neutral sum
 #! format: on
 
 @testset "the disruption case against DREAM" begin

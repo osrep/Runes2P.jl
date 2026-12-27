@@ -20,8 +20,9 @@ Each script in `cases/` states its case, its overrides and the test that reads i
 | `gsl-2.8` | GSL 2.8 of conda-forge | 1 |
 
 DREAM is at <https://github.com/chalmersplasmatheory/DREAM>.
-Release v26.12 holds a rewritten form of the Boltzmann knock-on operator of the branch `boltzmann-eqterm`.
-The set `dream-boltzmann-eqterm-93d27e17` stays at the commit of the branch, which the DREAM-compatible knock-on operator of Runes2P follows.
+Release v26.12 holds a rewritten form of the Boltzmann knock-on operator of the branch `boltzmann-eqterm`, which places the knock-ons differently in pitch.
+The set `dream-boltzmann-eqterm-93d27e17` is made at commit `93d27e1` of the branch.
+The knock-on operator of Runes2P with `dream_compatible = true` follows that commit.
 
 The DREAM file and line citations in the code refer to DREAM commit `93d27e1` (branch `boltzmann-eqterm`) unless they name another version.
 

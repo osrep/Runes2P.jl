@@ -80,9 +80,9 @@ const DREAM_RADIAL_TRANSPORT_DATA = reference_file("dream_radial_transport.h5")
                     for ir in 1:nr))
             end
             @test errors[1] == (0.0, 0.0)
-            # observed largest differences, relative to DREAM's values: 7.7e-13 on the hot-tail
-            # grid and 4.6e-15 on the runaway grid with f = 0 outside the plasma, 2.0e-13 and
-            # 3.9e-15 without a flux through the edge
+            # observed largest differences, relative to DREAM's values: 6.7e-13 on the hot-tail
+            # grid and 4.9e-15 on the runaway grid with f = 0 outside the plasma, 2.0e-13 and
+            # 4.5e-15 without a flux through the edge
             @test maximum(first, errors) < 1e-11
             @test maximum(last, errors) < 1e-12
 

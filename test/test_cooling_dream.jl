@@ -37,7 +37,7 @@ end
         t_end = read(attributes(h5)["t_end"])
         times = [t_end * k / nt for k in 0:nt]
 
-        # observed: TCDF 5.2e-13 at every saved time. Central 7.1e-11 up to 0.9 ms and 4.3e-9
+        # observed: TCDF 5.2e-13 at every saved time. Central 1.5e-10 up to 0.9 ms and 2.7e-9
         # at 1 ms: its values at p_max grow to 1e9 of either sign by then, which amplifies the
         # round-off of the two codes.
         variants = ("tcdf" => (:tcdf, 1e-11, 1e-11), "centred" => (:central, 1e-9, 1e-7))
