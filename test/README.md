@@ -106,7 +106,7 @@ Such an entry that differs is logged with its relative deviation, also when it p
 The `:blas` entries are compared to 1e-13 at every level.
 The summary of `--results` records the level as `opt_level`, so that a run at `-O0` cannot pass for one at `-O2`.
 
-So the full suite of a pull request checks neither the allocations nor the regression values to 1e-13.
+So the full suite of a pull request checks neither the allocations nor the pure-Julia regression values to 1e-13.
 The run at `-O2` on `dev` after the merge checks both.
 
 ## Environment variables

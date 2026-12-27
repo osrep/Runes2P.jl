@@ -18,7 +18,7 @@ The rules below cover the branches, the checks of a pull request, its review, it
   The lint (below), the code style check, the format check, the component tests and the docs build run on every push to a pull request.
   The full suite runs once a pull request into `dev` or `main` is marked ready, and again on every push after that.
   On a pull request it runs at `-O0`, which compiles faster ([`test/README.md`](test/README.md), "Optimisation level").
-- The full suite also runs on every push to `dev`, whatever the push changes, and once a week, at `-O2`.
+- The full suite also runs at `-O2` on every push to `dev`, whatever the push changes, and once a week.
   A newer push to `dev` cancels the run of the older one, since the newer run tests that commit too.
 - A pull request that changes no code skips the job of the component tests, whose check counts as passed.
   It runs no full suite either, and the check Full suite passes without tests.

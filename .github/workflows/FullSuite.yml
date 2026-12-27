@@ -12,13 +12,13 @@
 # commit, since the run of the newer push then tests that commit too.
 #
 # The weekly run catches changes from outside the repository (new versions of packages, a new
-# runner image). The runs on dev renew its depot cache, which the runs of pull requests restore.
+# runner image). The runs on dev renew its depot caches.
 #
 # A pull request runs the suite at -O0, which compiles several times faster. The runs on dev, the
-# weekly run and a run by hand run it at -O2, where the allocation checks and the regression
-# values to 1e-13 hold as well; below -O2 the allocation checks are skipped and the regression
-# values hold to 1e-12. A run on dev also fills the depot cache of -O0 for the pull requests, in
-# a job of its own.
+# weekly run and a run by hand run it at -O2, where the allocation checks and the pure-Julia
+# regression values to 1e-13 hold as well. Below -O2 the allocation checks are skipped and the
+# pure-Julia regression values hold to 1e-12. A push to dev and the weekly run also fill the
+# depot cache of -O0 for the pull requests, in a job of its own.
 #
 # A pull request that changes no code (scripts/code_changes.jl, as in CI.yml) skips the suite, and
 # its check "Full suite" passes without tests. A draft skips the suite too, and its check is named
@@ -201,17 +201,16 @@ jobs:
           if-no-files-found: ignore
 
   # the depot cache of -O0 on dev, which the groups of a pull request restore: a pull request can
-  # restore only the caches of its own branch and of its base. The job is outside the check
-  # "Full suite", so its failure does not fail the suite.
+  # restore only the caches of its merge ref, of its base and of the default branch. The job
+  # starts after the groups, so that it takes none of their jobs, and it is outside the check
+  # "Full suite", so its failure does not fail the suite. julia-actions/cache deletes no old
+  # caches on the default branch.
   precompile:
     name: Package images at -O0
-    if: github.event_name == 'push' || github.event_name == 'schedule'
+    needs: groups
+    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'schedule') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # actions: write lets julia-actions/cache delete the depot caches of earlier runs
-    permissions:
-      contents: read
-      actions: write
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
