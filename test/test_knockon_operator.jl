@@ -55,8 +55,7 @@ end
 
             for method in (:loop, :blas)
                 op = KnockOnOperator(
-                    g, g, p_cut; method, dream_compatible = true, primary_pitch_points = 1,
-                    table_size = 80)
+                    g, g, p_cut; method, dream_compatible = true, table_size = 80)
                 for n in axes(C_dream, 4)
                     C = zeros(size(g))
                     apply!(C, op, f[:, :, :, n], n_tot[:, n])
@@ -67,21 +66,19 @@ end
                 end
             end
 
-            # Runes2P ξ* (over the receiving part of the cell, full contributing range), with
-            # DREAM's cell-centre primary to isolate the difference in ξ*
             fn = f[:, :, :, 1]
             C_dream1 = C_dream[:, :, :, 1]
+            # the primary cell split once for all knock-on cells, with DREAM's ξ*: only the
+            # error of the pitch quadrature differs (measured 1.0e-4 and 1.2e-4)
+            C_split = zeros(size(g))
+            apply!(C_split, KnockOnOperator(g, g, p_cut; xi_star_mode = :centre), fn, n_tot[:, 1])
+            @test max_rel_diff(C_dream1, C_split; floor = 1e-6) < 1e-3
+            # the default, with ξ* integrated over the receiving part of the cell: the same
+            # production, placed differently in pitch (measured 0.016 and 0.0059)
             C_def = zeros(size(g))
-            apply!(C_def, KnockOnOperator(g, g, p_cut; primary_pitch = :centre), fn, n_tot[:, 1])
-            # same production (columns normalized in both); the pitch placement differs,
-            # strongly where DREAM clamps pairs (p_max < 3)
+            apply!(C_def, KnockOnOperator(g, g, p_cut), fn, n_tot[:, 1])
             @test density(g, C_def) ≈ density(g, C_dream1) rtol = 1e-12
-            diff_def = max_rel_diff(C_dream1, C_def; floor = 1e-6)
-            if variant == "pmax2p2"
-                @test diff_def > 0.1
-            else
-                @test diff_def < 0.1
-            end
+            @test 1e-3 < max_rel_diff(C_dream1, C_def; floor = 1e-6) < 0.03
         end
     end
 

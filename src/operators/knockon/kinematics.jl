@@ -1,6 +1,6 @@
 # Kinematics and Møller cross section of knock-on collisions between an incident
 # electron with momentum p1 and a stationary electron, ported from DREAM
-# `KnockOnUtilities.hpp` (namespace `Kinematics`, branch `boltzmann-eqterm`).
+# `KnockOnUtilities.cpp` (namespace `Kinematics`) of release v26.12.
 # Momenta in units of mₑc. `p` denotes the knock-on (lower-energy) outgoing electron,
 # valid for p ≤ max_knockon_momentum(p1). `p1 = Inf` gives the limit of an infinitely
 # energetic incident electron.
@@ -20,7 +20,7 @@ Cosine ξ* of the angle between the incident electron (momentum `p1`, colliding 
 stationary electron) and the knock-on electron (momentum `p`), both in units of `mₑc`,
 `ξ* = √[(γ₁ + 1)(γ - 1) / ((γ₁ - 1)(γ + 1))]` (notation of Embréus et al. 2018).
 
-Ported from DREAM `KnockOnUtilities.hpp` (`Kinematics::EvaluateXiStar`).
+Ported from DREAM release v26.12, `KnockOnUtilities.cpp` (`Kinematics::EvaluateXiStar`).
 """
 function xi_star(p, p1)
     knockon_energy = _gamma_minus_one(p)
@@ -64,7 +64,7 @@ Møller differential cross section `Σ = c dσ/dγ` [m³/s] for producing a knoc
 electron of momentum `p` from an incident electron of momentum `p1` on a stationary
 target, both in units of `mₑc`. The rate coefficient per target electron is `(p1/γ1) Σ dγ`.
 
-Ported from DREAM `KnockOnUtilities.hpp`
+Ported from DREAM release v26.12, `KnockOnUtilities.cpp`
 (`Kinematics::EvaluateMollerDifferentialCrossSection`).
 """
 function moller_cross_section(p, p1)
@@ -86,7 +86,7 @@ Antiderivative `S` [m³/s] of the Møller cross section in the knock-on momentum
 of `mₑc`), `∂S/∂p = (p/γ) Σ`, i.e. `∂S/∂γ = Σ`. Integrating the knock-on source over a
 momentum cell reduces to differences of `S`.
 
-Ported from DREAM `KnockOnUtilities.hpp` (`Kinematics::EvaluateMollerFlux`).
+Ported from DREAM release v26.12, `KnockOnUtilities.cpp` (`Kinematics::EvaluateMollerFlux`).
 """
 function moller_flux(p, p1)
     knockon_energy = _gamma_minus_one(p)
@@ -107,7 +107,7 @@ Largest knock-on momentum from an incident electron of momentum `p1`, in units o
 momentum at half the incident kinetic energy, `γ_max = (γ₁ + 1)/2`. Above it, the outgoing
 electron with momentum `p` is the primary, not the knock-on.
 
-Ported from DREAM `KnockOnUtilities.hpp` (`Kinematics::MaximumKnockOnMomentum`).
+Ported from DREAM release v26.12, `KnockOnUtilities.cpp` (`Kinematics::MaximumKnockOnMomentum`).
 """
 function max_knockon_momentum(p1)
     isinf(p1) && return oftype(float(p1), Inf)
@@ -122,8 +122,8 @@ Rate coefficient [m³/s] for an incident electron of momentum `p1` to produce a 
 electron with momentum above `p_cutoff`, both in units of `mₑc`,
 `(p1/γ1) ∫ Σ dγ = (p1/γ1) [S(p_max) - S(p_cutoff)]` with `p_max = max_knockon_momentum(p1)`;
 zero when `p_cutoff ≥ p_max`. Multiplied by the target density it gives the production rate
-per incident electron. Corresponds to DREAM's `EvaluateMollerFluxIntegratedOverKnockonGrid`
-on an unbounded knock-on grid.
+per incident electron. Corresponds to `EvaluateMollerFluxIntegratedOverKnockonGrid` of
+DREAM release v26.12 on an unbounded knock-on grid.
 """
 function moller_total_rate(p1, p_cutoff)
     p_cutoff > 0 || throw(ArgumentError("p_cutoff must be positive"))

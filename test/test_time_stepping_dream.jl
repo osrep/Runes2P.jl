@@ -21,7 +21,7 @@ const DREAM_TIME_STEPPING_DATA = reference_file("dream_time_stepping.h5")
         ions = [IonSpecies(names[k], Zs[k], Z0s[k], n[:, k]) for k in eachindex(Zs)]
         p_cut = read(h5["p_cut"])
         variants = (
-            # observed largest differences over the 20 steps: 2.0e-14 and 3.8e-13, at
+            # observed largest differences over the 20 steps: 2.3e-14 and 3.8e-13, at
             # round-off level from the first step on
             "superthermal" => (
                 CollisionSettings(mode = :superthermal, screening = :partial,
@@ -55,7 +55,7 @@ const DREAM_TIME_STEPPING_DATA = reference_file("dream_time_stepping.h5")
                     g, plasma, settings; synchrotron = true,
                     scheme = :central)  # DREAM's default
                 knockon = KnockOnOperator(
-                    g, g, p_cut; dream_compatible = true, primary_pitch_points = 1,
+                    g, g, p_cut; dream_compatible = true,
                     table_size = 80)
                 layout = UnknownLayout(g.radial_grid, [KineticUnknown(:hot_tail_distribution, g; scale = 1e16)])
                 equation = Equation(:hot_tail_distribution, TimeDerivative(),
@@ -157,7 +157,6 @@ end
                 fokker_planck = fokker_planck_operator(
                     g, plasma, settings; synchrotron = true, scheme = :central)
                 knockon = KnockOnOperator(g, g, read(h5["p_cut"]); dream_compatible = true,
-                    primary_pitch_points = 1,
                     table_size = 80)
                 # DREAM checks the error of every non-trivial unknown. The moments n_hot
                 # and j_hot follow f_hot; the runaway density n_re, fed by the flux
@@ -196,9 +195,8 @@ end
                     unknown_view(u0, layout, :runaway_density, ir) .= n_re_dream[ir, 1]
                 end
                 # the stretch where f_hot binds in both codes: DREAM's checks 1 to 23,
-                # its accepted steps 1 to 22. The errors of the two codes agree to 1e-8
-                # at the first check and to 4e-6 at the 22nd, since every step feeds
-                # the next, and the accepted times drift to 1e-6 by then. The run ends
+                # its accepted steps 1 to 22. The errors of the two codes agree to 3e-7,
+                # the digits of DREAM's log, and the accepted times to 5e-14. The run ends
                 # beyond the stretch, so that no ceiling cuts a step inside it.
                 common = 23
                 stepper = StepDoubling(
@@ -212,11 +210,12 @@ end
                 accepted = stats.time[stats.accepted]
                 # the same accepted steps, the same rejections with the same errors
                 @test length(accepted) >= common - 1
-                @test accepted[1:(common - 1)] ≈ t_dream[2:common] rtol = 1e-5
+                @test accepted[1:(common - 1)] ≈ t_dream[2:common] rtol = 1e-11
                 checked = findall(k -> stats.kind[k] === :step && !isnan(stats.error[k]), eachindex(stats.kind))
                 @test length(checked) >= common
-                @test stats.error[checked[1:common]] ≈ logged[1:common] rtol = 1e-4
-                @test stats.error[checked[1:3]] ≈ logged[1:3] rtol = 1e-6      # from the same state, DREAM logs 7 digits
+                # each error within the 7 digits of DREAM's log
+                error_ratios = stats.error[checked[1:common]] ./ logged[1:common]
+                @test maximum(abs, error_ratios .- 1) < 1e-6
                 @test stats.accepted[checked[1:common]] == (logged[1:common] .<= 1)
                 @test all(==(2), stats.newton_iterations)
                 @test count(==(:half_step), stats.kind) == 2 * length(checked)
@@ -235,8 +234,9 @@ end
                          for ir in 1:nr, m in 2:common]
                 n_re = [only(unknown_view(at_points.states[:, m], layout, :runaway_density, ir))
                         for ir in 1:nr, m in 2:common]
-                @test n_hot ≈ n_hot_dream[:, 2:common] rtol = 1e-8
-                @test j_hot ≈ j_hot_dream[:, 2:common] rtol = 1e-6              # the drift of the times, 1e-6, on its slope
+                # observed relative differences of the norms: 9.2e-16, 8.1e-16 and 6.0e-8
+                @test n_hot ≈ n_hot_dream[:, 2:common] rtol = 1e-13
+                @test j_hot ≈ j_hot_dream[:, 2:common] rtol = 1e-13
                 @test n_re ≈ n_re_dream[:, 2:common] rtol = 1e-6
                 # beyond the common stretch DREAM's own log binds on j_re with an error
                 # Runes2P's n_re at its intended tolerance does not reach

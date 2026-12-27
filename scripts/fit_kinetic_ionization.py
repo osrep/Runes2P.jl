@@ -18,7 +18,7 @@ Ry = 13.6 eV and α = 1/137. The blend is floored at zero, which Runes2P's form 
 as well.
 
 Usage (from reference/dream, whose pixi environment has DREAM's tools; the DREAM checkout of
-the boltzmann-eqterm set, reference/dream/dream-boltzmann-eqterm-93d27e17/DREAM (build_all.sh),
+commit 93d27e1, reference/dream/dream-boltzmann-eqterm-93d27e17/DREAM (build_all.sh),
 with its ADAS cache in tools/cache):
     pixi run python ../../scripts/fit_kinetic_ionization.py out.toml [element ...]
 With `--dream-form` the cross section and the constants are DREAM's own, which reproduces
@@ -40,7 +40,7 @@ from pathlib import Path
 import numpy as np
 import scipy.constants as sc
 
-# DREAM's tools and ADAS cache from the checkout of the boltzmann-eqterm set, the DREAM commit that the code cites
+# DREAM's tools and ADAS cache from the checkout of commit 93d27e1, which the code cites
 TOOLS = (Path(__file__).resolve().parents[1] / "reference" / "dream" / "dream-boltzmann-eqterm-93d27e17"
          / "DREAM" / "tools")
 sys.path.insert(0, str(TOOLS))

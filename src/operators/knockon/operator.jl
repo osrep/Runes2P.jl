@@ -2,9 +2,9 @@
 # pitch kernel `δ[j, l](ξ*(p_i, p1_k))` applied to a primary distribution.
 #
 # Two equivalent evaluations:
-# - `:loop`: DREAM `MollerBoltzmannOperator::SetSourceVector` and
-#   `MollerDeltaAngleKernel::AccumulatePitch`, interpolating the pitch kernel per momentum
-#   pair; cost O(nnz(S) · nξP · nξK) per radius.
+# - `:loop`: interpolate the pitch kernel per momentum pair, as
+#   `MollerDeltaAngleKernel::AccumulatePitch` of DREAM release v26.12; cost
+#   O(nnz(S) · nξP · nξK) per radius.
 # - `:blas`: contract each tabulated slice with the primary weights first,
 #   `Y_m = D_m W[:, k ∈ K_m]` (one matrix product per slice m, restricted to the primary
 #   momenta K_m whose pairs use slice m), then gather
@@ -264,8 +264,9 @@ Build the energy and pitch kernels for knock-on grid `knockon` and primary grid 
 (both `KineticGrid`) with cutoff momentum `p_cutoff` in units of `mₑc` (a number, or one
 value per radius). `method` selects the evaluation (`:blas` or `:loop`, see the source
 file); the other keyword arguments are passed to [`MollerPitchKernel`](@ref).
-`dream_compatible = true, table_size = 80` (primary at the cell centre) with one cutoff
-reproduces DREAM's `MollerBoltzmannOperator` in cylindrical geometry.
+`dream_compatible = true` with one cutoff reproduces the `MollerBoltzmannOperator` of DREAM
+release v26.12 in cylindrical geometry. The defaults `table_size = 80` and
+`primary_pitch_points = 4` are those of DREAM (`src/Settings/Equations/n_re.cpp`).
 """
 function KnockOnOperator(knockon::KineticGrid{T}, primary::KineticGrid{T},
         p_cutoff::Union{Real, AbstractVector}; method::Symbol = :blas,
@@ -300,10 +301,11 @@ used ([`describe`](@ref)).
 """
 function resolved_pitch_options(options::NamedTuple)
     dream_compatible = get(options, :dream_compatible, false)
+    default_primary_pitch = dream_compatible ? :split_per_knockon_cell : :split
     return (
         table_size = get(options, :table_size, 80), dream_compatible = dream_compatible,
         xi_star_mode = get(options, :xi_star_mode, dream_compatible ? :centre : :interval),
-        primary_pitch = get(options, :primary_pitch, dream_compatible ? :centre : :split),
+        primary_pitch = get(options, :primary_pitch, default_primary_pitch),
         primary_pitch_points = get(options, :primary_pitch_points, 4),
         xi_star_points = get(options, :xi_star_points, 4))
 end

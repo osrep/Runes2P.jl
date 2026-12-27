@@ -76,8 +76,8 @@ using QuadGK: quadgk
 
     @testset "reciprocity with the primary averaged over its cell" begin
         # A[j, l] = ∫_j ∫_l g(ξ | ξ₁) dξ dξ₁ is symmetric because the gyro-averaged density
-        # is symmetric in ξ ↔ ξ₁. DREAM evaluates the primary at its cell centre, which
-        # breaks the symmetry at O(Δξ²); averaging with Gauss points restores it.
+        # is symmetric in ξ ↔ ξ₁. A primary at its cell centre breaks the symmetry
+        # at O(Δξ²), and averaging with Gauss points restores it.
         pg = MomentumGrid(uniform_p_faces(4, 0.5, 6.0), uniform_xi_faces(12))
         ξs = 0.55
         A(K) = pg.xi_widths .* K .* pg.xi_widths'
@@ -100,7 +100,7 @@ using QuadGK: quadgk
         @test maximum(abs, ref - ref') < 1e-10
         asym(K) = maximum(abs, A(K) - A(K)') / maximum(abs, A(K))
         err(K) = maximum(abs, A(K) - ref) / maximum(abs, ref)
-        @test asym(kernel(1)) > 1e-3             # cell-centre primary (DREAM)
+        @test asym(kernel(1)) > 1e-3             # cell-centre primary
         @test asym(kernel(16)) < asym(kernel(1)) / 20
         @test err(kernel(16)) < err(kernel(1)) / 20
     end
@@ -109,7 +109,7 @@ using QuadGK: quadgk
         # Exact cell averages satisfy isotropy (Σ_l Δξ_l δ_jl = 1: isotropic primaries give
         # isotropic knock-ons) and reciprocity (Δξ_j δ_jl Δξ_l symmetric). The split
         # quadrature converges geometrically in the points per piece; the cell-centre
-        # primary (DREAM) and plain Gauss over the cell do not.
+        # primary and plain Gauss over the cell do not.
         function errors(n, ξs, mode, pts)
             g = MomentumGrid([0.0, 1.0], uniform_xi_faces(n))
             d = g.xi_widths
@@ -157,26 +157,59 @@ using QuadGK: quadgk
             primary_cell = (0.1, 0.1), nodes, weights)
     end
 
-    @testset "ξ* range: kernel support versus DREAM's criterion" begin
-        # On a grid below γ₁ ≈ 3, DREAM's range misses contributing pairs, which are then
-        # clamped to the last tabulated slice. Runes2P's table covers the ξ* of every pair
-        # that produces knock-ons.
+    @testset "primary cell split for each knock-on cell (DREAM)" begin
+        # With many points the per-cell split gives the same averages as the common split.
+        # The faces include 0, and a cell that contains 0.
+        for n in (12, 13), ξs in (0.0, 0.3, 0.55, 0.9, 1.0)
+
+            faces = uniform_xi_faces(n)
+            column, reference = zeros(n), zeros(n)
+            function difference(points_per_piece, l)
+                nodes, weights = Runes2P.gauss(points_per_piece)
+                points, clustered = Runes2P.endpoint_clustered_rule(nodes, weights)
+                primary_cell = (faces[l], faces[l + 1])
+                norm = Runes2P.pitch_kernel_column_split_per_knockon_cell!(
+                    column, faces, ξs; primary_cell, points, weights = clustered)
+                fine_nodes, fine_weights = Runes2P.gauss(24)
+                pitch_kernel_column_split!(reference, faces, ξs; primary_cell,
+                    nodes = fine_nodes, weights = fine_weights)
+                return maximum(abs, column .- reference) / maximum(reference), abs(norm - 1)
+            end
+            coarse = [difference(4, l) for l in 1:n]
+            fine = [difference(20, l) for l in 1:n]
+            @test maximum(first, coarse) < 2e-2    # measured ≤ 8.4e-3
+            @test maximum(last, coarse) < 5e-3     # measured ≤ 1.7e-3
+            @test maximum(first, fine) < 1e-8      # measured ≤ 3.2e-9
+            @test maximum(last, fine) < 1e-9       # measured ≤ 2.9e-10
+        end
+        points, weights = Runes2P.endpoint_clustered_rule(Runes2P.gauss(5)...)
+        @test sum(weights) ≈ 1 rtol = 1e-15
+        @test points[3] == 0.5
+        @test_throws ArgumentError Runes2P.pitch_kernel_column_split_per_knockon_cell!(
+            zeros(10), uniform_xi_faces(10), 0.5; primary_cell = (0.1, 0.1), points, weights)
+    end
+
+    @testset "the table covers the ξ* of every contributing pair" begin
+        # on a grid where the largest knock-on momentum cuts the interval of some pairs
         g2 = MomentumGrid(uniform_p_faces(30, 0.0, 2.0), uniform_xi_faces(8))
         pc = 0.1
         interval(i, k) = (max(g2.p_faces[i], pc),
             min(g2.p_faces[i + 1], max_knockon_momentum(g2.p_centers[k])))
         contributing = [(i, k) for i in 1:30, k in 1:30 if >(reverse(interval(i, k))...)]
+        xs_midpoint = [xi_star(sum(interval(i, k)) / 2, g2.p_centers[k])
+                       for (i, k) in contributing]
+        xs_centre = [xi_star(clamp(g2.p_centers[i], interval(i, k)...), g2.p_centers[k])
+                     for (i, k) in contributing]
+        outside(K, xs) = count(
+            x -> x < first(K.xi_star_values) - 1e-14 ||
+                 x > last(K.xi_star_values) + 1e-14, xs)
         Ks = MollerPitchKernel(g2, g2, pc)
         Kd = MollerPitchKernel(g2, g2, pc; dream_compatible = true)
-        xs_runes2p = [xi_star(sum(interval(i, k)) / 2, g2.p_centers[k])
-                      for (i, k) in contributing]
-        xs_dream = [xi_star(g2.p_centers[i], g2.p_centers[k]) for (i, k) in contributing]
-        outside(K, xs) = count(
-            x -> x < first(K.xi_star_values) ||
-                 x > last(K.xi_star_values), xs)
-        @test outside(Ks, xs_runes2p) == 0
-        @test outside(Kd, xs_dream) > length(contributing) ÷ 4
-        @test last(Kd.xi_star_values) < 0.52
+        @test outside(Ks, xs_midpoint) == 0
+        @test outside(Kd, xs_centre) == 0
+        # DREAM's table ends at the ξ* of its pairs
+        @test first(Kd.xi_star_values) == minimum(xs_centre)
+        @test last(Kd.xi_star_values) ≈ maximum(xs_centre) rtol = 1e-15
     end
 
     @testset "interpolation in ξ* converges with the table size" begin
@@ -239,17 +272,25 @@ using QuadGK: quadgk
         @test all(isfinite, Kc.table) && last(Kc.xi_star_values) < 1
         Km = MollerPitchKernel(kn, pr, 0.1; xi_star_mode = :midpoint)
         @test all(isfinite, Km.table) && last(Km.xi_star_values) < 1
-        # ξ* at the cell centre has no pitch distribution there and is refused
-        @test_throws "coarser than the primary grid" MollerPitchKernel(kn, pr, 0.1; xi_star_mode = :centre)
-        # DREAM's range criterion excludes these pairs and clamps them to the table edge
-        Kd = MollerPitchKernel(kn, pr, 0.1; dream_compatible = true)
-        @test all(isfinite, Kd.table) && last(Kd.xi_star_values) < 1
+        # a cell centre outside the receiving interval is moved to its nearer end
+        p1 = pr.p_centers[3]
+        for options in ((xi_star_mode = :centre,), (dream_compatible = true,))
+            Kd = MollerPitchKernel(kn, pr, 0.1; options...)
+            @test all(isfinite, Kd.table) && last(Kd.xi_star_values) < 1
+            slice, upper = Kd.lower_slice[1, 3], Kd.upper_weight[1, 3]
+            interpolated = (1 - upper) * Kd.xi_star_values[slice] +
+                           upper * Kd.xi_star_values[slice + 1]
+            @test interpolated ≈ xi_star(max_knockon_momentum(p1), p1) rtol = 1e-14
+        end
     end
 
     @testset "cutoff above the knock-on grid" begin
         Ke = MollerPitchKernel(knock, prim, 10.0)
         @test Ke.no_contributing_pairs
         @test all(isfinite, Ke.table)
+        Ked = MollerPitchKernel(knock, prim, 10.0; dream_compatible = true)
+        @test Ked.no_contributing_pairs
+        @test all(isfinite, Ked.table)
         @test_throws ArgumentError MollerPitchKernel(knock, prim, 0.2; table_size = 1)
     end
 

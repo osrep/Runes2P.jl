@@ -5,8 +5,8 @@ CurrentModule = Runes2P
 ```
 
 This page compares Runes2P with DREAM, the code whose design it follows (M. Hoppe, O. Embréus and T. Fülöp, Comput. Phys. Commun. 268, 108098 (2021), [doi:10.1016/j.cpc.2021.108098](https://doi.org/10.1016/j.cpc.2021.108098)).
-The comparison is with DREAM release v26.12 and its branch `boltzmann-eqterm` at commit `93d27e1`, the builds of the [Reference data](reference-data.md).
-The file and line citations of DREAM's source refer to commit `93d27e1` unless they name another version.
+The comparison is with DREAM release v26.12, which made the DREAM sets of the [Reference data](reference-data.md).
+The file and line citations of DREAM's source refer to commit `93d27e1` of the branch `boltzmann-eqterm` unless they name another version.
 
 Agreement with DREAM shows that the two codes use the same method, not that the method is right.
 Each piece of physics therefore also has a check that does not rely on DREAM: against the literature, an analytic limit, a manufactured solution or another operator of the code for the same process.
@@ -172,7 +172,7 @@ A run is an [`EquationSystem`](@ref) of the terms the caller chooses, so a mode 
 | fluid avalanche | `AVALANCHE_MODE_FLUID` | 🚧 the rates as functions ([`fluid_avalanche_growth_rate`](@ref), [`avalanche_growth_rate`](@ref)), no term in a run without a kinetic grid (note) |
 | fluid avalanche with DREAM's alternative ``p_\star`` | `AVALANCHE_MODE_FLUID_HESSLOW`, `pStarFunctionAlt` | ➖ |
 | kinetic Rosenbluth–Putvinski source, external avalanche | `AVALANCHE_MODE_KINETIC`, `pCutAvalanche` | ✅ [`RosenbluthPutvinskiSourceTerm`](@ref), [`ExternalAvalancheTerm`](@ref) |
-| Boltzmann knock-on operator | `AVALANCHE_MODE_BOLTZMANN_KNOCK_ON` (`boltzmann-eqterm`) | ✅ [`KnockOnOperator`](@ref), [`KnockOnTerm`](@ref) |
+| Boltzmann knock-on operator | `AVALANCHE_MODE_BOLTZMANN` | ✅ [`KnockOnOperator`](@ref), [`KnockOnTerm`](@ref) |
 | effective critical field | `COLLQTY_ECEFF_MODE_FULL`, `SIMPLE`, `CYLINDRICAL`, `EC_TOT` | 🚧 mode `FULL` in a cylinder, [`effective_critical_field`](@ref) |
 | Compton source | `COMPTON_MODE_FLUID`, `KINETIC`, `COMPTON_RATE_ITER_DMS` | ➖ |
 | tritium source | `TRITIUM_MODE_FLUID`, `KINETIC` | ➖ |
@@ -299,7 +299,7 @@ It covers the reduced size of the tests and the whole quenches of scenarios 1 an
 - The heating of the cold electrons by the secondaries of the kinetic ionization, [`SecondaryHeatingTerm`](@ref).
 - The split of the ionization at the threshold of the kinetic ionization, with the fluid coefficient of the cold electrons below it ([`fluid_ionization_coefficient`](@ref), `kinetic_ionization` of [`IonRateTerm`](@ref)).
 - CHIANTI's cross sections of the kinetic ionization continued by the relativistic Bethe form, and DREAM's form with the factor ``1/β^2`` (`form = :chianti`, `:bethe` of [`ionization_cross_section`](@ref)).
-- The knock-on pitch integrated over each pair of momentum cells and averaged over the primary pitch cell ([`MollerPitchKernel`](@ref)).
+- The knock-on pitch averaged over the scattering cosines of the momentum interval that receives the knock-ons ([`MollerPitchKernel`](@ref)).
 - An implicit knock-on term, `treatment = :implicit` of [`KnockOnTerm`](@ref).
 - A knock-on cutoff per radius that follows the plasma during a run, [`KnockOnCutoffUpdate`](@ref).
 - The extrapolated flux at ``p_\mathrm{max}`` by DREAM's stated definition, `p_upper_boundary = :extrapolated_flux_consistent`.

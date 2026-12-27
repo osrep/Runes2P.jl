@@ -1,8 +1,7 @@
 # The OpenADAS files of the cache, where it exists: every file the table of Runes2P names
 # is there and reads, and the reader agrees with the tables DREAM compiles from the same
-# files (`src/Atomics/adasdata.cpp` of the build of the set dream-boltzmann-eqterm-93d27e17,
-# 5 decimals in log₁₀). No ADAS data enters the repository: without the cache the tests are
-# skipped.
+# files (`src/Atomics/adasdata.cpp` of the build dream-v26.12, 5 decimals in log₁₀). No ADAS
+# data enters the repository: without the cache the tests are skipped.
 
 # the arrays `<name> = {...}` of DREAM's adasdata.cpp
 function _dream_adas_arrays(path)
@@ -26,7 +25,7 @@ end
                 Runes2P.ADF11_CLASSES),
             elements)
         dream = joinpath(@__DIR__, "..", "reference", "dream",
-            "dream-boltzmann-eqterm-93d27e17", "DREAM", "src",
+            "dream-v26.12", "DREAM", "src",
             "Atomics", "adasdata.cpp")
         arrays = isfile(dream) ? _dream_adas_arrays(dream) : nothing
         arrays === nothing &&

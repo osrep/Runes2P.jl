@@ -134,7 +134,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: chalmersplasmatheory/DREAM
-          ref: 93d27e1763827e19dafb1fe790e99c2688ad6d62
+          ref: d93fc3ba9ed8a55ddae1823a3787954bf15d4af3
           path: dream-adas
           sparse-checkout: tools/cache
       - name: Fill the ADAS cache

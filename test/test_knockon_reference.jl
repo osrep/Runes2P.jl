@@ -110,8 +110,8 @@ using QuadGK: quadgk
         apply!(C, KnockOnOperator(g, g, p_cut), f, [1.0])
         @test L1(C) < 2e-4
         # one ξ* per pair, at the midpoint of the receiving interval (mode :midpoint):
-        # 600 times worse on the same grid (measured 1.9e-2, and 3.9e-2 with DREAM's
-        # cell-centre ξ*)
+        # 600 times worse on the same grid (measured 1.9e-2, and 3.4e-2 with DREAM's
+        # ξ* of mode :centre)
         Cmid = zeros(size(g))
         apply!(Cmid, KnockOnOperator(g, g, p_cut; xi_star_mode = :midpoint), f, [1.0])
         @test L1(Cmid) > 100 * L1(C)

@@ -63,6 +63,15 @@ Until the first release, every change is listed under "Unreleased", with the sub
 
 ### Changed
 
+- `KnockOnOperator(...; dream_compatible = true)` follows the `MollerBoltzmannOperator` of DREAM release v26.12, and no longer that of DREAM commit `93d27e1` ([#342](https://github.com/osrep/Runes2P.jl/pull/342)).
+  It averages the primary electrons over their pitch cell instead of placing them at its centre.
+  The average is the new option `primary_pitch = :split_per_knockon_cell` of `MollerPitchKernel`, which the settings record of such an operator now holds in place of `centre`.
+  The option `primary_pitch_points`, which had no effect with the primary at the centre, sets the points of the average, 4 by default as in DREAM.
+  The table of scattering cosines covers the pairs of momentum cells that produce knock-ons, where until now some pairs took the value at its edge.
+  The number of knock-ons stays the same, and their distribution in pitch changes.
+- The option `xi_star_mode = :centre` of `KnockOnOperator`, which `dream_compatible = true` sets, evaluates the scattering cosine at the centre of a knock-on momentum cell.
+  Where only a part of the cell can receive knock-ons and the centre lies outside that part, it now takes the nearer end of the part, which changes the results there ([#342](https://github.com/osrep/Runes2P.jl/pull/342)).
+  A centre above the momentum of the primary therefore no longer throws an `ArgumentError`.
 - With more than one Julia thread, a `FokkerPlanckTerm` allocates the tasks of its loops over the radii in `residual!`, `rhs!` and `jacobian!` ([#331](https://github.com/osrep/Runes2P.jl/pull/331)).
   A system whose terms allocate nothing with one thread then allocates these tasks.
 - Under the total energy of the electrons (`total_energy_equation`), an `EquationSystem` accepts radial transport of a distribution whose energy is in the total, which it refused until now ([#295](https://github.com/osrep/Runes2P.jl/pull/295), [#306](https://github.com/osrep/Runes2P.jl/pull/306)).

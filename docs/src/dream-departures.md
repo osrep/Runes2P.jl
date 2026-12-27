@@ -30,7 +30,7 @@ The floor of a temperature is set where the plasma or the unknown is built, so i
 | constant of the stopping power | ``4/3`` of the formula 4BN of Koch and Motz | ``1`` | `bremsstrahlung_constant = :dream` | `collision_settings` |
 | ion sizes of partial screening | Table 1 of Hesslow et al. (note) | a lookup that shifts the sizes from Ar¹⁷⁺ on | `ion_size_table = :dream` | `collision_settings` |
 | momenta of partial screening | above the excitation energy of each charge state | all momenta | `screening_window = :dream` | `collision_settings` |
-| knock-on pitch | integrated over the cell pair, primary averaged over its cell | both at the cell centres | `dream_compatible = true` of [`KnockOnOperator`](@ref) | `knock_on_operator` |
+| knock-on pitch | average over the scattering cosines of the knock-on momentum cell (note) | one scattering cosine for each pair of momentum cells (note) | `dream_compatible = true` of [`KnockOnOperator`](@ref) | `knock_on_operator` |
 | current of a distribution | ``f`` linear across a pitch cell | ``f`` constant over a pitch cell | `pitch_rule = :cell_center` | `current_moment_term` |
 | flux between the two grids | by the overlap cells of the pitch grids | interpolated in pitch | `pitch_mapping = :dream` | `momentum_interface_term` |
 | flux through ``p = 0`` on a runaway grid from ``p = 0`` | `p_zero_boundary = :outflow` of [`fokker_planck_operator`](@ref) (note) | none | `p_zero_boundary = :zero_flux`, for a grid from ``p = 0`` only | `runaway_operator` |
@@ -61,6 +61,18 @@ The sources of the values of Runes2P in the table are these.
 **Ion sizes of partial screening.**
 DREAM's lookup has a list of nuclear charges with 17 argon entries for 18 charge states.
 This shifts the sizes from Ar¹⁷⁺ on.
+
+**Knock-on pitch.**
+Both codes average the primary over its pitch cell.
+The scattering cosine follows from the momenta of the primary and the knock-on.
+Of a knock-on momentum cell, the part between the cutoff and the largest knock-on momentum of the primary receives knock-ons.
+Runes2P averages over the scattering cosines of that part.
+DREAM release v26.12 takes the scattering cosine at the centre of the cell, or at the nearer end of that part where the centre lies outside it.
+
+The integration over the primary cell also differs, by its quadrature error only.
+DREAM splits the primary cell separately for each knock-on pitch cell, and Runes2P's default splits it once for all of them.
+The kernel of DREAM is in `src/Equations/Kinetic/MollerDeltaAngleKernel.cpp`, `src/Equations/KnockOnUtilities.cpp` and `src/Equations/KnockOnQuadrature.cpp`.
+The number of knock-ons is the same in both codes (`test_knockon_operator.jl`).
 
 **Flux through ``p = 0`` on a runaway grid from ``p = 0``.**
 Runes2P takes the operator's default, `p_zero_boundary = :outflow` of [`fokker_planck_operator`](@ref), as DREAM's hot-tail grid.
