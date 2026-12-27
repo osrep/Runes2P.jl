@@ -190,7 +190,7 @@ using QuadGK: quadgk
     end
 
     @testset "the table covers the ξ* of every contributing pair" begin
-        # also on a grid below γ₁ ≈ 3, where few primaries reach a knock-on cell in full
+        # on a grid where the largest knock-on momentum cuts the interval of some pairs
         g2 = MomentumGrid(uniform_p_faces(30, 0.0, 2.0), uniform_xi_faces(8))
         pc = 0.1
         interval(i, k) = (max(g2.p_faces[i], pc),

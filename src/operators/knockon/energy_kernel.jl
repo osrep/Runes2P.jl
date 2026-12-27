@@ -20,6 +20,8 @@ the DREAM notes), with `[p_L, p_U]` the part of the cell inside
 
 Ported from DREAM release v26.12, `MollerEnergyKernel.cpp` and `KnockOnUtilities.cpp`
 (`EvaluateMollerFluxMatrixElementOnGrid`, `EvaluateMollerFluxIntegratedOverKnockonGrid`).
+DREAM gives no rate to a pair whose interval `[p_L, p_U]` is no wider than five times the
+machine epsilon, and this kernel keeps its rate, which is at round-off level.
 """
 struct MollerEnergyKernel{T <: AbstractFloat}
     rates::Matrix{T}             # (knock-on p cells, primary p cells)

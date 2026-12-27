@@ -33,6 +33,19 @@ function pitch_cell_fraction(lower_face, upper_face, xi1, xi_s)
     return antiderivative(upper_face) - antiderivative(lower_face)
 end
 
+# Turn the cell fractions `column` into a density per unit pitch with
+# `Σ_j Δξ_j column[j] = 1`, and return their sum, the norm before normalization.
+function _normalize_pitch_column!(column, xi_faces)
+    norm = sum(column)
+    for j in eachindex(column)
+        column[j] /= (xi_faces[j + 1] - xi_faces[j])
+    end
+    if norm > 0
+        column ./= norm
+    end
+    return norm
+end
+
 """
     pitch_kernel_column!(column, xi_faces, xi_s; primary_cell, nodes=(0.0,), weights=(2.0,))
 
@@ -59,14 +72,7 @@ function pitch_kernel_column!(column::AbstractVector, xi_faces::AbstractVector, 
             column[1] += w / 2
         end
     end
-    norm = sum(column)
-    for j in 1:nxi
-        column[j] /= (xi_faces[j + 1] - xi_faces[j])
-    end
-    if norm > 0
-        column ./= norm
-    end
-    return norm
+    return _normalize_pitch_column!(column, xi_faces)
 end
 
 """
@@ -115,14 +121,7 @@ function pitch_kernel_column_split!(column::AbstractVector, xi_faces::AbstractVe
         end
     end
     column ./= (upper - lower)
-    norm = sum(column)
-    for j in 1:nxi
-        column[j] /= (xi_faces[j + 1] - xi_faces[j])
-    end
-    if norm > 0
-        column ./= norm
-    end
-    return norm
+    return _normalize_pitch_column!(column, xi_faces)
 end
 
 """
@@ -196,14 +195,7 @@ function pitch_kernel_column_split_per_knockon_cell!(
         end
     end
     column ./= (upper - lower)
-    norm = sum(column)
-    for j in eachindex(column)
-        column[j] /= (xi_faces[j + 1] - xi_faces[j])
-    end
-    if norm > 0
-        column ./= norm
-    end
-    return norm
+    return _normalize_pitch_column!(column, xi_faces)
 end
 
 # The ends of the primary cell [lower, upper] and the points inside it at which
