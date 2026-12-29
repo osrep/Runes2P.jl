@@ -75,7 +75,7 @@ def settings():
     ds.eqsys.n_i.addIon(name="Ar", Z=18, iontype=Ions.IONS_PRESCRIBED, n=ARGON[:, None, :], r=r, t=np.array([0.0]))
 
     ds.eqsys.n_re.setDreicer(Runaways.DREICER_RATE_DISABLED)
-    ds.eqsys.n_re.setAvalanche(Runaways.AVALANCHE_MODE_KINETIC, pCutAvalanche=P_CUT)
+    ds.eqsys.n_re.setAvalanche(Runaways.AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI, pCutAvalanche=P_CUT)
     ds.eqsys.n_re.setEceff(Runaways.COLLQTY_ECEFF_MODE_FULL)
     ds.eqsys.n_re.setInitialProfile(density=RUNAWAYS, radius=r)
 

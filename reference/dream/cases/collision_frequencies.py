@@ -42,8 +42,8 @@ def provenance(out):
                                 "--format=%(refname:short)", "refs/heads"],
                                check=True, capture_output=True, text=True).stdout.split()
         branch = names[0] if names else branch
-        # a clone of scripts/fetch-dream.sh keeps no branch at the commit: the branch pinned
-        # with the commit in pixi.toml, when the checkout is at that commit
+        # a clone of scripts/fetch-dream.sh keeps no branch at the commit: the ref that
+        # run_all.sh sets with the commit, when the checkout is at that commit
         if branch == "HEAD" and sha == os.environ.get("DREAM_COMMIT"):
             branch = os.environ.get("DREAM_BRANCH", branch)
     version = {}

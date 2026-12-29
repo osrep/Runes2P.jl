@@ -25,7 +25,7 @@ conductivity (generate.py:221-231), the superthermal collision frequencies in th
 (generate.py:342-344), T_cold restarted at 1 eV with T_cold, W_cold, n_hot and n_cold not taken
 from the initialization (generate.py:346-356), and no particle source: the example sets it in
 the kinetic modes only (generate.py:358-361), and DREAM builds it only with the full collision
-frequencies (src/Settings/Equations/f_hot.cpp:163-197 at v26.5).
+frequencies (src/Settings/Equations/f_hot.cpp:213-251 at v26.12).
 
 `--runaway-grid` turns on DREAM's runaway grid from run 1 on, which the example leaves off
 (generate.py:169): momentum faces uniform from the hot-tail p_max, then growing geometrically to
@@ -192,7 +192,7 @@ def arguments(argv=None):
                              "(other/fluid/Tcold_*), such as the heating by f_hot (Tcold_fhot_coll)")
     # the runaway grid, a departure from the example (generate.py:169 turns it off): on from run 1, so
     # that f_re is in every output (without it the phases would start f_re as n_re in the lowest cell,
-    # src/Settings/Equations/f_re.cpp:147-206 at v26.5)
+    # src/Settings/Equations/f_re.cpp:162-223 at v26.12)
     parser.add_argument("--runaway-grid", action="store_true",
                         help="turn on DREAM's runaway grid from p_max of the hot-tail grid, from run 1 on "
                              "(in the kinetic and superthermal modes; the --re-* arguments set it)")
@@ -304,7 +304,7 @@ def runaway_p_faces(args):
     """The momentum faces of the runaway grid: uniform cells of about --re-dp-fine from p_max of the
     hot-tail grid to --re-p-fine-to, then --re-np-coarse cells to --re-pmax that grow by a constant
     ratio, the first as wide as the uniform ones. The first face is the hot-tail p_max, which DREAM
-    imposes (src/Settings/KineticGrid.cpp:158-166, 237-240 at v26.5)."""
+    imposes (src/Settings/KineticGrid.cpp:162-170, 241-244 at v26.12)."""
     nfine = max(1, int(round((args.re_p_fine_to - args.pmax) / args.re_dp_fine)))
     fine = np.linspace(args.pmax, args.re_p_fine_to, nfine + 1)
     dp, length, n = fine[1] - fine[0], args.re_pmax - args.re_p_fine_to, args.re_np_coarse
@@ -425,9 +425,7 @@ def chain(args):
         else:
             ds.hottailgrid.setNp(args.np2)                                               # generate.py:218-219
         if args.xi_grid != "uniform":
-            # the faces of Runes2P's biuniform_theta_xi_faces(nxi, 10, 0.5), as custom faces: DREAM's
-            # own setBiuniformGrid(thetasep=...) does not survive the copy of the settings at
-            # 93d27e1 (XiGrid.fromdict takes int() of an array)
+            # the faces of Runes2P's biuniform_theta_xi_faces(nxi, 10, 0.5), as custom faces
             ds.hottailgrid.xigrid.setCustomGridPoints(biuniform_theta_xi_faces(args.nxi, 10))
         # a trace cold population in the superthermal mode, without the corrected conductivity
         scale = 0.9999 if superthermal else 1.0                                          # generate.py:221-225
@@ -442,11 +440,11 @@ def chain(args):
     if hot and args.runaway_grid:
         # the runaway grid of --runaway-grid from run 1 on, with custom faces: p from the hot-tail p_max,
         # one pitch grid biuniform in theta. With it DREAM's f_hot takes the kinetic-kinetic interface at
-        # p_max in place of its boundary condition (src/Settings/Equations/f_hot.cpp:94-95 at v26.5), and
+        # p_max in place of its boundary condition (src/Settings/Equations/f_hot.cpp:103-104 at v26.12), and
         # the kinetic avalanche of the phases puts the Rosenbluth-Putvinski source on f_re above p_max
         # in place of the external avalanche term; the heating of T_cold, the kinetic ionization and
         # j_re come from f_re (src/Settings/Equations/T_cold.cpp:341-365, ions.cpp:340-353 and
-        # j_re.cpp at v26.5). Nothing below sets them otherwise.
+        # j_re.cpp at v26.12). Nothing below sets them otherwise.
         ds.runawaygrid.setEnabled(True)
         ds.runawaygrid.setCustomGrid(p_f=runaway_p_faces(args),
                                      xi_f=biuniform_theta_xi_faces(args.re_nxi, args.re_nxi_sep))
@@ -510,7 +508,7 @@ def chain(args):
     ignorelist = ["n_i", "N_i", "W_i"]
     ds1.eqsys.n_re.setEceff(RunawayElectrons.COLLQTY_ECEFF_MODE_FULL)                     # generate.py:313
     if hot:
-        ds1.eqsys.n_re.setAvalanche(RunawayElectrons.AVALANCHE_MODE_KINETIC, pCutAvalanche=0.01)   # generate.py:329
+        ds1.eqsys.n_re.setAvalanche(RunawayElectrons.AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI, pCutAvalanche=0.01)   # generate.py:329
         ds1.eqsys.n_re.setDreicer(RunawayElectrons.DREICER_RATE_DISABLED)                 # generate.py:333
         ds1.eqsys.f_hot.setAdvectionInterpolationMethod(ad_int=SCHEMES[args.scheme],
                                                          ad_jac=FHot.AD_INTERP_JACOBIAN_FULL)  # generate.py:335

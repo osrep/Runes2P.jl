@@ -77,7 +77,7 @@ end
 The heating of the cold electrons by the electrons of a runaway grid, for the row of their
 temperature, with `source` the [`FokkerPlanckTerm`](@ref) of the runaway distribution on
 `grid` and `plasma` the plasma of the heating. `compat = :dream` gives DREAM's moment
-`FrictionEnergyTransferTerm` (`src/Settings/Equations/T_cold.cpp:341-354`, DREAM v26.5),
+`FrictionEnergyTransferTerm` (`src/Settings/Equations/T_cold.cpp:341-354`, DREAM v26.12),
 and `compat = :runes2p` Runes2P's default, the energy change of the electron-electron
 operator of `source` (`free_electron_energy_transfer_term`), which needs the collision mode
 `:full` or `:superthermal` in `source`.
@@ -167,8 +167,8 @@ function runaway_heating_example(; compat::Symbol = :dream,
     # the collisions: partial screening and the ultra-relativistic mode
     # (initial_state.py:109-110, generate.py:31-32), DREAM's thermal Coulomb logarithm and
     # no bremsstrahlung, the defaults of CollisionHandler
-    # (py/DREAM/Settings/CollisionHandler.py:30-32); the ion sizes and the window of the
-    # screening are DREAM's and have no effect on fully ionized deuterium. At
+    # (py/DREAM/Settings/CollisionHandler.py:30-32, DREAM v26.12); the ion sizes and the
+    # window of the screening are DREAM's and have no effect on fully ionized deuterium. At
     # compat = :runes2p the superthermal mode, since the energy change of the
     # electron-electron operator has no ultra-relativistic form
     settings = CollisionSettings(; DREAM_OPTIONS.collision_settings...,
@@ -183,7 +183,7 @@ function runaway_heating_example(; compat::Symbol = :dream,
     # upwind interpolation by default (initial_state.py:126, generate.py:68), DREAM's default
     # BC_PHI_CONST at p_max and no synchrotron loss, DREAM's default; the field of the
     # unknown. No flux through p = 0 at both compat values, as on DREAM's runaway grid
-    # (src/Settings/Equations/f_re.cpp:87, fvm/Equation/AdvectionTerm.cpp:36)
+    # (src/Settings/Equations/f_re.cpp:88, fvm/Equation/AdvectionTerm.cpp:36, DREAM v26.12)
     operator = fokker_planck_operator(grid, prescribed, settings;
         DREAM_OPTIONS.runaway_operator..., scheme, field_in_coefficients = false)
     fokker_planck = FokkerPlanckTerm(:runaway_distribution, operator; plasma, settings,
@@ -199,8 +199,8 @@ function runaway_heating_example(; compat::Symbol = :dream,
             KineticUnknown(:runaway_distribution, grid; scale = 1e16)])
     # the self-consistent temperature, a choice of this package (initial_state.py:178, 180):
     # the ohmic heating, the radiated power and the heating by f_re of DREAM's row
-    # (src/Settings/Equations/T_cold.cpp:175-176, 187-190, 341-354), with DREAM's radiation:
-    # fully ionized deuterium radiates only bremsstrahlung
+    # (src/Settings/Equations/T_cold.cpp:175-176, 187-190, 341-354, DREAM v26.12), with
+    # DREAM's radiation: fully ionized deuterium radiates only bremsstrahlung
     radiation = RadiatedPowerTerm(prescribed; DREAM_OPTIONS.radiated_power_term...)
     equations = [
         Equation(:electric_field, Algebraic(),

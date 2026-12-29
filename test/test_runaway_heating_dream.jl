@@ -11,20 +11,20 @@
 # The operator of f_re takes no flux through p = 0 at both compat values
 # (p_zero_boundary = :zero_flux), as DREAM's runaway grid: DREAM computes the friction's
 # limit lim p³ν_s (src/Equations/Kinetic/SlowingDownTerm.cpp:54-56,
-# fvm/Equation/AdvectionTerm.set.cpp:98-118), but multiplies it by the interpolation
+# fvm/Equation/AdvectionTerm.set.cpp:109-135), but multiplies it by the interpolation
 # coefficients of the face p = 0, which its Dirichlet condition sets to zero
 # (fvm/Equation/AdvectionTerm.cpp:36, fvm/Equation/AdvectionInterpolationCoefficient.cpp:438-442).
 # That condition holds on DREAM's runaway grid only: f_re has no internal boundary condition
-# (src/Settings/Equations/f_re.cpp:87), while on the hot-tail grid the lower boundary of p
-# is mirrored (src/Settings/Equations/distribution.cpp:234-237), so that f_hot does carry
+# (src/Settings/Equations/f_re.cpp:88), while on the hot-tail grid the lower boundary of p
+# is mirrored (src/Settings/Equations/distribution.cpp:269-272), so that f_hot does carry
 # the flux. The operator's default (p_zero_boundary = :outflow, DREAM's hot-tail grid)
 # carries electrons out through p = 0; the test measures its size on the first step of f_re
-# alone.
+# alone. The citations of DREAM's files are at DREAM v26.12.
 #
 # One difference of method remains at compat = dream, checked by its mechanism:
 # DREAM's semi-implicit steps (LINEAR_IMPLICIT) take j_ohm of the start of the step as the
 # coefficient of the ohmic heating and the field as its unknown
-# (include/DREAM/Equations/Fluid/OhmicHeatingTerm.hpp:10-14, DREAM v26.5), and that j_ohm
+# (include/DREAM/Equations/Fluid/OhmicHeatingTerm.hpp:10-14, DREAM v26.12), and that j_ohm
 # holds the conductivity of the step before: the heating of the step from state m is
 # σ(T_{m-1}) E², two states behind the end of the step (the saved Tcold_ohmic is
 # σ(T_m) E²). Runes2P's Newton steps take σ(T_{m+1}) E², which raises T_cold by about

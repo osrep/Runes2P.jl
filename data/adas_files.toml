@@ -1,6 +1,6 @@
 [metadata]
 source = "DREAM, tools/elements.json"
-version_or_date = "DREAM commit 93d27e1763827e19dafb1fe790e99c2688ad6d62 (branch boltzmann-eqterm); tools/elements.json identical in DREAM v26.5"
+version_or_date = "DREAM v26.12, commit d93fc3ba9ed8a55ddae1823a3787954bf15d4af3"
 licence = "MIT, see THIRD_PARTY_NOTICES.md"
 generator = "none: written once from the Julia constant"
 description = "the ADF11 file of each element and class (acd, scd, ccd, plt, prb): a year yy, which names the file <class><yy>_<element>.dat of OpenADAS, or a file name; the files are those of ADAS (H. P. Summers, The ADAS User Manual, version 2.6 (2004), https://www.adas.ac.uk), the data of OpenADAS, https://open.adas.ac.uk"

@@ -17,7 +17,7 @@ const DREAM_EXAMPLE_AVALANCHE_DATA = reference_file("dream_example_avalanche.h5"
         # the example's grid and knock-on settings
         @test (setting("hottailgrid/np"), setting("hottailgrid/pmax")) == (200, 30.0)
         @test (setting("hottailgrid/npsep"), setting("hottailgrid/psep")) == (40, 0.7)
-        @test setting("eqsys/n_re/avalanche") == 5            # AVALANCHE_MODE_BOLTZMANN_KNOCK_ON
+        @test setting("eqsys/n_re/avalanche") == 5            # AVALANCHE_MODE_BOLTZMANN
         @test setting("eqsys/n_re/pCutAvalanche") == 0.1
         @test setting("eqsys/T_cold/data/x") == 10.0
         @test setting("collisions/collfreq_mode") == 1        # SUPERTHERMAL

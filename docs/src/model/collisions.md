@@ -281,7 +281,7 @@ The docstring of [`IonEnergyExchangeTerm`](@ref) gives examples of the logarithm
 - The default knock-on operator against a quadrature reference, and its physics limits: `test/test_knockon_reference.jl`, `test/test_knockon_physics.jl`.
 - An avalanche run against DREAM's Boltzmann knock-on mode: `test/test_avalanche_dream.jl`.
 - The Rosenbluth-Putvinski source and the fluid growth rate against DREAM: `test/test_avalanche_rp_dream.jl`.
-- The avalanche of the Rosenbluth-Putvinski source against DREAM's `AVALANCHE_MODE_KINETIC`: `test/test_avalanche_rp_pmax_dream.jl`.
+- The avalanche of the Rosenbluth-Putvinski source against DREAM's `AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI`: `test/test_avalanche_rp_pmax_dream.jl`.
   The runaway density takes the flux of ``f`` through ``p_\mathrm{max}``, the upper limit of the momentum grid, and the avalanche above it, [`ExternalAvalancheTerm`](@ref).
   The test runs at ``p_\mathrm{max}`` = 5, 10 and 20 ``m_e c``.
   The growth rates of the two codes differ by at most 3e-9 of DREAM's rate.

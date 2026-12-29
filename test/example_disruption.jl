@@ -19,6 +19,7 @@
 # the terms of the case for a step, as the system does.
 # With a runaway grid `build` takes `runaway_heating_term` of example_cases.jl, which a script
 # that includes this file includes as well (the test modules of runtests.jl have it).
+# The citations of DREAM's files are at DREAM v26.12.
 using Runes2P, HDF5
 
 const WALL_RADIUS = 0.55            # ASDEXU.py:24
@@ -54,7 +55,7 @@ const SUPERTHERMAL_RESTART_TEMPERATURE = 1.0   # eV
 # cells of about 0.1 from the hot-tail p_max to 2, 20 cells that grow geometrically to 20, and 8
 # pitch cells biuniform in θ, 5 of them below θ = 0.5. The script computes the faces from its
 # --pmax 0.8 (:155), and DREAM replaces the first by the hot-tail p_max
-# (src/Settings/KineticGrid.cpp:234-240)
+# (src/Settings/KineticGrid.cpp:238-244)
 const RUNAWAY_SCRIPT_P_MIN = 0.8
 const RUNAWAY_FINE_WIDTH = 0.1
 const RUNAWAY_FINE_END = 2.0
@@ -106,7 +107,7 @@ Run 0 of the case and the field of the prescribed current (generate.py:143-184, 
 the conductivity of the initial plasma at the temperature of `initial_temperature` and the D
 background, that of Braams and Karney, which is DREAM's of Sauter in a cylinder (the
 neoclassical correction is 1 without trapped particles: `evaluateSauterElectricConductivity`
-of src/Equations/RunawayFluid.cpp, DREAM v26.5), and the field
+of src/Equations/RunawayFluid.cpp, DREAM v26.12), and the field
 `E0 = j0 j(r) / σ(r)` with the profile of `current_profile` scaled so that `Σ 2π r Δr j0 j`
 is the plasma current. Returns `(; conductivity, electric_field)`.
 """
@@ -429,7 +430,7 @@ function runaway_momentum_faces(hot_p_max)
 end
 
 # the momentum faces of the runaway grid as DREAM builds them from the case script: computed from
-# the script's --pmax, the first then set to the hot-tail p_max (src/Settings/KineticGrid.cpp:234-240)
+# the script's --pmax, the first then set to the hot-tail p_max (src/Settings/KineticGrid.cpp:238-244)
 function _dream_runaway_faces(hot_p_max)
     faces = runaway_momentum_faces(RUNAWAY_SCRIPT_P_MIN)
     faces[1] = hot_p_max
@@ -500,9 +501,9 @@ end
 # collision settings, the plasma, the synchrotron loss (off) and the lagged plasma of f: DREAM
 # builds the collisions of both grids from one section of settings
 # (src/Settings/EquationSystem.cpp:146-153).
-# f's p_max is then the interface to f_re in place of f = 0 (src/Settings/Equations/f_hot.cpp:94-95,
-# 107-113), and f_re keeps the flux of its last face at its own p_max (BC_PHI_CONST, the case
-# script's setting, disruption_kinetic.py:463).
+# f's p_max is then the interface to f_re in place of f = 0 (src/Settings/Equations/f_hot.cpp:103-104,
+# 123-129), and f_re keeps the flux of its last face at its own p_max (BC_PHI_CONST, the case
+# script's setting, disruption_kinetic.py:461).
 function kinetic_terms(
         grid, prescribed; scheme, compat, collisions = :full, corrected = true,
         runaway = nothing, runaway_scheme = scheme)
@@ -522,9 +523,9 @@ function kinetic_terms(
     plasma = PlasmaFromUnknowns(prescribed; ions = :ion_densities, temperature_floor = 0.01)
     # the synchrotron loss off at both compat values, as in DREAM's case: generate.py leaves it out
     # of f_hot (DREAM's default, py/DREAM/Settings/Equations/DistributionFunction.py:67) and the
-    # case script out of f_re (disruption_kinetic.py:458-464)
+    # case script out of f_re (disruption_kinetic.py:456-462)
     # the plasma of the iterate at compat = dream: the case's nonlinear solver
-    # (generate.py:273, disruption_kinetic.py:477), a choice of the case
+    # (generate.py:273, disruption_kinetic.py:475), a choice of the case
     term_options = if compat === :dream
         (; DREAM_OPTIONS.fokker_planck_term..., lagged = ())
     else
@@ -562,10 +563,10 @@ end
 # `phase_differences` take it.
 #
 # `runaway = true`, by default when `start` holds DREAM's runaway grid, adds the runaway grid
-# above the hot-tail grid as DREAM v26.5 builds it, on the momentum faces `runaway_p_faces` (the
+# above the hot-tail grid as DREAM v26.12 builds it, on the momentum faces `runaway_p_faces` (the
 # first the hot-tail p_max) and the pitch faces `runaway_xi_faces`: those of `start`, or those of
 # the case script (`runaway_momentum_faces`, `runaway_pitch_faces`). f_re takes the scheme
-# `runaway_scheme`: that of f at compat = dream (the case script's choice, disruption_kinetic.py:461),
+# `runaway_scheme`: that of f at compat = dream (the case script's choice, disruption_kinetic.py:459),
 # Runes2P's default exponential fitting at compat = runes2p. The case then also returns the
 # runaway grid `runaway_grid`, the Fokker-Planck term of f_re `fp_re` and the interface
 # `interface` (all `nothing` without the runaway grid).
@@ -636,12 +637,12 @@ function build(start; scheme::Symbol = :tcdf, compat::Symbol = :dream,
     else
         (kinetic_ionization = kinetic,)
     end
-    # the avalanche above the hot-tail grid (src/Settings/RunawaySourceTerms.cpp:44-57): without a
+    # the avalanche above the hot-tail grid (src/Settings/RunawaySourceTerms.cpp:46-59): without a
     # runaway grid DREAM's external avalanche, matched to the fluid growth rate; with one the
     # Rosenbluth-Putvinski source integrated above p_max, as the knock-ons of f_re's kinetic
     # source (the term on f_re below) plus those beyond its p_max. The same term goes into the
-    # row of n_re (src/Settings/Equations/n_re.cpp:150-156) and the particle source
-    # (src/Settings/Equations/f_hot.cpp:413-421)
+    # row of n_re (src/Settings/Equations/n_re.cpp:168-174) and the particle source
+    # (src/Settings/Equations/f_hot.cpp:449-457)
     external = if runaway
         ProductTerm(:total_electron_density, :runaway_density;
             coefficient = rosenbluth_putvinski_rate(p_max))
@@ -675,7 +676,7 @@ function build(start; scheme::Symbol = :tcdf, compat::Symbol = :dream,
             RadialUnknown(:runaway_current_density; scale = 1e5, unit = "A/m^2"),
             KineticUnknown(:f, grid; scale = 1e19)])
     # DREAM builds the particle source only with the full collision frequencies
-    # (src/Settings/Equations/f_hot.cpp:163-197)
+    # (src/Settings/Equations/f_hot.cpp:213-251)
     if superthermal
         unknowns = [u for u in unknowns if u.name !== :particle_source]
     end
@@ -684,13 +685,13 @@ function build(start; scheme::Symbol = :tcdf, compat::Symbol = :dream,
     end
     layout = UnknownLayout(radial, unknowns)
     # the kinetic avalanche on f below p_max, with or without a runaway grid
-    # (src/Settings/Equations/f_hot.cpp:116-127)
+    # (src/Settings/Equations/f_hot.cpp:142-159)
     knock_on = RosenbluthPutvinskiSourceTerm(:f, grid; p_cutoff = P_CUT)
     # the runaway grid: the flux through the interface of the two grids, with DREAM's mapping of the
-    # pitch at compat = dream (PXiExternalKineticKinetic, src/Settings/Equations/f_hot.cpp:107-113,
-    # src/Settings/Equations/f_re.cpp:130-137) and Runes2P's overlap at compat = runes2p; on f_re
+    # pitch at compat = dream (PXiExternalKineticKinetic, src/Settings/Equations/f_hot.cpp:123-129,
+    # src/Settings/Equations/f_re.cpp:145-152) and Runes2P's overlap at compat = runes2p; on f_re
     # the kinetic avalanche above the hot-tail p_max, at positive pitch
-    # (src/Settings/RunawaySourceTerms.cpp:49-50); its electrons ionize the ions
+    # (src/Settings/RunawaySourceTerms.cpp:51-52); its electrons ionize the ions
     # (src/Settings/Equations/ions.cpp:342-353) and heat the cold electrons
     # (src/Settings/Equations/T_cold.cpp:341-354; `runaway_heating_term`), and j_re is its current
     # (src/Settings/Equations/j_re.cpp:72-86). Without it, the flux through f's p_max feeds n_re,
@@ -773,7 +774,7 @@ function build(start; scheme::Symbol = :tcdf, compat::Symbol = :dream,
         induction_equations(radial; wall_radius = WALL_RADIUS, loop_voltage_at_wall = 0.0),
         [
             # DREAM's fluid ionization takes the whole ADAS rate next to the kinetic one, so the tail of
-            # the Maxwellian above the threshold ionizes twice (ions.cpp:280); Runes2P's split, of the
+            # the Maxwellian above the threshold ionizes twice (ions.cpp:281); Runes2P's split, of the
             # fully kinetic mode at compat = runes2p, takes the cold electrons below the threshold
             # alone (IonRateTerm with kinetic_ionization). In the superthermal phases f holds no
             # thermal bulk, the cold electrons are a fluid of their own, and nothing ionizes twice
@@ -793,7 +794,7 @@ function build(start; scheme::Symbol = :tcdf, compat::Symbol = :dream,
             source_equations...,
             f_equation,
             runaway_equations...,
-            # n_re: the flux through f's p_max or the interface (n_re.cpp:122-145) and the avalanche
+            # n_re: the flux through f's p_max or the interface (n_re.cpp:140-163) and the avalanche
             Equation(:runaway_density, TimeDerivative(), influx, external),
             # without a runaway grid j_re = e c n_re; DREAM's takes the sign of the field (j_re.cpp:95),
             # which is positive at every radius of both phases of the case

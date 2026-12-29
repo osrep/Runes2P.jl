@@ -12,8 +12,7 @@ import sys
 from pathlib import Path
 
 # The DREAM checkout that the data files of the repository are generated from.
-DREAM_VERSION = ("DREAM commit 93d27e1763827e19dafb1fe790e99c2688ad6d62 (branch boltzmann-eqterm); "
-                 "the three source files are identical in DREAM v26.5")
+DREAM_VERSION = "DREAM v26.12, commit d93fc3ba9ed8a55ddae1823a3787954bf15d4af3"
 LICENCE = "MIT, see THIRD_PARTY_NOTICES.md"
 GENERATOR = "scripts/port_atomic_data.py"
 

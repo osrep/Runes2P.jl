@@ -1,6 +1,6 @@
 [metadata]
 source = "DREAM, src/Equations/SlowingDownFrequency.cpp (MEAN_EXCITATION_ENERGY_DATA, MEAN_EXCITATION_ENERGY_FUNCTION_D, MEAN_EXCITATION_ENERGY_FUNCTION_S_0) and src/Equations/MeanExcitationEnergy_Extended.cpp (MEAN_EXCITATION_ENERGY_EXTENDED, written by DREAM's tools/Generate_MeanExcitationEnergy.py); the tabulated values, D_N and S_N0 of S. P. A. Sauer, J. R. Sabin and J. Oddershede, J. Chem. Phys. 148, 174307 (2018)"
-version_or_date = "DREAM commit 93d27e1763827e19dafb1fe790e99c2688ad6d62 (branch boltzmann-eqterm); the three source files are identical in DREAM v26.5"
+version_or_date = "DREAM v26.12, commit d93fc3ba9ed8a55ddae1823a3787954bf15d4af3"
 licence = "MIT, see THIRD_PARTY_NOTICES.md"
 generator = "scripts/port_atomic_data.py"
 description = "mean excitation energy [eV]: mean_excitation_energy row Z = 1, ..., 18, column Z0 + 1; extended row Z = 1, ..., 86 (values in rows 19 to 86), column N_bound = Z - Z0; d and s0 the parameters D_N and S_N0 of the analytic formula, index N_bound"

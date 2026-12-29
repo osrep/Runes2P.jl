@@ -1,6 +1,6 @@
 [metadata]
 source = "fit of this package with DREAM's tools/fit_kineticionization.py and tools/ADAS/fit.py (method \"single\", scripts/fit_kinetic_ionization.py), the cross section with 1/β² in its relativistic Bethe term, to the ADAS SCD coefficients (H. P. Summers, The ADAS User Manual, version 2.6 (2004), https://www.adas.ac.uk); I is the NIST ionization energy of DREAM's src/Atomics/kineticionizationdata.cpp"
-version_or_date = "fitted on 2026-10-12 with DREAM 93d27e17 (the boltzmann-eqterm set) and the ADAS files of its tools/cache"
+version_or_date = "fitted on 2026-10-12 with DREAM commit 93d27e1 and the ADAS files of its tools/cache; a fit with DREAM v26.12 equals one with 93d27e1 in the same environment"
 licence = "DREAM's tools: MIT, see THIRD_PARTY_NOTICES.md; derived by least-squares fits to ADAS SCD coefficients, no tabulated ADAS value is reproduced"
 generator = "scripts/fit_kinetic_ionization.py"
 description = "per element, one row per charge state Z0 = 0, …, Z − 1: C, I [eV], β*"

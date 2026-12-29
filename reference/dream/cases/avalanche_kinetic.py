@@ -8,20 +8,20 @@ cylindrical geometry, one radius, hot-tail grid only, f = 0 beyond p_max, no par
 no synchrotron losses, no Dreicer source.
 
 Two sources (source=):
-  boltzmann  AVALANCHE_MODE_BOLTZMANN_KNOCK_ON, the operator of Runes2P. The primaries are the
+  boltzmann  AVALANCHE_MODE_BOLTZMANN, the operator of Runes2P. The primaries are the
              electrons of f_hot. The grid is that of the Runes2P test (60 cells below p = 0.6,
              cells of the width 99.4/60 above, 14 uniform pitch cells), the seed a Gaussian
              at p = 2, n_re starts at zero. The runaways are the electrons of f_hot above
              the test-particle critical momentum plus n_re.
-  rp         AVALANCHE_MODE_KINETIC, the Rosenbluth-Putvinski source. The primaries are the
-             electrons of n_re, those beyond p_max, with infinite energy. The grid ends at
-             p_max (default 10, cells of the width 0.1 above p = 0.6). f_hot starts at a
-             Maxwellian of 1 m^-3 at 100 keV, as in
-             examples/avalanche/generateCylindrical.py of DREAM's branch boltzmann-eqterm.
+  rp         AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI, the Rosenbluth-Putvinski source. The
+             primaries are the electrons of n_re, those beyond p_max, with infinite energy.
+             The grid ends at p_max (default 10, cells of the width 0.1 above p = 0.6). f_hot
+             starts at a Maxwellian of 1 m^-3 at 100 keV, as in
+             DREAM's examples/avalanche/generateCylindrical.py (v26.12).
              The start of n_re at 1e10 m^-3 is a choice of this case, as are the plasma, the
              field and the cutoff pcut of the source. The runaways are n_re. DREAM feeds n_re with
              the flux of f_hot through p_max and with its external avalanche at the cutoff
-             p_max (src/Settings/RunawaySourceTerms.cpp:44-55 of v26.5).
+             p_max (src/Settings/RunawaySourceTerms.cpp:46-57 of v26.12).
 
 The growth rate is printed per window. The file holds the time
 series and the settings. With store=test it holds the grid and the first and the last
@@ -124,11 +124,11 @@ def settings(source, e_over_ec, charge, pmax, tmax, nt, pcut, interpolation, spl
         P, XI = np.meshgrid(p, xi)  # (nxi, np)
         seed = 1e12 * np.exp(-(P - 2.0)**2 / 0.08) * np.exp(4 * (XI - 1))
         ds.eqsys.f_hot.setInitialValue(seed.reshape(1, len(xi), len(p)), r=[0.0], p=p, xi=xi)
-        ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_BOLTZMANN_KNOCK_ON, pCutAvalanche=pcut)
+        ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_BOLTZMANN, pCutAvalanche=pcut)
         ds.eqsys.n_re.setInitialProfile(density=0)
     else:
         ds.eqsys.f_hot.setInitialProfiles(n0=1, T0=1e5)
-        ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_KINETIC, pCutAvalanche=pcut)
+        ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI, pCutAvalanche=pcut)
         ds.eqsys.n_re.setInitialProfile(density=1e10)
     ds.eqsys.f_hot.setAdvectionInterpolationMethod(ad_int=interpolation)
     ds.eqsys.f_hot.setBoundaryCondition(FHot.BC_F_0)
@@ -137,7 +137,7 @@ def settings(source, e_over_ec, charge, pmax, tmax, nt, pcut, interpolation, spl
     ds.eqsys.n_re.setDreicer(Runaways.DREICER_RATE_DISABLED)
     ds.runawaygrid.setEnabled(False)
 
-    # LINEAR_IMPLICIT segfaults at the first step with the Boltzmann operator (93d27e1)
+    # the published data are made with the nonlinear solver
     ds.solver.setType(Solver.NONLINEAR)
     ds.solver.setLinearSolver(Solver.LINEAR_SOLVER_MKL)
     ds.solver.tolerance.set(reltol=1e-8)

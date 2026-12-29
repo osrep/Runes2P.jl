@@ -1,6 +1,6 @@
 [metadata]
 source = "Z = 1 to 40: DREAM, src/IonHandler.cpp:35-46 (atomicMassInMu), the IUPAC standard atomic weights, which DREAM does not name; Z = 41 to 92: the standard atomic weights of the Commission on Isotopic Abundances and Atomic Weights of IUPAC (CIAAW), https://www.ciaaw.org/atomic-weights.htm, and for thallium and lead, which have an interval, its conventional values 204.38 and 207.2"
-version_or_date = "DREAM commit 93d27e1763827e19dafb1fe790e99c2688ad6d62 (branch boltzmann-eqterm), src/IonHandler.cpp identical in DREAM v26.5; CIAAW read on 2026-10-12"
+version_or_date = "DREAM v26.12, commit d93fc3ba9ed8a55ddae1823a3787954bf15d4af3; CIAAW read on 2026-10-12"
 licence = "Z = 1 to 40: DREAM, MIT, see THIRD_PARTY_NOTICES.md; Z = 41 to 92: the standard atomic weights of CIAAW (IUPAC), https://www.ciaaw.org/atomic-weights.htm; no licence terms of CIAAW are recorded"
 generator = "none: written once from the Julia constant"
 description = "the standard atomic weight [u] of the element, index Z = 1, ..., 92; nan for the elements without one (technetium, promethium, polonium to actinium)"

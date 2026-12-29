@@ -1,6 +1,6 @@
 [metadata]
 source = "DREAM, src/Equations/PitchScatterFrequency.cpp (ionSizeAj_Zs, ionSizeAj_Z0s, ionSizeAj_data); the values of Table 1 of L. Hesslow et al., J. Plasma Phys. 84, 905840605 (2018), doi:10.1017/S0022377818001113"
-version_or_date = "DREAM commit 93d27e1763827e19dafb1fe790e99c2688ad6d62 (branch boltzmann-eqterm); the three source files are identical in DREAM v26.5"
+version_or_date = "DREAM v26.12, commit d93fc3ba9ed8a55ddae1823a3787954bf15d4af3"
 licence = "MIT, see THIRD_PARTY_NOTICES.md"
 generator = "scripts/port_atomic_data.py"
 description = "one entry per ion: z the nuclear charge, z0 the charge state, a the normalized effective ion size a_j (multiply by 2/alpha); z_dream the nuclear charges as stored in DREAM, where the Ar row has one entry too few, which shifts all later entries (zero-padded to the declared length)"

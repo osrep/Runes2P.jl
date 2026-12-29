@@ -433,7 +433,7 @@ end
 
 The largest number of iterations of the free-electron density in
 [`fill_coronal_equilibrium!`](@ref): 50, DREAM's `MAX_ITER` (`src/Settings/IonEquilibrium.cpp:82`,
-DREAM v26.5).
+DREAM v26.12).
 """
 const MAXIMUM_EQUILIBRIUM_ITERATIONS = 50
 
@@ -456,7 +456,7 @@ the ADF11 tables of every species. Returns `u`.
 
 The equilibrium depends on the free-electron density, which it changes, so the free-electron
 density is iterated to a fixed point at each radius as DREAM's `init_equil` does
-(`EvaluateIonEquilibrium`, `src/Settings/IonEquilibrium.cpp:63-155`, DREAM v26.5): it starts at
+(`EvaluateIonEquilibrium`, `src/Settings/IonEquilibrium.cpp:63-155`, DREAM v26.12): it starts at
 the free electrons of the other species plus the total density of each species in equilibrium,
 the charge states of [`coronal_equilibrium`](@ref) follow at that density, and the free-electron
 density is summed from them, until it changes by at most `eps()` of itself or after

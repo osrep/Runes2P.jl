@@ -1,6 +1,6 @@
-# Reference builds of DREAM for the public reference data of Runes2P: one PETSc
-# shared by two DREAM builds (release v26.12 and boltzmann-eqterm @ 93d27e17), each in
-# its own set directory (SET_DIR). pixi.lock fixes the toolchain, GSL 2.8 among it.
+# Reference build of DREAM for the public reference data of Runes2P: PETSc and DREAM
+# release v26.12, in a directory of its own (SET_DIR). pixi.lock fixes the toolchain and
+# GSL 2.8.
 # PETSc is built from source without MPI and with MKL PARDISO, following DREAM's
 # recommended configuration; conda-forge PETSc is MPI-only and has no PARDISO support.
 [workspace]
