@@ -151,7 +151,9 @@ def fit_element(element, limits):
 
 
 # The header of the data file. VERSION_OR_DATE names the inputs of the fit and the date it
-# was run; it changes when the fit is run again on other inputs.
+# was run; it changes when the committed fits are replaced by those of a new run. The committed
+# fits are of DREAM commit 93d27e1, and TOOLS is at v26.12, whose tools and ADAS tables are the
+# same.
 METADATA = {
     "source": (
         "fit of this package with DREAM's tools/fit_kineticionization.py and tools/ADAS/fit.py "

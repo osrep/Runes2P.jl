@@ -14,9 +14,9 @@ Two sources (source=):
              at p = 2, n_re starts at zero. The runaways are the electrons of f_hot above
              the test-particle critical momentum plus n_re.
   rp         AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI, the Rosenbluth-Putvinski source. The
-             primaries are the electrons of n_re, those beyond p_max, with infinite energy. The grid ends at
-             p_max (default 10, cells of the width 0.1 above p = 0.6). f_hot starts at a
-             Maxwellian of 1 m^-3 at 100 keV, as in
+             primaries are the electrons of n_re, those beyond p_max, with infinite energy.
+             The grid ends at p_max (default 10, cells of the width 0.1 above p = 0.6). f_hot
+             starts at a Maxwellian of 1 m^-3 at 100 keV, as in
              DREAM's examples/avalanche/generateCylindrical.py (v26.12).
              The start of n_re at 1e10 m^-3 is a choice of this case, as are the plasma, the
              field and the cutoff pcut of the source. The runaways are n_re. DREAM feeds n_re with
