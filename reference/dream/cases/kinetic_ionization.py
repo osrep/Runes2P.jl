@@ -6,8 +6,9 @@ Two radii at prescribed temperatures of 20 and 10 eV, no field, a hot-tail grid 
 bulk, and an initial f_hot of a Maxwellian with a tail of 1e-3 of the density at 300 eV. Deuterium
 singly ionized and neutral argon deposited, both dynamic, with DREAM's kinetic ionization above the
 hot threshold of 3 thermal momenta (KINETIC_APPROX_JAC) next to its fluid ADAS ionization
-(`src/Settings/Equations/ions.cpp:281`, v26.12). One backward-Euler step of 1e-9 s, so that n_i(1) − n_i(0) = dt R(x(1)) with the
-rates R at the state of the end of the step, which Runes2P evaluates on the same state.
+(`src/Settings/Equations/ions.cpp:281`, v26.12). One backward-Euler step of 1e-9 s, so that
+n_i(1) − n_i(0) = dt R(x(1)) with the rates R at the state of the end of the step, which Runes2P
+evaluates on the same state.
 
 test/test_kinetic_ionization_dream.jl compares the change of the charge states.
 

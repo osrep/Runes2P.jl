@@ -48,7 +48,7 @@ pixi install --frozen
 bash build_all.sh          # NJOBS sets the number of compile jobs, default 8
 ```
 
-`build_all.sh` clones PETSc and DREAM, checks out their commits and builds them.
+`build_all.sh` clones PETSc and DREAM at fixed versions and builds them.
 The logs go to `logs/`.
 
 ## Regenerate
@@ -69,7 +69,7 @@ The sets `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-
 - `scripts/`: the fetch and build steps that `pixi.toml` runs as tasks.
 - `petsc/`: PETSc, made by `build_all.sh`.
 - `<build>/DREAM/`, `<build>/build/`: the DREAM checkout and build of `dream-v26.12`, with which every DREAM set is made.
-  `<build>/petsc` links to PETSc.
+  `<build>/petsc` links to `petsc/`.
 - `<build>/cases/`: the copies of the case scripts that `run_all.sh` runs.
   They find `dreami`, the DREAM checkout and PETSc relative to their own folder.
 - `out/<set>/`: the output files of a set, the content of its tarball.

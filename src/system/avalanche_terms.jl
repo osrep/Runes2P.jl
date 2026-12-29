@@ -35,7 +35,7 @@ end
 
 DREAM's kinetic Rosenbluth-Putvinski avalanche source (`AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI`,
 `src/Equations/Kinetic/AvalancheSourceRP.cpp`, placed by
-`src/Settings/Equations/f_hot.cpp:116-127`) in the equation of the kinetic unknown `kinetic`
+`src/Settings/Equations/f_hot.cpp:142-159`, DREAM v26.12) in the equation of the kinetic unknown `kinetic`
 on `grid`: the knock-on electrons that a fluid runaway density `n_re` above the grid creates
 on the electrons of the total density `n_tot` (free and bound), at every momentum cell above
 `p_cutoff` (units of `mₑc`) and at the pitch `ξ* = ±√((γ − 1)/(γ + 1))` that the momentum of
@@ -51,7 +51,7 @@ with `γ*_{i−1/2}` at the larger of the lower face and `p_cutoff` and `Δp_i` 
 The source `S_ij` [m⁻³ s⁻¹] is the rate of the distribution [m⁻³] in the cell `(i, j)`.
 Summed over the grid it is [`rosenbluth_putvinski_rate`](@ref)`(p_cutoff, p_max)` times
 `n_re n_tot` exactly. The pitch is that of DREAM in a cylinder (`B_max = B_min`,
-`fvm/Grid/FluxSurfaceAverager.avalancheDelta.cpp:114-140`): `ξ*` takes the sign of the
+`fvm/Grid/FluxSurfaceAverager.avalancheDelta.cpp:106-132`, DREAM v26.12): `ξ*` takes the sign of the
 electric field of each radius (`RP_SOURCE_PITCH_ADAPTIVE`), or `+` without
 `electric_field`, and a `ξ*` on a cell face gives no cell (DREAM's strict inequalities). The
 term is bilinear in `n_re` and `n_tot`; the sign of the field enters without a derivative,
@@ -59,8 +59,8 @@ as in DREAM. The Jacobian is assembled directly.
 
 The source creates electrons, which the particle source of the grid takes out of the cold
 electrons: DREAM's row of the particle source, `S = dn_free/dt − internal − external`, holds
-the internal number with the factor `−1` (`TotalElectronDensityFromKineticAvalanche`,
-`f_hot.cpp:244-255, 362-374`). Written as `dn_free/dt = S + internal + external`
+the internal number with the factor `−1` (`TotalElectronDensityFromKineticAvalancheRP`,
+`src/Settings/Equations/f_hot.cpp:362-377`, DREAM v26.12). Written as `dn_free/dt = S + internal + external`
 (`TimeDerivative(:free_electron_density)`), the term is
 [`ProductTerm`](@ref)`(total_density, runaway_density; coefficient = +rosenbluth_putvinski_rate(p_cutoff, p_max))`. The value
 `p_cutoff = 0.01` is that of DREAM's disruption example (`examples/Disruptions/generate.py:329`).

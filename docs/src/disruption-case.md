@@ -300,6 +300,9 @@ DREAM runs the case script with its default sizes and these options:
 disruption_kinetic.py --scenario 4 --linear-solver mkl --runaway-grid --re-pmax 200 --re-np-coarse 40 --re-nxi 15 --re-nxi-sep 10
 ```
 
+The case script takes the name of the avalanche mode from v26.12, `AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI`.
+DREAM v26.5 calls this mode `AVALANCHE_MODE_KINETIC`, so the script needs that name to run on v26.5.
+
 The runaway grid is a choice of this package ([Choices](choices.md#Reference-cases)).
 The runs of Runes2P with fixed steps started with the particle source at zero, in place of DREAM's `S_particle`.
 `initial_state` of `test/example_disruption.jl` takes `S_particle` where DREAM's output holds it.

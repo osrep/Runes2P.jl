@@ -117,7 +117,7 @@ end
                     "dream_branch" => read(attributes(h5)["dream_branch"]) == dream.branch,
                     "arguments" => read(attributes(h5)["arguments"]) ==
                         "source=rp pmax=$p_max tmax=0.16 nt=384 windows=8 pcut=0.13 store=test",
-                    "avalanche" => setting("eqsys/n_re/avalanche") == 4,             # KINETIC
+                    "avalanche" => setting("eqsys/n_re/avalanche") == 4,             # ROSENBLUTH_PUTVINSKI
                     "boundarycondition" => setting("eqsys/f_hot/boundarycondition") == 1, # BC_F_0
                     "collfreq_mode" => setting("collisions/collfreq_mode") == 2,     # FULL
                     "collfreq_type" => setting("collisions/collfreq_type") == 1,     # COMPLETELY_SCREENED

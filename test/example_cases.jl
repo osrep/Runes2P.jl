@@ -167,8 +167,8 @@ function runaway_heating_example(; compat::Symbol = :dream,
     # the collisions: partial screening and the ultra-relativistic mode
     # (initial_state.py:109-110, generate.py:31-32), DREAM's thermal Coulomb logarithm and
     # no bremsstrahlung, the defaults of CollisionHandler
-    # (py/DREAM/Settings/CollisionHandler.py:30-32, DREAM v26.12); the ion sizes and the window of the
-    # screening are DREAM's and have no effect on fully ionized deuterium. At
+    # (py/DREAM/Settings/CollisionHandler.py:30-32, DREAM v26.12); the ion sizes and the
+    # window of the screening are DREAM's and have no effect on fully ionized deuterium. At
     # compat = :runes2p the superthermal mode, since the energy change of the
     # electron-electron operator has no ultra-relativistic form
     settings = CollisionSettings(; DREAM_OPTIONS.collision_settings...,
@@ -199,8 +199,8 @@ function runaway_heating_example(; compat::Symbol = :dream,
             KineticUnknown(:runaway_distribution, grid; scale = 1e16)])
     # the self-consistent temperature, a choice of this package (initial_state.py:178, 180):
     # the ohmic heating, the radiated power and the heating by f_re of DREAM's row
-    # (src/Settings/Equations/T_cold.cpp:175-176, 187-190, 341-354), with DREAM's radiation:
-    # fully ionized deuterium radiates only bremsstrahlung
+    # (src/Settings/Equations/T_cold.cpp:175-176, 187-190, 341-354, DREAM v26.12), with
+    # DREAM's radiation: fully ionized deuterium radiates only bremsstrahlung
     radiation = RadiatedPowerTerm(prescribed; DREAM_OPTIONS.radiated_power_term...)
     equations = [
         Equation(:electric_field, Algebraic(),

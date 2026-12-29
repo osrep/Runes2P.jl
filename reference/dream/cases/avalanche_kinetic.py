@@ -13,8 +13,8 @@ Two sources (source=):
              cells of the width 99.4/60 above, 14 uniform pitch cells), the seed a Gaussian
              at p = 2, n_re starts at zero. The runaways are the electrons of f_hot above
              the test-particle critical momentum plus n_re.
-  rp         AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI, the Rosenbluth-Putvinski source. The primaries are the
-             electrons of n_re, those beyond p_max, with infinite energy. The grid ends at
+  rp         AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI, the Rosenbluth-Putvinski source. The
+             primaries are the electrons of n_re, those beyond p_max, with infinite energy. The grid ends at
              p_max (default 10, cells of the width 0.1 above p = 0.6). f_hot starts at a
              Maxwellian of 1 m^-3 at 100 keV, as in
              DREAM's examples/avalanche/generateCylindrical.py (v26.12).

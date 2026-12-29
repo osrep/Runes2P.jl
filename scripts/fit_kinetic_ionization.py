@@ -161,8 +161,8 @@ METADATA = {
         "DREAM's src/Atomics/kineticionizationdata.cpp"
     ),
     "version_or_date": (
-        "fitted on 2026-10-12 with DREAM's tools and the ADAS files of its tools/cache; DREAM "
-        "v26.12 gives the same fits"
+        "fitted on 2026-10-12 with DREAM commit 93d27e1 and the ADAS files of its tools/cache; "
+        "a fit with DREAM v26.12 equals one with 93d27e1 in the same environment"
     ),
     "licence": (
         "DREAM's tools: MIT, see THIRD_PARTY_NOTICES.md; derived by least-squares fits to ADAS "

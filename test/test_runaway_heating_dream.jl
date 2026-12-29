@@ -11,7 +11,7 @@
 # The operator of f_re takes no flux through p = 0 at both compat values
 # (p_zero_boundary = :zero_flux), as DREAM's runaway grid: DREAM computes the friction's
 # limit lim p³ν_s (src/Equations/Kinetic/SlowingDownTerm.cpp:54-56,
-# fvm/Equation/AdvectionTerm.set.cpp:109-136), but multiplies it by the interpolation
+# fvm/Equation/AdvectionTerm.set.cpp:109-135), but multiplies it by the interpolation
 # coefficients of the face p = 0, which its Dirichlet condition sets to zero
 # (fvm/Equation/AdvectionTerm.cpp:36, fvm/Equation/AdvectionInterpolationCoefficient.cpp:438-442).
 # That condition holds on DREAM's runaway grid only: f_re has no internal boundary condition

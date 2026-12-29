@@ -503,7 +503,7 @@ end
 # (src/Settings/EquationSystem.cpp:146-153).
 # f's p_max is then the interface to f_re in place of f = 0 (src/Settings/Equations/f_hot.cpp:103-104,
 # 123-129), and f_re keeps the flux of its last face at its own p_max (BC_PHI_CONST, the case
-# script's setting, disruption_kinetic.py:463).
+# script's setting, disruption_kinetic.py:461).
 function kinetic_terms(
         grid, prescribed; scheme, compat, collisions = :full, corrected = true,
         runaway = nothing, runaway_scheme = scheme)
@@ -523,9 +523,9 @@ function kinetic_terms(
     plasma = PlasmaFromUnknowns(prescribed; ions = :ion_densities, temperature_floor = 0.01)
     # the synchrotron loss off at both compat values, as in DREAM's case: generate.py leaves it out
     # of f_hot (DREAM's default, py/DREAM/Settings/Equations/DistributionFunction.py:67) and the
-    # case script out of f_re (disruption_kinetic.py:458-464)
+    # case script out of f_re (disruption_kinetic.py:456-462)
     # the plasma of the iterate at compat = dream: the case's nonlinear solver
-    # (generate.py:273, disruption_kinetic.py:477), a choice of the case
+    # (generate.py:273, disruption_kinetic.py:475), a choice of the case
     term_options = if compat === :dream
         (; DREAM_OPTIONS.fokker_planck_term..., lagged = ())
     else
@@ -566,7 +566,7 @@ end
 # above the hot-tail grid as DREAM v26.12 builds it, on the momentum faces `runaway_p_faces` (the
 # first the hot-tail p_max) and the pitch faces `runaway_xi_faces`: those of `start`, or those of
 # the case script (`runaway_momentum_faces`, `runaway_pitch_faces`). f_re takes the scheme
-# `runaway_scheme`: that of f at compat = dream (the case script's choice, disruption_kinetic.py:461),
+# `runaway_scheme`: that of f at compat = dream (the case script's choice, disruption_kinetic.py:459),
 # Runes2P's default exponential fitting at compat = runes2p. The case then also returns the
 # runaway grid `runaway_grid`, the Fokker-Planck term of f_re `fp_re` and the interface
 # `interface` (all `nothing` without the runaway grid).
