@@ -8,7 +8,8 @@ if [[ -f "$PETSC_DIR/$PETSC_ARCH/lib/libpetsc.so" ]]; then
     exit 0
 fi
 cd "$PETSC_DIR"
-OPT="-O3 -march=native -mtune=native"
+# the target of the published sets, the same on every machine
+OPT="-O3 -march=x86-64-v3"
 # PETSc reads compiler flags from its own options; the conda activation
 # variables would otherwise be ignored with a warning or conflict.
 env -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS -u FFLAGS \

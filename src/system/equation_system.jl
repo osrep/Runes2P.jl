@@ -612,7 +612,7 @@ scaled at each radius so that its moment [`density`](@ref) on the grid equals th
 This is DREAM's initial distribution of a fully kinetic run: the relativistic Maxwellian at
 the cell centres, rescaled to the density on the grid (`ConstructEquation_f_maxwellian` in
 `src/Settings/Equations/distribution.cpp`, with `rescaleMaxwellian` true for `f_hot` in
-`src/Settings/Equations/f_hot.cpp`, DREAM v26.5).
+`src/Settings/Equations/f_hot.cpp`, DREAM v26.12).
 
 Throws an `ArgumentError` for an unknown that is not kinetic, another `shape`, a density
 that is negative or not finite, or a temperature that is not positive or not finite, and a
@@ -655,7 +655,7 @@ end
 
 The shapes of [`fill_runaway_distribution!`](@ref): `:forward`, `:xi_positive`, `:xi_negative`
 and `:isotropic`, DREAM's `INIT_FORWARD`, `INIT_XI_POSITIVE`, `INIT_XI_NEGATIVE` and
-`INIT_ISOTROPIC` of `f_re` (`src/Settings/Equations/f_re.cpp`, DREAM v26.5).
+`INIT_ISOTROPIC` of `f_re` (`src/Settings/Equations/f_re.cpp`, DREAM v26.12).
 """
 const RUNAWAY_SHAPES = (:forward, :xi_positive, :xi_negative, :isotropic)
 
@@ -665,8 +665,8 @@ const RUNAWAY_SHAPES = (:forward, :xi_positive, :xi_negative, :isotropic)
 Fill the kinetic unknown `unknown` of the state `u` with the electrons of the density `density`
 [m⁻³], a profile in any form of [`radial_values`](@ref) on the cell centres, all in the first
 momentum cell of its grid, so that their moment [`density`](@ref) on the grid equals the profile.
-These are DREAM's starts of `f_re` from `n_re` (`src/Settings/Equations/f_re.cpp:147-208`,
-DREAM v26.5). A shape of one pitch cell puts the value ``n V' / (\\mathcal{V}'_{1j} \\Delta p_1
+These are DREAM's starts of `f_re` from `n_re` (`src/Settings/Equations/f_re.cpp:162-225`,
+DREAM v26.12). A shape of one pitch cell puts the value ``n V' / (\\mathcal{V}'_{1j} \\Delta p_1
 \\Delta\\xi_j)`` in the cell ``(1, j)``, with the spatial Jacobian ``V'`` of the radius and the
 phase-space Jacobian ``\\mathcal{V}'`` of the cell; the isotropic shape puts
 ``n V' / (\\Delta\\xi_\\mathrm{grid} \\mathcal{V}'_{1j} \\Delta p_1)`` in every pitch cell ``j``, with the
@@ -729,7 +729,7 @@ function fill_runaway_distribution!(
         for j in pitches
             # n V' / (Δξ_grid 𝒱' Δp) spread over ξ, Δξ_grid = 2 on a full pitch grid, or
             # n V' / (𝒱' Δp Δξ) in one cell
-            # (f_re.cpp:174, 205)
+            # (f_re.cpp:191, 222, DREAM v26.12)
             f[1, j] = if shape === :isotropic
                 densities[ir] * spatial / (span * V[1, j] * m.p_widths[1])
             else

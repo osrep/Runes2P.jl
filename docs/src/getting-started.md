@@ -71,7 +71,7 @@ Its header lists its default values, the sources of these values and further com
 
 - The seed is a Maxwell-Jüttner distribution of temperature 100 keV.
 - The knock-on collisions are those of [`KnockOnOperator`](@ref) and [`KnockOnTerm`](@ref).
-- The setup is that of `examples/avalanche/generateCylindrical.py` of DREAM's `boltzmann-eqterm` branch.
+- The setup is that of DREAM's `examples/avalanche/generateCylindrical.py` (release v26.12).
 - It takes that example's values, among them superthermal collisions, the energy-dependent Coulomb logarithm and DREAM's ion-size table.
 - The interpolation scheme is the default of this package, where the example uses TCDF (`scheme=tcdf`).
 

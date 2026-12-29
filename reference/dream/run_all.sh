@@ -10,7 +10,7 @@
 #   ONLY="<script> ..." in the environment runs only those case scripts of the DREAM sets.
 #
 # The data directory holds pixi.toml, pixi.lock and scripts/ of this folder, and what
-# build_all.sh builds there: petsc/ and one directory per DREAM build with DREAM/ and build/
+# build_all.sh builds there: petsc/ and the directory dream-v26.12 with DREAM/ and build/
 # (dream-v26.12-disruption, dream-v26.12-initial-state, dream-v26.12-runaway-grid,
 # dream-v26.12-avalanche-rp and dream-v26.12-boltzmann run on the build of dream-v26.12).
 # The case scripts are copied into <build>/cases/, because they find dreami, the DREAM checkout
@@ -30,7 +30,7 @@ SETS=("$@")
 
 # cases of each DREAM set: <script> <output file> [arguments]; runaway_rates before
 # dreicer_kinetic, which reads the fields of dream_runaway_rates.h5 from the same set.
-V2612_CASES=(
+MAIN_CASES=(
     "collision_frequencies dream_collisions.h5"
     "cold_energy_fluid dream_cold_energy.h5"
     "cooling_positivity dream_cooling_positivity.h5 np=200 nxi=5 nt=1000 t_final=10 t_end=1e-3 reltol=1e-10 save=10 variants=centred,tcdf"
@@ -43,7 +43,7 @@ V2612_CASES=(
     "ion_energy_fluid dream_ion_energy.h5"
     "ion_rates_fluid dream_ion_rates.h5"
     # kinetic_ionization sets absolute tolerances for j_ohm, j_tot, I_p and psi_p: these hold
-    # round-off at E = 0, and without the tolerances DREAM's Newton iteration can stall on them
+    # round-off at E = 0, on which DREAM's Newton iteration can stall without the tolerances
     "kinetic_ionization dream_kinetic_ionization.h5"
     "kinetic_operator dream_kinetic_operator.h5"
     "pmax_boundary dream_pmax_boundary.h5"
@@ -126,7 +126,7 @@ run_dream_set() {  # run_dream_set <set> <build> <commit> <branch label> <case l
 for set in "${SETS[@]}"; do
     case $set in
         dream-v26.12)
-            run_dream_set "$set" "$set" d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${V2612_CASES[@]}" ;;
+            run_dream_set "$set" "$set" d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${MAIN_CASES[@]}" ;;
         dream-v26.12-disruption)
             run_dream_set "$set" dream-v26.12 d93fc3ba9ed8a55ddae1823a3787954bf15d4af3 v26.12 "${DISRUPTION_CASES[@]}" ;;
         dream-v26.12-initial-state)

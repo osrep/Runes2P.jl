@@ -1,18 +1,18 @@
 # The avalanche of the kinetic Rosenbluth-Putvinski source against the upper momentum
-# boundary p_max of the hot-tail grid, against DREAM's AVALANCHE_MODE_KINETIC
+# boundary p_max of the hot-tail grid, against DREAM's AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI
 # (reference/dream/cases/avalanche_kinetic.py source=rp, DREAM v26.12). The case chooses
 # fully ionized deuterium at 100 eV and 1e20 m⁻³, E = 20 E_c, complete screening, the
 # constant Coulomb logarithm, centred interpolation, f = 0 beyond p_max, a hot-tail grid only
 # with cells of 0.01 below p = 0.6 and of 0.1 above, 14 pitch cells, the cutoff of the
 # source at p = 0.13, 384 steps to 160 ms and the start of n_re at 1e10 m⁻³. The start of f,
-# a Maxwellian of 1 m⁻³ at 100 keV, is that of examples/avalanche/generateCylindrical.py of
-# DREAM's branch boltzmann-eqterm.
+# a Maxwellian of 1 m⁻³ at 100 keV, is that of DREAM's
+# examples/avalanche/generateCylindrical.py (v26.12).
 #
 # The primaries of the source are the electrons of n_re, beyond p_max. Its knock-ons on the
 # grid are accelerated and leave through p_max into n_re, and those above p_max enter n_re
 # through DREAM's external avalanche, the Rosenbluth-Putvinski rate above p_max matched to
-# the fluid growth rate (`ExternalAvalancheTerm`, src/Settings/RunawaySourceTerms.cpp:44-55
-# and src/Settings/Equations/n_re.cpp:104-146 of v26.5). The longer the way to p_max, the
+# the fluid growth rate (`ExternalAvalancheTerm`, src/Settings/RunawaySourceTerms.cpp:46-57
+# and src/Settings/Equations/n_re.cpp:122-164 of v26.12). The longer the way to p_max, the
 # later the knock-ons become primaries, so the growth rate falls as p_max grows. Runes2P
 # takes DREAM's first distribution, its time points and the same terms.
 #

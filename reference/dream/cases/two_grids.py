@@ -89,9 +89,7 @@ COLLISIONS = dict(
 
 VARIANTS = {
     "neglect": dict(avalanche=Runaways.AVALANCHE_MODE_NEGLECT),
-    # getattr: radial_transport.py and self_consistent_field.py import this module, also on a
-    # build without the Boltzmann knock-on mode, such as DREAM v26.5
-    "boltzmann": dict(avalanche=getattr(Runaways, "AVALANCHE_MODE_BOLTZMANN_KNOCK_ON", None)),
+    "boltzmann": dict(avalanche=Runaways.AVALANCHE_MODE_BOLTZMANN),
 }
 
 
@@ -148,7 +146,7 @@ def settings(variant):
     else:
         ds.eqsys.n_re.setAvalanche(avalanche=variant["avalanche"], pCutAvalanche=P_CUT)
 
-    # LINEAR_IMPLICIT segfaults with the Boltzmann operator (see knockon_operator.py)
+    # the published data are made with the nonlinear solver
     ds.solver.setType(Solver.NONLINEAR)
     ds.solver.setLinearSolver(Solver.LINEAR_SOLVER_MKL)
     ds.solver.tolerance.set(reltol=RELTOL)

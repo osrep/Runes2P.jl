@@ -3,7 +3,7 @@
 DREAM reference data for the hot-hot Boltzmann knock-on operator (MollerBoltzmannOperator).
 
 Cylindrical, two radii with different total electron densities, hot-tail grid only,
-AVALANCHE_MODE_BOLTZMANN_KNOCK_ON. The initial f_hot is anisotropic in pitch so that the
+AVALANCHE_MODE_BOLTZMANN. The initial f_hot is anisotropic in pitch so that the
 pitch kernel is exercised. DREAM builds the knock-on source explicitly from f_hot of the
 previous time level, so other/hottail/C_boltz[n] (saved after step n + 1) belongs to
 eqsys/f_hot[n].
@@ -88,12 +88,12 @@ def settings(variant):
     ds.eqsys.f_hot.setInitialValue(initial_f(p, xi, r), r=r, p=p, xi=xi)
     ds.eqsys.f_hot.setBoundaryCondition(FHot.BC_F_0)
     ds.eqsys.f_hot.setParticleSource(FHot.PARTICLE_SOURCE_ZERO)
-    ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_BOLTZMANN_KNOCK_ON,
+    ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_BOLTZMANN,
                                pCutAvalanche=variant["p_cut"])
     ds.eqsys.n_re.setInitialProfile(density=0)
     ds.runawaygrid.setEnabled(False)
 
-    # LINEAR_IMPLICIT segfaults at the first step with the Boltzmann operator (93d27e1)
+    # the published data are made with the nonlinear solver
     ds.solver.setType(Solver.NONLINEAR)
     ds.solver.setLinearSolver(Solver.LINEAR_SOLVER_MKL)
     ds.timestep.setTmax(NT * DT)

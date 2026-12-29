@@ -1,5 +1,5 @@
 # The Rosenbluth-Putvinski avalanche of a hot-tail grid without a runaway grid: DREAM's
-# kinetic source of secondaries on f (AVALANCHE_MODE_KINETIC,
+# kinetic source of secondaries on f (AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI,
 # src/Equations/Kinetic/AvalancheSourceRP.cpp) from a fluid runaway density above the grid,
 # and the number of electrons it creates, which the particle source of the grid gives back.
 
@@ -33,7 +33,7 @@ end
                                   total_density=:total_electron_density,
                                   electric_field=:electric_field, p_cutoff=0.01)
 
-DREAM's kinetic Rosenbluth-Putvinski avalanche source (`AVALANCHE_MODE_KINETIC`,
+DREAM's kinetic Rosenbluth-Putvinski avalanche source (`AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI`,
 `src/Equations/Kinetic/AvalancheSourceRP.cpp`, placed by
 `src/Settings/Equations/f_hot.cpp:116-127`) in the equation of the kinetic unknown `kinetic`
 on `grid`: the knock-on electrons that a fluid runaway density `n_re` above the grid creates

@@ -616,7 +616,7 @@ with `v` and `p` at the momentum cell centres and the slowing-down frequency `ν
 ([`slowing_down_frequency`](@ref)) of `settings` and of `plasma`, a [`PlasmaState`](@ref), a
 function of time that returns one, or a [`PlasmaSource`](@ref) such as
 [`PlasmaFromUnknowns`](@ref). This is DREAM's `CollisionalEnergyTransferKineticTerm`
-(`src/Equations/Fluid/CollisionalEnergyTransferKineticTerm.cpp`, DREAM v26.5), the heating of
+(`src/Equations/Fluid/CollisionalEnergyTransferKineticTerm.cpp`, DREAM v26.12), the heating of
 the cold electrons by `f_hot` in a run without the full collision frequencies
 (`src/Settings/Equations/T_cold.cpp:318-340`) and by `f_re` in every run (lines 341-354), for
 which [`free_electron_energy_transfer_term`](@ref) is Runes2P's default. The default `settings`,
@@ -656,7 +656,7 @@ end
 The collision settings of [`FrictionEnergyTransferTerm`](@ref): `mode = :superthermal`,
 `screening = :complete`, `coulomb_logarithm = :energy_dependent`, `bremsstrahlung = :neglect`,
 the settings that DREAM's `CollisionalEnergyTransferKineticTerm` fixes for its slowing-down
-frequency (`src/Equations/Fluid/CollisionalEnergyTransferKineticTerm.cpp:20-27`, DREAM v26.5):
+frequency (`src/Equations/Fluid/CollisionalEnergyTransferKineticTerm.cpp:20-27`, DREAM v26.12):
 the mode, the screening and the logarithm set there, and no bremsstrahlung as its comment
 states, which is DREAM's default.
 """
@@ -906,8 +906,8 @@ end
 `coefficient` times the particle flux [`interface_flux`](@ref) through the momentum
 interface from the lower grid to the upper one, per volume and second [m⁻³ s⁻¹], in a
 radial row. With the default `coefficient = 1` in the row of the runaway density it is the
-influx of DREAM's `n_re` from the hot-tail grid (`src/Settings/Equations/n_re.cpp:125-128`,
-`PXiExternalKineticKinetic` with `TYPE_DENSITY`, DREAM v26.5). When the flux follows the
+influx of DREAM's `n_re` from the hot-tail grid (`src/Settings/Equations/n_re.cpp:143-146`,
+`PXiExternalKineticKinetic` with `TYPE_DENSITY`, DREAM v26.12). When the flux follows the
 plasma unknowns of the Fokker-Planck term of the interface, the row has their columns
 ([`has_plasma_columns`](@ref)). The row reads the cells of both grids at the face, so the
 term assembles it itself ([`jacobian_assembly`](@ref)) and the coloring of the automatic

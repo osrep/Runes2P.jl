@@ -23,7 +23,7 @@ The numbers therefore follow the header in tables of their own, `[data]` when th
 ```toml
 [metadata]
 source = "DREAM, src/Equations/MeanExcitationEnergy_Extended.cpp"
-version_or_date = "DREAM v26.5"
+version_or_date = "DREAM v26.12, commit d93fc3ba9ed8a55ddae1823a3787954bf15d4af3"
 licence = "MIT, see THIRD_PARTY_NOTICES.md"
 generator = "scripts/port_atomic_data.py"
 

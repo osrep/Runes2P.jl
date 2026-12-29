@@ -32,7 +32,7 @@ heating by the runaway grid (FrictionEnergyTransferTerm).
 Usage (from reference/dream, with the environment that run_all.sh sets for <set>):
     pixi run python <build>/cases/initial_state.py <output file.h5> case=<coronal|shapes|heating>
 
-The citations of DREAM's files are at DREAM v26.5.
+The citations of DREAM's files are at DREAM v26.12.
 """
 import subprocess
 import sys

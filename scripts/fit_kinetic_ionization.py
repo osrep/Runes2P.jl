@@ -18,7 +18,7 @@ Ry = 13.6 eV and α = 1/137. The blend is floored at zero, which Runes2P's form 
 as well.
 
 Usage (from reference/dream, whose pixi environment has DREAM's tools; the DREAM checkout of
-commit 93d27e1, reference/dream/dream-boltzmann-eqterm-93d27e17/DREAM (build_all.sh),
+release v26.12, reference/dream/dream-v26.12/DREAM (build_all.sh),
 with its ADAS cache in tools/cache):
     pixi run python ../../scripts/fit_kinetic_ionization.py out.toml [element ...]
 With `--dream-form` the cross section and the constants are DREAM's own, which reproduces
@@ -40,8 +40,8 @@ from pathlib import Path
 import numpy as np
 import scipy.constants as sc
 
-# DREAM's tools and ADAS cache from the checkout of commit 93d27e1, which the code cites
-TOOLS = (Path(__file__).resolve().parents[1] / "reference" / "dream" / "dream-boltzmann-eqterm-93d27e17"
+# DREAM's tools and ADAS cache from the checkout of release v26.12
+TOOLS = (Path(__file__).resolve().parents[1] / "reference" / "dream" / "dream-v26.12"
          / "DREAM" / "tools")
 sys.path.insert(0, str(TOOLS))
 import ADAS  # noqa: E402
@@ -161,8 +161,8 @@ METADATA = {
         "DREAM's src/Atomics/kineticionizationdata.cpp"
     ),
     "version_or_date": (
-        "fitted on 2026-10-12 with DREAM 93d27e17 (the boltzmann-eqterm set) and the ADAS files "
-        "of its tools/cache"
+        "fitted on 2026-10-12 with DREAM's tools and the ADAS files of its tools/cache; DREAM "
+        "v26.12 gives the same fits"
     ),
     "licence": (
         "DREAM's tools: MIT, see THIRD_PARTY_NOTICES.md; derived by least-squares fits to ADAS "
@@ -183,7 +183,7 @@ DREAM_FORM_METADATA = {
         "https://www.adas.ac.uk); I is the NIST ionization energy of DREAM's "
         "src/Atomics/kineticionizationdata.cpp"
     ),
-    "version_or_date": "DREAM 93d27e17 (the boltzmann-eqterm set) and the ADAS files of its tools/cache",
+    "version_or_date": "DREAM v26.12 and the ADAS files of its tools/cache",
     "generator": "scripts/fit_kinetic_ionization.py --dream-form",
 }
 

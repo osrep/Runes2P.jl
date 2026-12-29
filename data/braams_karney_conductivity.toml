@@ -1,6 +1,6 @@
 [metadata]
 source = "DREAM, src/Equations/RunawayFluid.cpp (conductivityTmc2, conductivityX, conductivityBraams), after B. J. Braams and C. F. F. Karney, Phys. Fluids B 1, 1355 (1989), doi:10.1063/1.858966, Table I, p. 1362: printed with 5 decimals, kept by DREAM with 4"
-version_or_date = "DREAM v26.5"
+version_or_date = "DREAM v26.12, commit d93fc3ba9ed8a55ddae1823a3787954bf15d4af3"
 licence = "MIT, see THIRD_PARTY_NOTICES.md"
 generator = "none: ported by hand from DREAM"
 description = "normalized conductivity of Braams and Karney; rows: X = 1/(1 + Z_eff) (charges), columns: T/mₑc² (temperatures)"

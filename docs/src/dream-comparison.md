@@ -171,7 +171,7 @@ A run is an [`EquationSystem`](@ref) of the terms the caller chooses, so a mode 
 | extrapolation of the Dreicer rate | `setExtrapolateDreicer` | ➖ |
 | fluid avalanche | `AVALANCHE_MODE_FLUID` | 🚧 the rates as functions ([`fluid_avalanche_growth_rate`](@ref), [`avalanche_growth_rate`](@ref)), no term in a run without a kinetic grid (note) |
 | fluid avalanche with DREAM's alternative ``p_\star`` | `AVALANCHE_MODE_FLUID_HESSLOW`, `pStarFunctionAlt` | ➖ |
-| kinetic Rosenbluth–Putvinski source, external avalanche | `AVALANCHE_MODE_KINETIC`, `pCutAvalanche` | ✅ [`RosenbluthPutvinskiSourceTerm`](@ref), [`ExternalAvalancheTerm`](@ref) |
+| kinetic Rosenbluth–Putvinski source, external avalanche | `AVALANCHE_MODE_ROSENBLUTH_PUTVINSKI`, `pCutAvalanche` | ✅ [`RosenbluthPutvinskiSourceTerm`](@ref), [`ExternalAvalancheTerm`](@ref) |
 | Boltzmann knock-on operator | `AVALANCHE_MODE_BOLTZMANN` | ✅ [`KnockOnOperator`](@ref), [`KnockOnTerm`](@ref) |
 | effective critical field | `COLLQTY_ECEFF_MODE_FULL`, `SIMPLE`, `CYLINDRICAL`, `EC_TOT` | 🚧 mode `FULL` in a cylinder, [`effective_critical_field`](@ref) |
 | Compton source | `COMPTON_MODE_FLUID`, `KINETIC`, `COMPTON_RATE_ITER_DMS` | ➖ |

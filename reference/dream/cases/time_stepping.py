@@ -105,12 +105,12 @@ def settings(variant):
     ds.eqsys.f_hot.setBoundaryCondition(FHot.BC_F_0)
     ds.eqsys.f_hot.setParticleSource(FHot.PARTICLE_SOURCE_ZERO)
     ds.eqsys.f_hot.setSynchrotronMode(DistFunc.SYNCHROTRON_MODE_INCLUDE)
-    ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_BOLTZMANN_KNOCK_ON,
+    ds.eqsys.n_re.setAvalanche(avalanche=Runaways.AVALANCHE_MODE_BOLTZMANN,
                                pCutAvalanche=P_CUT)
     ds.eqsys.n_re.setInitialProfile(density=0)
     ds.runawaygrid.setEnabled(False)
 
-    # LINEAR_IMPLICIT segfaults with the Boltzmann operator (see knockon_operator.py)
+    # the published data are made with the nonlinear solver
     ds.solver.setType(Solver.NONLINEAR)
     ds.solver.setLinearSolver(Solver.LINEAR_SOLVER_MKL)
     ds.solver.tolerance.set(reltol=RELTOL)

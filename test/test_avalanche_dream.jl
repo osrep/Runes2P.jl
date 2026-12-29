@@ -1,5 +1,5 @@
 # The avalanche of the test of test_runaway_physics.jl as a run of DREAM's Boltzmann mode
-# (reference/dream/cases/avalanche_kinetic.py, AVALANCHE_MODE_BOLTZMANN_KNOCK_ON): fully
+# (reference/dream/cases/avalanche_kinetic.py, AVALANCHE_MODE_BOLTZMANN): fully
 # ionized deuterium at 100 eV and 1e20 m⁻³, E = 20 E_c, complete screening, the constant
 # Coulomb logarithm, hot-tail grid only to p = 200 (180 × 14 cells), centred interpolation,
 # a seed of runaways at p = 2, 192 steps to 80 ms. Runes2P takes DREAM's first distribution,
@@ -20,7 +20,7 @@ const DREAM_AVALANCHE_KINETIC_DATA = reference_file("dream_avalanche_kinetic.h5"
 @testset "avalanche against DREAM's Boltzmann mode" begin
     h5open(DREAM_AVALANCHE_KINETIC_DATA) do h5
         setting(key) = only(read(h5["settings/$key"]))
-        @test setting("eqsys/n_re/avalanche") == 5            # AVALANCHE_MODE_BOLTZMANN_KNOCK_ON
+        @test setting("eqsys/n_re/avalanche") == 5            # AVALANCHE_MODE_BOLTZMANN
         @test setting("collisions/collfreq_mode") == 2        # FULL
         @test setting("collisions/collfreq_type") == 1        # COMPLETELY_SCREENED
         @test setting("collisions/lnlambda") == 1             # CONSTANT

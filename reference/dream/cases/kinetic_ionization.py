@@ -6,7 +6,7 @@ Two radii at prescribed temperatures of 20 and 10 eV, no field, a hot-tail grid 
 bulk, and an initial f_hot of a Maxwellian with a tail of 1e-3 of the density at 300 eV. Deuterium
 singly ionized and neutral argon deposited, both dynamic, with DREAM's kinetic ionization above the
 hot threshold of 3 thermal momenta (KINETIC_APPROX_JAC) next to its fluid ADAS ionization
-(`ions.cpp:280`). One backward-Euler step of 1e-9 s, so that n_i(1) − n_i(0) = dt R(x(1)) with the
+(`src/Settings/Equations/ions.cpp:281`, v26.12). One backward-Euler step of 1e-9 s, so that n_i(1) − n_i(0) = dt R(x(1)) with the
 rates R at the state of the end of the step, which Runes2P evaluates on the same state.
 
 test/test_kinetic_ionization_dream.jl compares the change of the charge states.
@@ -101,10 +101,10 @@ def settings():
     ds.solver.setMaxIterations(100)
     # Absolute tolerances for the current unknowns, which are zero at E = 0 and hold round-off
     # only (|x| about 1e-11): DREAM accepts |dx| <= abstol + reltol |x| (ConvergenceChecker.cpp),
-    # and with abstol 0 the Newton solver of v26.5 and 93d27e17 never converges on them on the
-    # machine that generated the reference data (|dx| of j_ohm stays 2.9e-11 per iteration). The values are 1e5
-    # times that noise and far below any physical current or flux; none of these unknowns is
-    # stored or compared, and E is prescribed, so they do not act on n_i, n_cold, n_hot or f_hot.
+    # and with abstol 0 round-off decides whether the Newton iteration converges on them. The
+    # values are 1e5 times that noise and far below any physical current or flux; none of these
+    # unknowns is stored or compared, and E is prescribed, so they do not act on n_i, n_cold,
+    # n_hot or f_hot.
     for unknown in ("j_ohm", "j_tot"):
         ds.solver.tolerance.set(unknown=unknown, abstol=1e-6)   # A/m^2
     ds.solver.tolerance.set(unknown="I_p", abstol=1e-6)         # A

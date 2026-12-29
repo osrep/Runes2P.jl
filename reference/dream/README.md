@@ -23,7 +23,6 @@ DREAM is at <https://github.com/chalmersplasmatheory/DREAM>.
 The knock-on operator of Runes2P with `dream_compatible = true` follows release v26.12.
 
 The DREAM file and line citations in the code refer to DREAM commit `93d27e1` (branch `boltzmann-eqterm`) unless they name another version.
-`build_all.sh` also builds that commit, in the folder `dream-boltzmann-eqterm-93d27e17`, and no set is made with it.
 
 Each set is published as a tarball at `https://deep.reak.bme.hu/~data/runes2p/reference/<set>/<set>.tar.gz`:
 
@@ -42,7 +41,6 @@ Every DREAM file records `dream_commit`, `dream_branch` and `petsc_version` as a
 
 The toolchain comes from the pixi environment of `pixi.toml` and `pixi.lock`: conda-forge GCC, MKL, HDF5 without MPI, GSL 2.8 and Python 3.13.
 PETSc v3.25.5 is built from source without MPI and with MKL PARDISO, as DREAM recommends.
-One PETSc serves both DREAM builds.
 
 ```bash
 cd reference/dream
@@ -50,7 +48,7 @@ pixi install --frozen
 bash build_all.sh          # NJOBS sets the number of compile jobs, default 8
 ```
 
-`build_all.sh` clones PETSc and DREAM, checks out the commit of each DREAM build and builds them.
+`build_all.sh` clones PETSc and DREAM, checks out their commits and builds them.
 The logs go to `logs/`.
 
 ## Regenerate
@@ -69,10 +67,9 @@ The sets `dream-v26.12-disruption`, `dream-v26.12-initial-state`, `dream-v26.12-
 
 - `cases/`: the 23 case scripts of the DREAM sets.
 - `scripts/`: the fetch and build steps that `pixi.toml` runs as tasks.
-- `petsc/`: the shared PETSc, made by `build_all.sh`.
-- `<build>/DREAM/`, `<build>/build/`: the DREAM checkout and build of `dream-v26.12` and of `dream-boltzmann-eqterm-93d27e17`.
-  Every DREAM set is made with that of `dream-v26.12`.
-  `<build>/petsc` links to the shared PETSc.
+- `petsc/`: PETSc, made by `build_all.sh`.
+- `<build>/DREAM/`, `<build>/build/`: the DREAM checkout and build of `dream-v26.12`, with which every DREAM set is made.
+  `<build>/petsc` links to PETSc.
 - `<build>/cases/`: the copies of the case scripts that `run_all.sh` runs.
   They find `dreami`, the DREAM checkout and PETSc relative to their own folder.
 - `out/<set>/`: the output files of a set, the content of its tarball.
